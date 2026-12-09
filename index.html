@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Hub | คลังสรุปสูตรและบทเรียน ม.ปลาย ทุกวิชา</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --primary-dark: #1e3a8a;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --warn: #b45309;
+      --warn-light: #fef3c7;
+      --purple: #6d28d9;
+      --purple-light: #ede9fe;
+      --rose: #be123c;
+      --rose-light: #ffe4e6;
+      --green: #15803d;
+      --green-light: #dcfce7;
+      --sky: #0369a1;
+      --sky-light: #e0f2fe;
+      --indigo: #3730a3;
+      --indigo-light: #e0e7ff;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Thai', 'Sarabun', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f766e 100%);
+      color: #ffffff;
+      padding: 40px 20px 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .stat-pill {
+      background: rgba(15, 23, 42, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .stat-pill strong {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: -28px auto 48px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+    }
+
+    /* Search & Filter Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 42px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Section Title */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-header span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .subject-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--card-accent, var(--primary));
+    }
+
+    .subject-card.featured {
+      border-color: #93c5fd;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      background: var(--card-bg, var(--primary-light));
+      color: var(--card-accent, var(--primary));
+    }
+
+    .status-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-ready {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-soon {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+    }
+
+    .subject-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .subject-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .subject-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--card-accent, var(--primary));
+    }
+
+    .file-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #94a3b8;
+    }
+
+    /* Empty Search State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    /* Modal for Upcoming Subjects */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .modal-card p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .code-pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      color: #0f172a;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 18px;
+    }
+
+    .btn-modal {
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 32px 16px 48px;
+      }
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+      .toolbar {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">📚 คลังสรุปบทเรียนมัธยมปลาย • Interactive Study Hub</div>
+      <h1>รวมสรุปสูตร เนื้อหา และตัวจำลองทุกวิชา</h1>
+      <p>ศูนย์รวมโน้ตสรุประดับมัธยมศึกษาตอนปลาย แยกโครงสร้างตามรายวิชาเพื่อความรวดเร็วในการโหลดและง่ายต่อการอัปเดตเนื้อหาใหม่</p>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong>8</strong>
+          <span>หมวดวิชาหลัก</span>
+        </div>
+        <div class="stat-pill">
+          <strong>1</strong>
+          <span>วิชาพร้อมใช้งาน (ฟิสิกส์ 10 บท)</span>
+        </div>
+        <div class="stat-pill">
+          <strong>5+</strong>
+          <span>เครื่องมือจำลองกราฟ</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Search & Filter Bar -->
+    <div class="toolbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" placeholder="ค้นหาวิชาหรือหัวข้อ เช่น ฟิสิกส์, คลื่น, แคลคูลัส, เคมี..." oninput="filterSubjects()" />
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">ทั้งหมด (8)</button>
+        <button class="filter-btn" data-filter="ready" onclick="setFilter('ready', this)">พร้อมใช้งาน (1)</button>
+        <button class="filter-btn" data-filter="soon" onclick="setFilter('soon', this)">กำลังจัดทำ (7)</button>
+      </div>
+    </div>
+
+    <div class="section-header">
+      <h2>เลือกรายวิชาที่ต้องการศึกษา</h2>
+      <span id="resultCount">แสดง 8 รายวิชา</span>
+    </div>
+
+    <!-- Subject Cards Grid -->
+    <div class="subject-grid" id="subjectGrid">
+
+      <!-- 1. Physics (ACTIVE / READY) -->
+      <a href="physics.html"
+         class="subject-card featured"
+         data-status="ready"
+         data-keywords="ฟิสิกส์ physics หน่วย si เวอร์เนียร์ ไมโครมิเตอร์ การเคลื่อนที่ แรง นิวตัน สมดุลกล งาน พลังงาน โมเมนตัม โพรเจกไทล์ shm คลื่น แสง สลิต เกรตติง"
+         style="--card-accent: #1d4ed8; --card-bg: #dbeafe;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">Φ</div>
+            <span class="status-badge status-ready">● พร้อมใช้งาน</span>
+          </div>
+          <div class="subject-title">ฟิสิกส์ ม.ปลาย (บทที่ 1–10)</div>
+          <div class="subject-en">PHYSICS • INTERACTIVE LAB</div>
+          <p class="subject-desc">สรุปสูตรครบทั้ง 10 บท พร้อมภาพประกอบเวกเตอร์ ตัวจำลองเวอร์เนียร์ กราฟการเคลื่อนที่ การชน โพรเจกไทล์ SHM คลื่น และแสง</p>
+          <div class="topic-tags">
+            <span class="topic-tag">กลศาสตร์ (บท 1–7)</span>
+            <span class="topic-tag">SHM</span>
+            <span class="topic-tag">คลื่นกล</span>
+            <span class="topic-tag">แสงเชิงฟิสิกส์</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">เข้าสู่บทเรียนฟิสิกส์ →</span>
+          <span class="file-hint">physics.html</span>
+        </div>
+      </a>
+
+      <!-- 2. Mathematics -->
+      <a href="math.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="คณิตศาสตร์ ม.ปลาย"
+         data-file="math.html"
+         data-keywords="คณิตศาสตร์ math เซต ตรรกศาสตร์ จำนวนจริง ฟังก์ชัน ตรีโกณมิติ เวกเตอร์ เมทริกซ์ ลำดับ อนุกรม แคลคูลัส สถิติ ความน่าจะเป็น"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #6d28d9; --card-bg: #ede9fe;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">∑</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">คณิตศาสตร์พื้นฐานและเพิ่มเติม</div>
+          <div class="subject-en">MATHEMATICS</div>
+          <p class="subject-desc">รวมสูตรคณิตศาสตร์ ม.4–ม.6 ฟังก์ชัน ตรีโกณมิติ เวกเตอร์ ลำดับและอนุกรม แคลคูลัสเบื้องต้น และสถิติ</p>
+          <div class="topic-tags">
+            <span class="topic-tag">ตรีโกณมิติ</span>
+            <span class="topic-tag">แคลคูลัส</span>
+            <span class="topic-tag">เวกเตอร์</span>
+            <span class="topic-tag">สถิติ</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">math.html</span>
+        </div>
+      </a>
+
+      <!-- 3. Chemistry -->
+      <a href="chemistry.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="เคมี ม.ปลาย"
+         data-file="chemistry.html"
+         data-keywords="เคมี chemistry อะตอม ตารางธาตุ พันธะเคมี โมล ปริมาณสารสัมพันธ์ แก๊ส อัตราการเกิดปฏิกิริยา สมดุลเคมี กรด เบส ไฟฟ้าเคมี เคมีอินทรีย์"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #0f766e; --card-bg: #ccfbf1;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">⚗</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">เคมี ม.ปลาย</div>
+          <div class="subject-en">CHEMISTRY</div>
+          <p class="subject-desc">โครงสร้างอะตอม พันธะเคมี ปริมาณสารสัมพันธ์ สมบัติของแก๊ส สมดุลเคมี กรด-เบส ไฟฟ้าเคมี และเคมีอินทรีย์</p>
+          <div class="topic-tags">
+            <span class="topic-tag">ปริมาณสารสัมพันธ์</span>
+            <span class="topic-tag">กรด-เบส</span>
+            <span class="topic-tag">ไฟฟ้าเคมี</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">chemistry.html</span>
+        </div>
+      </a>
+
+      <!-- 4. Biology -->
+      <a href="biology.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="ชีววิทยา ม.ปลาย"
+         data-file="biology.html"
+         data-keywords="ชีววิทยา biology เซลล์ การแบ่งเซลล์ พันธุศาสตร์ dna ระบบร่างกาย พืช การสังเคราะห์ด้วยแสง ระบบนิเวศ"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #15803d; --card-bg: #dcfce7;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🧬</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">ชีววิทยา ม.ปลาย</div>
+          <div class="subject-en">BIOLOGY</div>
+          <p class="subject-desc">ชีววิทยาของเซลล์ เมแทบอลิซึม พันธุศาสตร์และดีเอ็นเอ ระบบการทำงานของร่างกายมนุษย์ พืช และระบบนิเวศ</p>
+          <div class="topic-tags">
+            <span class="topic-tag">เซลล์</span>
+            <span class="topic-tag">พันธุศาสตร์</span>
+            <span class="topic-tag">ระบบร่างกาย</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">biology.html</span>
+        </div>
+      </a>
+
+      <!-- 5. English -->
+      <a href="english.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="ภาษาอังกฤษ ม.ปลาย"
+         data-file="english.html"
+         data-keywords="ภาษาอังกฤษ english grammar tenses passive voice if clause relative clause vocabulary idioms reading"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #be123c; --card-bg: #ffe4e6;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">Aa</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">ภาษาอังกฤษ (Grammar & Vocab)</div>
+          <div class="subject-en">ENGLISH</div>
+          <p class="subject-desc">สรุปโครงสร้าง 12 Tenses, Passive Voice, If-Clauses, Participle, Relative Clauses และคลังคำศัพท์ออกสอบบ่อย</p>
+          <div class="topic-tags">
+            <span class="topic-tag">12 Tenses</span>
+            <span class="topic-tag">If-Clauses</span>
+            <span class="topic-tag">Vocabulary</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">english.html</span>
+        </div>
+      </a>
+
+      <!-- 6. Thai Language -->
+      <a href="thai.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="ภาษาไทย ม.ปลาย"
+         data-file="thai.html"
+         data-keywords="ภาษาไทย thai หลักภาษา ระดับภาษา คำราชาศัพท์ โวหารภาพพจน์ ฉันทลักษณ์ วรรณคดี"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #b45309; --card-bg: #fef3c7;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">ก</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">ภาษาไทยและวรรณคดี</div>
+          <div class="subject-en">THAI LANGUAGE</div>
+          <p class="subject-desc">หลักการใช้ภาษาไทย เสียงและคำ ระดับภาษา คำราชาศัพท์ โวหารภาพพจน์ ฉันทลักษณ์ และสรุปวรรณคดีวิจักษ์</p>
+          <div class="topic-tags">
+            <span class="topic-tag">หลักภาษา</span>
+            <span class="topic-tag">ภาพพจน์</span>
+            <span class="topic-tag">ราชาศัพท์</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">thai.html</span>
+        </div>
+      </a>
+
+      <!-- 7. Social Studies -->
+      <a href="social.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="สังคมศึกษา ม.ปลาย"
+         data-file="social.html"
+         data-keywords="สังคมศึกษา social ศาสนา หน้าที่พลเมือง กฎหมาย เศรษฐศาสตร์ ประวัติศาสตร์ ภูมิศาสตร์"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #0369a1; --card-bg: #e0f2fe;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🌐</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">สังคมศึกษา ศาสนา และวัฒนธรรม</div>
+          <div class="subject-en">SOCIAL STUDIES</div>
+          <p class="subject-desc">สรุป 5 สาระสำคัญ: พระพุทธศาสนา หน้าที่พลเมืองและกฎหมาย เศรษฐศาสตร์ ประวัติศาสตร์ไทย-สากล และภูมิศาสตร์</p>
+          <div class="topic-tags">
+            <span class="topic-tag">กฎหมาย</span>
+            <span class="topic-tag">เศรษฐศาสตร์</span>
+            <span class="topic-tag">ภูมิศาสตร์</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">social.html</span>
+        </div>
+      </a>
+
+      <!-- 8. Earth & Space Science -->
+      <a href="astronomy.html"
+         class="subject-card"
+         data-status="soon"
+         data-subject="โลก ดาราศาสตร์ และอวกาศ"
+         data-file="astronomy.html"
+         data-keywords="ดาราศาสตร์ โลก อวกาศ astronomy earth โครงสร้างโลก แผ่นดินไหว ภูเขาไฟ ลมฟ้าอากาศ ดาวฤกษ์ เอกภพ"
+         onclick="handleCardClick(event, this)"
+         style="--card-accent: #3730a3; --card-bg: #e0e7ff;">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🪐</div>
+            <span class="status-badge status-soon">กำลังจัดทำ</span>
+          </div>
+          <div class="subject-title">โลก ดาราศาสตร์ และอวกาศ</div>
+          <div class="subject-en">EARTH &amp; SPACE SCIENCE</div>
+          <p class="subject-desc">โครงสร้างโลก การแปรสัณฐานของแผ่นธรณี อุตุนิยมวิทยา วิวัฒนาการของดาวฤกษ์ และเทคโนโลยีอวกาศ</p>
+          <div class="topic-tags">
+            <span class="topic-tag">ธรณีวิทยา</span>
+            <span class="topic-tag">บรรยากาศ</span>
+            <span class="topic-tag">ดาราศาสตร์</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="btn-open">ดูรายละเอียด →</span>
+          <span class="file-hint">astronomy.html</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+      ไม่พบรายวิชาหรือหัวข้อที่ตรงกับคำค้นหา ลองใช้คำค้นหาอื่นหรือกดเลือกตัวกรอง "ทั้งหมด"
+    </div>
+
+  </main>
+
+  <!-- Modal for Upcoming Subjects -->
+  <div class="modal-backdrop" id="soonModal" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="modalTitle">วิชานี้กำลังอยู่ระหว่างจัดทำ</h3>
+      <p>
+        ยังไม่มีไฟล์ <span class="code-pill" id="modalFileName">math.html</span> ในโฟลเดอร์โปรเจกต์ของคุณ
+        เมื่อสร้างเนื้อหาวิชานี้เสร็จแล้ว ให้นำไฟล์ชื่อดังกล่าวไปอัปโหลดในคลัง GitHub เดียวกันเพื่อเปิดใช้งานได้ทันที
+      </p>
+      <div class="modal-actions">
+        <a href="#" id="modalDirectLink" class="btn-modal btn-secondary">ลองเปิดไฟล์นี้</a>
+        <button type="button" class="btn-modal btn-primary" onclick="document.getElementById('soonModal').classList.remove('show')">รับทราบ</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Interactive Study Hub • ออกแบบให้แยกไฟล์ตามรายวิชาเพื่อความรวดเร็วและดูแลรักษาง่าย
+  </footer>
+
+  <script>
+    let currentFilter = 'all';
+
+    function setFilter(status, btnEl) {
+      currentFilter = status;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      filterSubjects();
+    }
+
+    function filterSubjects() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const cards = document.querySelectorAll('.subject-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const status = card.getAttribute('data-status');
+        const text = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+        const matchStatus = (currentFilter === 'all') || (status === currentFilter);
+        const matchQuery = !q || text.includes(q);
+
+        if (matchStatus && matchQuery) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('resultCount').textContent = `แสดง ${visibleCount} รายวิชา`;
+      document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    function handleCardClick(e, el) {
+      if (el.getAttribute('data-status') === 'soon') {
+        e.preventDefault();
+        const subject = el.getAttribute('data-subject') || 'วิชานี้';
+        const fileName = el.getAttribute('data-file') || '#';
+        document.getElementById('modalTitle').textContent = `${subject} (กำลังจัดทำ)`;
+        document.getElementById('modalFileName').textContent = fileName;
+        document.getElementById('modalDirectLink').setAttribute('href', fileName);
+        document.getElementById('soonModal').classList.add('show');
+      }
+    }
+
+    function closeModal(e) {
+      if (e.target.id === 'soonModal') {
+        document.getElementById('soonModal').classList.remove('show');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ฟิสิกส์ ม.ปลาย | บทที่ 1–10 สรุปสูตรและเครื่องมือจำลอง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile Header -->
+  <header class="mobile-header">
+    <strong>ฟิสิกส์ ม.ปลาย</strong>
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ เมนูบทเรียน</button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-icon">Φ</div>
+      <div>
+        <h1>ฟิสิกส์ ม.ปลาย</h1>
+        <span>สรุปสูตร • กราฟ • เครื่องมือจำลอง</span>
+      </div>
+    </div>
+
+    <div class="nav-label">บทเรียนทั้งหมด</div>
+
+    <!-- Chapter 1 -->
+    <button class="chapter-btn" id="btn-ch1" onclick="switchChapter('ch1')">
+      <span>บทที่ 1 ธรรมชาติและพัฒนาการฯ</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch1">
+      <a href="#sec-si" onclick="closeSidebarMobile()">1.1 หน่วย SI และคำอุปสรรค</a>
+      <a href="#sec-sigfig" onclick="closeSidebarMobile()">1.2 เลขนัยสำคัญ</a>
+      <a href="#sec-error" onclick="closeSidebarMobile()">1.3 ความคลาดเคลื่อนของการวัด</a>
+      <a href="#sec-vernier" onclick="closeSidebarMobile()">1.4 เวอร์เนียร์คาลิเปอร์</a>
+      <a href="#sec-micro" onclick="closeSidebarMobile()">1.5 ไมโครมิเตอร์</a>
+    </nav>
+
+    <!-- Chapter 2 -->
+    <button class="chapter-btn" id="btn-ch2" onclick="switchChapter('ch2')">
+      <span>บทที่ 2 การเคลื่อนที่แนวตรง</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch2">
+      <a href="#sec-ch2-formulas" onclick="closeSidebarMobile()">2.1 สูตรการเคลื่อนที่แนวตรง</a>
+      <a href="#sec-ch2-vertical" onclick="closeSidebarMobile()">2.2 สูตรการตกอิสระ (แนวดิ่ง)</a>
+      <a href="#sec-ch2-graphs" onclick="closeSidebarMobile()">2.3 กราฟการเคลื่อนที่ (s-t, v-t, a-t)</a>
+      <a href="#sec-ch2-sim" onclick="closeSidebarMobile()">2.4 จำลองกราฟ s-t, v-t, a-t</a>
+    </nav>
+
+    <!-- Chapter 3 -->
+    <button class="chapter-btn" id="btn-ch3" onclick="switchChapter('ch3')">
+      <span>บทที่ 3 แรงและกฎการเคลื่อนที่</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch3">
+      <a href="#sec-ch3-formulas" onclick="closeSidebarMobile()">3.1 รวมสูตรแรงและกฎนิวตัน</a>
+      <a href="#sec-ch3-decomp" onclick="closeSidebarMobile()">3.2 รูปการแตกแรง 6 กรณี</a>
+      <a href="#sec-ch3-sim" onclick="closeSidebarMobile()">3.3 จำลองการแตกแรงบนพื้นเอียง</a>
+    </nav>
+
+    <!-- Chapter 4 -->
+    <button class="chapter-btn" id="btn-ch4" onclick="switchChapter('ch4')">
+      <span>บทที่ 4 สมดุลกล</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch4">
+      <a href="#sec-ch4-formulas" onclick="closeSidebarMobile()">4.1 รวมสูตรสมดุลกล</a>
+      <a href="#sec-ch4-cases" onclick="closeSidebarMobile()">4.2 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch4-sim" onclick="closeSidebarMobile()">4.3 โปรแกรมจำลองคานสมดุล</a>
+    </nav>
+
+    <!-- Chapter 5 -->
+    <button class="chapter-btn" id="btn-ch5" onclick="switchChapter('ch5')">
+      <span>บทที่ 5 งานและพลังงาน</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch5">
+      <a href="#sec-ch5-formulas" onclick="closeSidebarMobile()">5.1 รวมสูตรงาน กำลัง และพลังงาน</a>
+      <a href="#sec-ch5-cases" onclick="closeSidebarMobile()">5.2 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch5-sim" onclick="closeSidebarMobile()">5.3 จำลองอนุรักษ์พลังงานกล</a>
+    </nav>
+
+    <!-- Chapter 6 -->
+    <button class="chapter-btn" id="btn-ch6" onclick="switchChapter('ch6')">
+      <span>บทที่ 6 โมเมนตัมและการชน</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch6">
+      <a href="#sec-ch6-formulas" onclick="closeSidebarMobile()">6.1 รวมสูตรโมเมนตัมและการดล</a>
+      <a href="#sec-ch6-collisions" onclick="closeSidebarMobile()">6.2 การชนและการกระดอน (e)</a>
+      <a href="#sec-ch6-cases" onclick="closeSidebarMobile()">6.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch6-sim" onclick="closeSidebarMobile()">6.4 จำลองการชน 1 มิติ</a>
+    </nav>
+
+    <!-- Chapter 7 -->
+    <button class="chapter-btn" id="btn-ch7" onclick="switchChapter('ch7')">
+      <span>บทที่ 7 การเคลื่อนที่แนวโค้ง</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch7">
+      <a href="#sec-ch7-proj" onclick="closeSidebarMobile()">7.1 สูตรโพรเจกไทล์</a>
+      <a href="#sec-ch7-circ" onclick="closeSidebarMobile()">7.2 สูตรการเคลื่อนที่แบบวงกลม</a>
+      <a href="#sec-ch7-cases" onclick="closeSidebarMobile()">7.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch7-sim" onclick="closeSidebarMobile()">7.4 จำลองการยิงโพรเจกไทล์</a>
+    </nav>
+
+    <!-- Chapter 8 -->
+    <button class="chapter-btn" id="btn-ch8" onclick="switchChapter('ch8')">
+      <span>บทที่ 8 การเคลื่อนที่แบบ SHM</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch8">
+      <a href="#sec-ch8-formulas" onclick="closeSidebarMobile()">8.1 รวมสูตร SHM และพลังงาน</a>
+      <a href="#sec-ch8-systems" onclick="closeSidebarMobile()">8.2 สปริง ลูกตุ้ม และการสั่นพ้อง</a>
+      <a href="#sec-ch8-cases" onclick="closeSidebarMobile()">8.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch8-sim" onclick="closeSidebarMobile()">8.4 โปรแกรมจำลองการสั่นแบบ SHM</a>
+    </nav>
+
+    <!-- Chapter 9 -->
+    <button class="chapter-btn" id="btn-ch9" onclick="switchChapter('ch9')">
+      <span>บทที่ 9 คลื่น (Waves)</span>
+    </button>
+    <nav class="sub-nav" id="sub-ch9">
+      <a href="#sec-ch9-formulas" onclick="closeSidebarMobile()">9.1 องค์ประกอบ เฟส และอัตราเร็วคลื่น</a>
+      <a href="#sec-ch9-properties" onclick="closeSidebarMobile()">9.2 สมบัติของคลื่น 4 ประการ</a>
+      <a href="#sec-ch9-cases" onclick="closeSidebarMobile()">9.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch9-sim" onclick="closeSidebarMobile()">9.4 จำลองการซ้อนทับและคลื่นนิ่ง</a>
+    </nav>
+
+    <!-- Chapter 10 (Default Active) -->
+    <button class="chapter-btn active" id="btn-ch10" onclick="switchChapter('ch10')">
+      <span>บทที่ 10 แสงเชิงคลื่น</span>
+      <span class="badge-new">ใหม่</span>
+    </button>
+    <nav class="sub-nav open" id="sub-ch10">
+      <a href="#sec-ch10-formulas" onclick="closeSidebarMobile()">10.1 สูตรสลิตคู่ สลิตเดี่ยว และเกรตติง</a>
+      <a href="#sec-ch10-compare" onclick="closeSidebarMobile()">10.2 เทียบสลิต โพลาไรเซชัน & กระเจิง</a>
+      <a href="#sec-ch10-cases" onclick="closeSidebarMobile()">10.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch10-sim" onclick="closeSidebarMobile()">10.4 จำลองสลิตคู่–เดี่ยว–เกรตติง</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- ==================== CHAPTER 1 ==================== -->
+    <div id="view-ch1" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 1</span>
+        <h2>ธรรมชาติและพัฒนาการทางฟิสิกส์</h2>
+        <p>ปูพื้นฐานการวัดในทางฟิสิกส์: หน่วยฐาน SI 7 หน่วย คำอุปสรรค เลขนัยสำคัญ ความคลาดเคลื่อนของการวัด และการอ่านค่าเวอร์เนียร์คาลิเปอร์กับไมโครมิเตอร์</p>
+      </section>
+
+      <!-- SECTION 1.1: SI UNITS & PREFIXES -->
+      <section class="card" id="sec-si">
+        <div class="section-title">
+          <div class="section-num">1.1</div>
+          <h3>ระบบหน่วยระหว่างชาติ (SI Units) และคำอุปสรรค</h3>
+        </div>
+
+        <p><strong>หน่วยฐาน (Base Units)</strong> ทั้งหมด 7 หน่วยของระบบ SI ได้แก่:</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ลำดับ</th><th>ปริมาณฐาน</th><th>ชื่อหน่วยฐาน</th><th>สัญลักษณ์</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>ความยาว (Length)</td><td>เมตร (metre)</td><td class="mono">m</td></tr>
+              <tr><td>2</td><td>เวลา (Time)</td><td>วินาที (second)</td><td class="mono">s</td></tr>
+              <tr><td>3</td><td>มวล (Mass)</td><td>กิโลกรัม (kilogram)</td><td class="mono">kg</td></tr>
+              <tr><td>4</td><td>อุณหภูมิอุณหพลวัต (Temperature)</td><td>เคลวิน (kelvin)</td><td class="mono">K</td></tr>
+              <tr><td>5</td><td>กระแสไฟฟ้า (Electric current)</td><td>แอมแปร์ (ampere)</td><td class="mono">A</td></tr>
+              <tr><td>6</td><td>ปริมาณของสาร (Amount of substance)</td><td>โมล (mole)</td><td class="mono">mol</td></tr>
+              <tr><td>7</td><td>ความเข้มการส่องสว่าง (Luminous intensity)</td><td>แคนเดลา (candela)</td><td class="mono">cd</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>คำอุปสรรค (Prefixes: 10¹⁸ ถึง 10⁻¹⁸)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>คำอุปสรรค (ขยายค่า)</th><th>สัญลักษณ์</th><th>ตัวคูณ</th>
+                <th>คำอุปสรรค (ย่อค่า)</th><th>สัญลักษณ์</th><th>ตัวคูณ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>เอกซะ (Exa)</td><td class="mono">E</td><td class="mono">10¹⁸</td><td>เดซิ (deci)</td><td class="mono">d</td><td class="mono">10⁻¹</td></tr>
+              <tr><td>เพตะ (Peta)</td><td class="mono">P</td><td class="mono">10¹⁵</td><td>เซนติ (centi)</td><td class="mono">c</td><td class="mono">10⁻²</td></tr>
+              <tr><td>เทระ (Tera)</td><td class="mono">T</td><td class="mono">10¹²</td><td>มิลลิ (milli)</td><td class="mono">m</td><td class="mono">10⁻³</td></tr>
+              <tr><td>จิกะ (Giga)</td><td class="mono">G</td><td class="mono">10⁹</td><td>ไมโคร (micro)</td><td class="mono">µ</td><td class="mono">10⁻⁶</td></tr>
+              <tr><td>เมกะ (Mega)</td><td class="mono">M</td><td class="mono">10⁶</td><td>นาโน (nano)</td><td class="mono">n</td><td class="mono">10⁻⁹</td></tr>
+              <tr><td>กิโล (kilo)</td><td class="mono">k</td><td class="mono">10³</td><td>พิโก (pico)</td><td class="mono">p</td><td class="mono">10⁻¹²</td></tr>
+              <tr><td>เฮกโต (hecto)</td><td class="mono">h</td><td class="mono">10²</td><td>เฟมโต (femto)</td><td class="mono">f</td><td class="mono">10⁻¹⁵</td></tr>
+              <tr><td>เดคา (deca)</td><td class="mono">da</td><td class="mono">10¹</td><td>อัตโต (atto)</td><td class="mono">a</td><td class="mono">10⁻¹⁸</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-title">⚡ ตัวช่วยแปลงคำอุปสรรค (แสดงวิธีคิดรูปเศษส่วน)</div>
+          <div class="converter-grid">
+            <div class="field">
+              <label for="convVal">ค่าตัวเลข</label>
+              <input type="number" id="convVal" value="25" step="any" oninput="updatePrefixConv()" />
+            </div>
+            <div class="field">
+              <label for="convFrom">จากคำอุปสรรค</label>
+              <select id="convFrom" onchange="updatePrefixConv()">
+                <option value="18">เอกซะ (E, 10¹⁸)</option>
+                <option value="12">เทระ (T, 10¹²)</option>
+                <option value="9">จิกะ (G, 10⁹)</option>
+                <option value="6">เมกะ (M, 10⁶)</option>
+                <option value="3" selected>กิโล (k, 10³)</option>
+                <option value="0">ไม่มีคำอุปสรรค (10⁰)</option>
+                <option value="-2">เซนติ (c, 10⁻²)</option>
+                <option value="-3">มิลลิ (m, 10⁻³)</option>
+                <option value="-6">ไมโคร (µ, 10⁻⁶)</option>
+                <option value="-9">นาโน (n, 10⁻⁹)</option>
+                <option value="-12">พิโก (p, 10⁻¹²)</option>
+              </select>
+            </div>
+            <div style="text-align:center; padding-bottom: 8px; font-weight:700; color:var(--primary);">→</div>
+            <div class="field">
+              <label for="convTo">เป็นคำอุปสรรค</label>
+              <select id="convTo" onchange="updatePrefixConv()">
+                <option value="18">เอกซะ (E, 10¹⁸)</option>
+                <option value="12">เทระ (T, 10¹²)</option>
+                <option value="9">จิกะ (G, 10⁹)</option>
+                <option value="6">เมกะ (M, 10⁶)</option>
+                <option value="3">กิโล (k, 10³)</option>
+                <option value="0">ไม่มีคำอุปสรรค (10⁰)</option>
+                <option value="-2" selected>เซนติ (c, 10⁻²)</option>
+                <option value="-3">มิลลิ (m, 10⁻³)</option>
+                <option value="-6">ไมโคร (µ, 10⁻⁶)</option>
+                <option value="-9">นาโน (n, 10⁻⁹)</option>
+                <option value="-12">พิโก (p, 10⁻¹²)</option>
+              </select>
+            </div>
+          </div>
+          <div class="conv-result" id="convOutput"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.2: SIGNIFICANT FIGURES -->
+      <section class="card" id="sec-sigfig">
+        <div class="section-title">
+          <div class="section-num">1.2</div>
+          <h3>เลขนัยสำคัญ (Significant Figures)</h3>
+        </div>
+        <ol>
+          <li><strong>เลข 1–9 ทุกตัว</strong> นับเป็นเลขนัยสำคัญทั้งหมด เช่น <span class="mono">24.8</span> มี 3 ตัว</li>
+          <li><strong>เลข 0 ที่อยู่ระหว่างเลขอื่น</strong> นับเป็นเลขนัยสำคัญ เช่น <span class="mono">5004</span> มี 4 ตัว, <span class="mono">1.03</span> มี 3 ตัว</li>
+          <li><strong>เลข 0 ด้านหน้าตัวเลข (ซ้ายสุด)</strong> <u>ไม่นับ</u> เช่น <span class="mono">0.0045</span> มี 2 ตัว</li>
+          <li><strong>เลข 0 ด้านหลังตัวเลขหลังจุดทศนิยม</strong> <u>นับทั้งหมด</u> เช่น <span class="mono">2.400</span> มี 4 ตัว, <span class="mono">0.050</span> มี 2 ตัว</li>
+          <li><strong>สัญกรณ์วิทยาศาสตร์ (<var>A</var> × 10ⁿ)</strong> นับเฉพาะจำนวนเลขนัยสำคัญของ <span class="mono"><var>A</var></span> เช่น <span class="mono">3.20 × 10⁵</span> มี 3 ตัว</li>
+        </ol>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>การบวกและลบเลขนัยสำคัญ</h5>
+            <p>ยึด <strong>จำนวนตำแหน่งทศนิยมน้อยที่สุด</strong></p>
+            <div class="formula-box"><span class="eq-line">12.54 + 3.2 = 15.74 &nbsp;→&nbsp; ตอบ 15.7 (ทศนิยม 1 ตำแหน่ง)</span></div>
+          </div>
+          <div class="mini-card">
+            <h5>การคูณและหารเลขนัยสำคัญ</h5>
+            <p>ยึด <strong>จำนวนเลขนัยสำคัญน้อยที่สุด</strong></p>
+            <div class="formula-box"><span class="eq-line">2.35 × 1.2 = 2.82 &nbsp;→&nbsp; ตอบ 2.8 (เลขนัยสำคัญ 2 ตัว)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.3: MEASUREMENT UNCERTAINTY -->
+      <section class="card" id="sec-error">
+        <div class="section-title">
+          <div class="section-num">1.3</div>
+          <h3>ความคลาดเคลื่อนของการวัด (<var>A</var> ± Δ<var>A</var>)</h3>
+        </div>
+        <div class="callout info">
+          <strong>กรณีวัดหลายครั้ง (<var>n</var> ครั้ง):</strong> &nbsp;
+          <span class="mono nowrap-eq"><var>x̄</var> = <span class="frac"><span class="num"><var>x</var>₁ + <var>x</var>₂ + ... + <var>x</var>ₙ</span><span class="den"><var>n</var></span></span></span> &nbsp;และ&nbsp;
+          <span class="mono nowrap-eq">Δ<var>x</var> = <span class="frac"><span class="num"><var>x</var><sub>max</sub> − <var>x</var><sub>min</sub></span><span class="den">2</span></span></span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. การบวกและการลบ</h5>
+            <div class="formula-box">
+              <span class="eq-line">(<var>A</var> + <var>B</var>) ± (Δ<var>A</var> + Δ<var>B</var>)</span>
+              <span class="eq-line">(<var>A</var> − <var>B</var>) ± (Δ<var>A</var> + Δ<var>B</var>)</span>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h5>2. การคูณและการหาร</h5>
+            <div class="formula-box">
+              <span class="eq-line">ถ้า <var>R</var> = <var>A</var> × <var>B</var> หรือ <var>R</var> = <span class="frac"><span class="num"><var>A</var></span><span class="den"><var>B</var></span></span></span>
+              <span class="eq-line"><span class="frac"><span class="num">Δ<var>R</var></span><span class="den"><var>R</var></span></span> = <span class="frac"><span class="num">Δ<var>A</var></span><span class="den"><var>A</var></span></span> + <span class="frac"><span class="num">Δ<var>B</var></span><span class="den"><var>B</var></span></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.4: VERNIER CALIPER -->
+      <section class="card" id="sec-vernier">
+        <div class="section-title">
+          <div class="section-num">1.4</div>
+          <h3>การอ่านค่าจากเวอร์เนียร์คาลิเปอร์ (ความละเอียด 0.05 mm)</h3>
+        </div>
+        <div class="svg-stage" id="vernierAnatomyStage"></div>
+        <div class="sim-panel">
+          <div class="tool-title">🔬 โปรแกรมจำลองการอ่านค่าเวอร์เนียร์คาลิเปอร์ (0.05 mm)</div>
+          <div class="svg-stage">
+            <svg id="vernierSvg" viewBox="0 0 740 165" width="100%" height="auto"></svg>
+          </div>
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <span>เลื่อนปรับระยะที่วัดได้ (0.00 – 45.00 mm)</span>
+                <span class="val-badge" id="lblVernierVal">15.75 mm</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('vernierSlider', -1)" aria-label="ลดค่า">−</button>
+                <input type="range" id="vernierSlider" min="0" max="900" step="1" value="315" oninput="renderVernier()" />
+                <button type="button" class="step-btn" onclick="stepSlider('vernierSlider', 1)" aria-label="เพิ่มค่า">+</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <button class="btn-sm" onclick="randomizeVernier()">🎲 สุ่มโจทย์ฝึกอ่าน</button>
+          </div>
+          <div class="reading-box" id="vernierReading"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.5: MICROMETER -->
+      <section class="card" id="sec-micro">
+        <div class="section-title">
+          <div class="section-num">1.5</div>
+          <h3>การอ่านค่าจากไมโครมิเตอร์ (ความละเอียด 0.01 mm)</h3>
+        </div>
+        <div class="svg-stage" id="microAnatomyStage"></div>
+        <div class="sim-panel">
+          <div class="tool-title">⚙️ โปรแกรมจำลองการอ่านค่าไมโครมิเตอร์ (0.01 mm)</div>
+          <div class="svg-stage">
+            <svg id="microSvg" viewBox="0 0 740 180" width="100%" height="auto"></svg>
+          </div>
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <span>เลื่อนหมุนปลอกไมโครมิเตอร์ (0.00 – 15.00 mm)</span>
+                <span class="val-badge" id="lblMicroVal">6.73 mm</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('microSlider', -1)" aria-label="ลดค่า">−</button>
+                <input type="range" id="microSlider" min="0" max="1500" step="1" value="673" oninput="renderMicrometer()" />
+                <button type="button" class="step-btn" onclick="stepSlider('microSlider', 1)" aria-label="เพิ่มค่า">+</button>
+              </div>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <button class="btn-sm" onclick="randomizeMicrometer()">🎲 สุ่มโจทย์ฝึกอ่าน</button>
+          </div>
+          <div class="reading-box" id="microReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <span></span>
+          <button class="btn-sm" onclick="switchChapter('ch2')">ไปบทที่ 2: การเคลื่อนที่แนวตรง →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 2 ==================== -->
+    <div id="view-ch2" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 2</span>
+        <h2>การเคลื่อนที่แนวตรง (Linear Motion)</h2>
+        <p>รวมสูตรคำนวณการเคลื่อนที่แนวราบและแนวดิ่ง (5 สูตรสุวัท) พร้อมหลักการอ่านความชันและพื้นที่ใต้กราฟ <strong>s–t, v–t, a–t</strong> และโปรแกรมจำลองกราฟแบบโต้ตอบ</p>
+      </section>
+
+      <!-- SECTION 2.1: KINEMATICS FORMULAS -->
+      <section class="card" id="sec-ch2-formulas">
+        <div class="section-title">
+          <div class="section-num">2.1</div>
+          <h3>สูตรการเคลื่อนที่แนวตรง (ความเร็วคงตัว vs ความเร่งคงตัว)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>อัตราเร็วเฉลี่ย & ความเร็วเฉลี่ย</h5>
+            <div class="formula-box">
+              <span class="eq-line"><var>v</var><sub>av</sub> = <span class="frac"><span class="num"><var>s</var><sub>รวม</sub></span><span class="den"><var>t</var></span></span> &nbsp; (ระยะทาง / เวลา)</span>
+              <span class="eq-line"><var>v</var><sub>av</sub> = <span class="frac"><span class="num">Δ<var>x</var></span><span class="den">Δ<var>t</var></span></span> &nbsp; (การกระจัด / เวลา)</span>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h5>ความเร่งเฉลี่ย (Acceleration)</h5>
+            <div class="formula-box">
+              <span class="eq-line"><var>a</var> = <span class="frac"><span class="num"><var>v</var> − <var>u</var></span><span class="den"><var>t</var></span></span> = <span class="frac"><span class="num">Δ<var>v</var></span><span class="den">Δ<var>t</var></span></span></span>
+            </div>
+          </div>
+        </div>
+
+        <h4>5 สูตรหลักเมื่อความเร่งคงตัว (SUVAT)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>ลำดับ</th><th>สูตรคำนวณ</th><th>ตัวแปรที่ไม่มี</th><th>ใช้เมื่อ</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="mono"><span class="nowrap-eq"><var>v</var> = <var>u</var> + <var>at</var></span></td><td><span class="pill red">ไม่มี s</span></td><td>ไม่ทราบและไม่ถามหาการกระจัด</td></tr>
+              <tr><td>2</td><td class="mono"><span class="nowrap-eq"><var>s</var> = <span class="frac"><span class="num"><var>u</var> + <var>v</var></span><span class="den">2</span></span> · <var>t</var></span></td><td><span class="pill red">ไม่มี a</span></td><td>ไม่ทราบความเร่ง แต่รู้ความเร็วต้น-ปลาย</td></tr>
+              <tr><td>3</td><td class="mono"><span class="nowrap-eq"><var>s</var> = <var>ut</var> + ½<var>at</var>²</span></td><td><span class="pill red">ไม่มี v</span></td><td>ไม่ทราบความเร็วปลาย</td></tr>
+              <tr><td>4</td><td class="mono"><span class="nowrap-eq"><var>s</var> = <var>vt</var> − ½<var>at</var>²</span></td><td><span class="pill red">ไม่มี u</span></td><td>ไม่ทราบความเร็วต้น</td></tr>
+              <tr><td>5</td><td class="mono"><span class="nowrap-eq"><var>v</var>² = <var>u</var>² + 2<var>as</var></span></td><td><span class="pill red">ไม่มี t</span></td><td>ไม่ทราบเวลาและไม่ถามหาเวลา</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tool-box">
+          <div class="tool-title">🧮 เครื่องมือคำนวณ 5 สูตรอัตโนมัติ (กรอก 3 ช่องที่ทราบ)</div>
+          <div class="kin-grid">
+            <div class="field"><label for="kinU">ความเร็วต้น u (m/s)</label><input type="number" id="kinU" value="0" step="any" oninput="solveKinematics()" /></div>
+            <div class="field"><label for="kinV">ความเร็วปลาย v (m/s)</label><input type="number" id="kinV" value="" step="any" placeholder="เว้นว่าง" oninput="solveKinematics()" /></div>
+            <div class="field"><label for="kinA">ความเร่ง a (m/s²)</label><input type="number" id="kinA" value="4" step="any" oninput="solveKinematics()" /></div>
+            <div class="field"><label for="kinS">การกระจัด s (m)</label><input type="number" id="kinS" value="" step="any" placeholder="เว้นว่าง" oninput="solveKinematics()" /></div>
+            <div class="field"><label for="kinT">เวลา t (s)</label><input type="number" id="kinT" value="5" step="any" oninput="solveKinematics()" /></div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+            <button class="btn-sm outline" onclick="setKinPreset(0, '', 4, '', 5)">ตัวอย่าง 1: ออกตัวจากหยุดนิ่ง</button>
+            <button class="btn-sm outline" onclick="setKinPreset(20, 0, -5, '', '')">ตัวอย่าง 2: รถเบรกจนหยุด</button>
+            <button class="btn-sm outline" onclick="setKinPreset(30, 0, -10, '', '')">ตัวอย่าง 3: โยนขึ้นจุดสูงสุด</button>
+            <button class="btn-sm secondary" onclick="setKinPreset('', '', '', '', '')">ล้างค่าทั้งหมด</button>
+          </div>
+          <div class="conv-result" id="kinOutput"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 2.2: VERTICAL MOTION -->
+      <section class="card" id="sec-ch2-vertical">
+        <div class="section-title">
+          <div class="section-num">2.2</div>
+          <h3>การตกอิสระในแนวดิ่ง (g ≈ 9.8 หรือ 10 m/s²)</h3>
+        </div>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>5 สูตรแนวดิ่ง (เปลี่ยน a → g และ s → Δy)</h5>
+            <div class="formula-box">
+              <span class="eq-line">1) &nbsp;<var>v</var> = <var>u</var> + <var>gt</var></span>
+              <span class="eq-line">2) &nbsp;Δ<var>y</var> = <span class="frac"><span class="num"><var>u</var> + <var>v</var></span><span class="den">2</span></span> · <var>t</var></span>
+              <span class="eq-line">3) &nbsp;Δ<var>y</var> = <var>ut</var> + ½<var>gt</var>²</span>
+              <span class="eq-line">4) &nbsp;Δ<var>y</var> = <var>vt</var> − ½<var>gt</var>²</span>
+              <span class="eq-line">5) &nbsp;<var>v</var>² = <var>u</var>² + 2<var>g</var>Δ<var>y</var></span>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h5>หลักการแทนเครื่องหมาย (+ / −)</h5>
+            <ul>
+              <li><strong>ปล่อยวัตถุตกอิสระ:</strong> <span class="mono">u = 0</span>, ให้ทิศลงเป็นบวก (<span class="mono">g = +9.8 m/s²</span>)</li>
+              <li><strong>โยนขึ้นแนวดิ่ง:</strong> ให้ทิศขึ้นเป็นบวก (<span class="mono">u &gt; 0</span>) ดังนั้น <span class="mono">g = −9.8 m/s²</span></li>
+              <li><strong>ณ จุดสูงสุด:</strong> ความเร็ว <span class="mono">v = 0</span> (แต่ความเร่ง <span class="mono">g</span> คงเดิม)</li>
+              <li><strong>ตกต่ำกว่าจุดโยน:</strong> การกระจัด <span class="mono">Δy</span> มีค่าติดลบ (−)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2.3: MOTION GRAPHS -->
+      <section class="card" id="sec-ch2-graphs">
+        <div class="section-title">
+          <div class="section-num">2.3</div>
+          <h3>กราฟการเคลื่อนที่ s–t, v–t, a–t</h3>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ชนิดกราฟ</th>
+                <th><span class="nowrap-eq">ความชัน (Slope = <span class="frac"><span class="num">Δแกนตั้ง</span><span class="den">Δแกนนอน</span></span>)</span></th>
+                <th>พื้นที่ใต้กราฟ (Area)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. กราฟตำแหน่ง–เวลา (s–t)</strong></td>
+                <td><span class="pill blue">ความเร็ว (v)</span></td>
+                <td><span class="pill">ไม่มีความหมายทางฟิสิกส์</span></td>
+              </tr>
+              <tr>
+                <td><strong>2. กราฟความเร็ว–เวลา (v–t)</strong></td>
+                <td><span class="pill green">ความเร่ง (a)</span></td>
+                <td><span class="pill blue">การกระจัด (s)</span> (บวกขนาดพื้นที่ทั้งหมด = ระยะทาง)</td>
+              </tr>
+              <tr>
+                <td><strong>3. กราฟความเร่ง–เวลา (a–t)</strong></td>
+                <td>อัตราการเปลี่ยนความเร่ง (Jerk)</td>
+                <td><span class="pill green">ความเร็วที่เปลี่ยนไป (Δv = v − u)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-3" id="ch2BasicGraphsGrid"></div>
+      </section>
+
+      <!-- SECTION 2.4: INTERACTIVE MOTION GRAPH SIMULATOR -->
+      <section class="card" id="sec-ch2-sim">
+        <div class="section-title">
+          <div class="section-num">2.4</div>
+          <h3>โปรแกรมจำลองกราฟ s–t, v–t, a–t แบบโต้ตอบ</h3>
+        </div>
+
+        <p>เลือกรูปแบบการเคลื่อนที่และเลื่อนเวลา (<var>t</var>) เพื่อสังเกตความสัมพันธ์ระหว่างความชันกับพื้นที่ใต้กราฟทั้ง 3 กราฟพร้อมกัน</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm outline active-tab" id="btnModeConstV" onclick="setGraphPreset('const_v')">1. ความเร็วคงตัว (a = 0)</button>
+            <button class="btn-sm outline" id="btnModeConstA" onclick="setGraphPreset('const_a')">2. เร่งคงตัว (u = 0, a = 2)</button>
+            <button class="btn-sm outline" id="btnModeBrake" onclick="setGraphPreset('brake')">3. เบรกจนหยุด (u = 20, a = −2)</button>
+            <button class="btn-sm outline" id="btnModeThrow" onclick="setGraphPreset('throw_up')">4. โยนขึ้นแนวดิ่ง (u = 30, g = −10)</button>
+            <button class="btn-sm outline" id="btnModeCustom" onclick="setGraphPreset('custom')">5. ปรับค่า u, a เอง</button>
+          </div>
+
+          <div id="customGraphInputs" class="controls-grid-spacious" style="display:none;">
+            <div class="control-group">
+              <div class="control-header">
+                <span>ความเร็วต้น (<var>u</var>)</span>
+                <span class="val-badge"><span id="lblCustomU">4</span> m/s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderCustomU', -1)">−</button>
+                <input type="range" id="sliderCustomU" min="-10" max="20" step="1" value="4" oninput="renderMotionGraphs()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderCustomU', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <span>ความเร่ง (<var>a</var>)</span>
+                <span class="val-badge"><span id="lblCustomA">2</span> m/s²</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderCustomA', -0.5)">−</button>
+                <input type="range" id="sliderCustomA" min="-5" max="5" step="0.5" value="2" oninput="renderMotionGraphs()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderCustomA', 0.5)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="graphs-3col">
+            <div class="graph-box">
+              <div class="graph-box-title" style="color:#1e3a8a;">กราฟการกระจัด–เวลา (s–t)</div>
+              <svg id="svgGraphS" viewBox="0 0 320 210" width="100%" height="auto"></svg>
+            </div>
+            <div class="graph-box">
+              <div class="graph-box-title" style="color:#0f766e;">กราฟความเร็ว–เวลา (v–t)</div>
+              <svg id="svgGraphV" viewBox="0 0 320 210" width="100%" height="auto"></svg>
+            </div>
+            <div class="graph-box">
+              <div class="graph-box-title" style="color:#6d28d9;">กราฟความเร่ง–เวลา (a–t)</div>
+              <svg id="svgGraphA" viewBox="0 0 320 210" width="100%" height="auto"></svg>
+            </div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <span>เลื่อนเวลาที่สนใจ (<var>t</var>)</span>
+                <span class="val-badge"><span id="lblGraphTime">6.00</span> s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderGraphTime', -1)">−</button>
+                <input type="range" id="sliderGraphTime" min="0" max="100" step="1" value="60" oninput="renderMotionGraphs()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderGraphTime', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="reading-box" id="graphReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch1')">← กลับบทที่ 1: ธรรมชาติและพัฒนาการฯ</button>
+          <button class="btn-sm" onclick="switchChapter('ch3')">ไปบทที่ 3: แรงและกฎการเคลื่อนที่ →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 3 ==================== -->
+    <div id="view-ch3" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 3</span>
+        <h2>แรงและกฎการเคลื่อนที่ (Forces & Laws of Motion)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: การรวมแรง กฎของนิวตัน แรงเสียดทาน แรงดึงดูดระหว่างมวล ตารางสูตรลัดระบบมวล-รอก-ลิฟต์-พื้นเอียง พร้อมรูปการแตกแรง 6 กรณีมาตรฐาน</p>
+      </section>
+
+      <!-- SECTION 3.1: FORMULA CHEAT SHEET -->
+      <section class="card" id="sec-ch3-formulas">
+        <div class="section-title">
+          <div class="section-num">3.1</div>
+          <h3>รวมสูตรแรงและกฎการเคลื่อนที่ (Formula Cheat Sheet)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. การรวมแรงและการแตกแรง</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แรงลัพธ์ทำมุม θ: &nbsp;<var>R</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>F</var>₁² + <var>F</var>₂² + 2<var>F</var>₁<var>F</var>₂cosθ</span></span></span>
+              <span class="eq-line">• ทิศแรงลัพธ์กับ <var>F</var>₁: &nbsp;tan α = <span class="frac"><span class="num"><var>F</var>₂ sinθ</span><span class="den"><var>F</var>₁ + <var>F</var>₂ cosθ</span></span></span>
+              <span class="eq-line">• แตกแรงชิดมุม θ: &nbsp;<var>F</var><sub>ชิดมุม</sub> = <var>F</var> cosθ</span>
+              <span class="eq-line">• แตกแรงไกลมุม θ: &nbsp;<var>F</var><sub>ไกลมุม</sub> = <var>F</var> sinθ</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. กฎการเคลื่อนที่ของนิวตัน (Newton's Laws)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• กฎข้อที่ 1 (กฎความเฉื่อย): &nbsp;∑<var>F</var> = 0 &nbsp;(นิ่ง หรือ <var>v</var> คงตัว)</span>
+              <span class="eq-line">• กฎข้อที่ 2 (กฎความเร่ง): &nbsp;∑<var>F</var> = <var>ma</var> &nbsp;หรือ&nbsp; <var>a</var> = <span class="frac"><span class="num">∑<var>F</var></span><span class="den"><var>m</var></span></span></span>
+              <span class="eq-line">• กฎข้อที่ 3 (กิริยา-ปฏิกิริยา): &nbsp;<var>F</var><sub>12</sub> = −<var>F</var><sub>21</sub></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. สูตรแรงพื้นฐาน</h5>
+            <div class="formula-box">
+              <span class="eq-line">• น้ำหนัก (Weight): &nbsp;<var>W</var> = <var>mg</var></span>
+              <span class="eq-line">• แรงเสียดทานสถิตสูงสุด: &nbsp;<var>f</var><sub>s,max</sub> = μ<sub>s</sub><var>N</var></span>
+              <span class="eq-line">• แรงเสียดทานจลน์: &nbsp;<var>f</var><sub>k</sub> = μ<sub>k</sub><var>N</var></span>
+              <span class="eq-line">• แรงสปริง (กฎของฮุก): &nbsp;<var>F</var><sub>s</sub> = <var>kx</var></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. แรงดึงดูดระหว่างมวลและสนามโน้มถ่วง</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แรงดึงดูดระหว่างมวล: &nbsp;<var>F</var><sub>g</sub> = <span class="frac"><span class="num"><var>G</var> · <var>m</var>₁ · <var>m</var>₂</span><span class="den"><var>R</var>²</span></span></span>
+              <span class="eq-line">• สนามโน้มถ่วงของดาว: &nbsp;<var>g</var> = <span class="frac"><span class="num"><var>G</var> · <var>M</var></span><span class="den"><var>R</var>²</span></span></span>
+              <span class="eq-line">• ค่าคงตัวโน้มถ่วงสากล: &nbsp;<var>G</var> = 6.67 × 10⁻¹¹ N·m²/kg²</span>
+            </div>
+          </div>
+        </div>
+
+        <h4>5. ตารางสูตรลัดระบบที่พบบ่อย</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รูปแบบระบบ</th>
+                <th>สูตรลัดพร้อมใช้งาน</th>
+                <th>เงื่อนไข / หมายเหตุ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ระบบมวลผูกเชือก / วางติดกัน</strong></td>
+                <td class="mono" style="font-size:1.05rem;">
+                  <span class="nowrap-eq"><var>a</var> = <span class="frac"><span class="num">∑<var>F</var><sub>ฉุด</sub> − ∑<var>F</var><sub>ต้าน</sub></span><span class="den">∑<var>m</var></span></span></span>
+                </td>
+                <td>คิดรวมทั้งระบบเป็นก้อนเดียว</td>
+              </tr>
+              <tr>
+                <td><strong>รอกเดี่ยวตายตัว (มวล m₁ &gt; m₂)</strong></td>
+                <td class="mono" style="font-size:1.05rem;">
+                  <span class="nowrap-eq"><var>a</var> = <span class="frac"><span class="num">(<var>m</var>₁ − <var>m</var>₂)<var>g</var></span><span class="den"><var>m</var>₁ + <var>m</var>₂</span></span></span> &nbsp;,&nbsp;
+                  <span class="nowrap-eq"><var>T</var> = <span class="frac"><span class="num">2<var>m</var>₁<var>m</var>₂<var>g</var></span><span class="den"><var>m</var>₁ + <var>m</var>₂</span></span></span>
+                </td>
+                <td>รอกลื่นและเชือกเบา</td>
+              </tr>
+              <tr>
+                <td><strong>ลิฟต์เคลื่อนที่ด้วยความเร่ง a</strong></td>
+                <td class="mono" style="font-size:1.05rem;"><span class="nowrap-eq"><var>N</var> = <var>m</var>(<var>g</var> ± <var>a</var>)</span> &nbsp;หรือ&nbsp; <span class="nowrap-eq"><var>T</var> = <var>m</var>(<var>g</var> ± <var>a</var>)</span></td>
+                <td>เร่งขึ้นใช้ (+a), เร่งลงใช้ (−a), คงตัวใช้ a = 0</td>
+              </tr>
+              <tr>
+                <td><strong>ไถลลงพื้นเอียงลื่นทำมุม θ</strong></td>
+                <td class="mono" style="font-size:1.05rem;"><span class="nowrap-eq"><var>a</var> = <var>g</var> · sinθ</span></td>
+                <td>ไม่มีแรงเสียดทาน (μ = 0)</td>
+              </tr>
+              <tr>
+                <td><strong>ไถลลงพื้นเอียงฝืดทำมุม θ</strong></td>
+                <td class="mono" style="font-size:1.05rem;"><span class="nowrap-eq"><var>a</var> = <var>g</var>(sinθ − μ<sub>k</sub> · cosθ)</span></td>
+                <td>มีแรงเสียดทานจลน์ต้านขึ้นพื้นเอียง</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 3.2: 6 FORCE DECOMPOSITION CASES -->
+      <section class="card" id="sec-ch3-decomp">
+        <div class="section-title">
+          <div class="section-num">3.2</div>
+          <h3>รูปประกอบการแตกแรงในกรณีต่างๆ (6 กรณีมาตรฐาน)</h3>
+        </div>
+
+        <p>หลักจำ: <strong>"ชิดมุมใช้ cosθ, ไกลมุมใช้ sinθ"</strong> — เส้นทึบคือแรงจริง ส่วนเส้นประคือแรงย่อยที่แตกเข้าแกนตั้งฉากกันแล้ว</p>
+
+        <div class="decomp-grid" id="decompCardsGrid"></div>
+      </section>
+
+      <!-- SECTION 3.3: INCLINED PLANE SIMULATOR -->
+      <section class="card" id="sec-ch3-sim">
+        <div class="section-title">
+          <div class="section-num">3.3</div>
+          <h3>โปรแกรมจำลองการแตกแรงบนพื้นเอียง (Inclined Plane)</h3>
+        </div>
+
+        <p>ปรับ <strong>มุมพื้นเอียง (θ)</strong>, <strong>มวลวัตถุ (m)</strong> และ <strong>สัมประสิทธิ์ความเสียดทาน (μ)</strong> เพื่อดูขนาดเวกเตอร์ที่เปลี่ยนไปและการคำนวณอัตโนมัติ (กำหนด g = 10 m/s²)</p>
+
+        <div class="sim-panel">
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header">
+                <span>มุมพื้นเอียง (θ)</span>
+                <span class="val-badge"><span id="lblIncTheta">30</span>°</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderIncTheta', -1)">−</button>
+                <input type="range" id="sliderIncTheta" min="0" max="60" step="1" value="30" oninput="renderInclineSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderIncTheta', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <span>มวลวัตถุ (<var>m</var>)</span>
+                <span class="val-badge"><span id="lblIncMass">5</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderIncMass', -1)">−</button>
+                <input type="range" id="sliderIncMass" min="1" max="20" step="1" value="5" oninput="renderInclineSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderIncMass', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <span>สัมประสิทธิ์ความเสียดทาน (μ)</span>
+                <span class="val-badge"><span id="lblIncMu">0.20</span></span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderIncMu', -0.05)">−</button>
+                <input type="range" id="sliderIncMu" min="0" max="0.8" step="0.05" value="0.2" oninput="renderInclineSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderIncMu', 0.05)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="inclineSimSvg" viewBox="0 0 720 265" width="100%" height="auto"></svg>
+          </div>
+
+          <div class="reading-box" id="inclineReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch2')">← กลับบทที่ 2: การเคลื่อนที่แนวตรง</button>
+          <button class="btn-sm" onclick="switchChapter('ch4')">ไปบทที่ 4: สมดุลกล →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 4 ==================== -->
+    <div id="view-ch4" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 4</span>
+        <h2>สมดุลกล (Mechanical Equilibrium)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: เงื่อนไขสมดุลต่อการเลื่อนที่และการหมุน ทฤษฎีของลามี จุดศูนย์กลางมวล โมเมนต์ การล้มเทียบกับการไถล เสถียรภาพของสมดุล พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองคานสมดุล</p>
+      </section>
+
+      <!-- SECTION 4.1: EQUILIBRIUM CHEAT SHEET -->
+      <section class="card" id="sec-ch4-formulas">
+        <div class="section-title">
+          <div class="section-num">4.1</div>
+          <h3>รวมสูตรสมดุลกล (Formula Cheat Sheet)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. เงื่อนไขสมดุลสมบูรณ์ (Equilibrium Conditions)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• สมดุลต่อการเลื่อนที่: &nbsp;∑<var>F</var> = 0 &nbsp;⇒&nbsp; ∑<var>F</var><sub>x</sub> = 0 , ∑<var>F</var><sub>y</sub> = 0</span>
+              <span class="eq-line">• สมดุลต่อการหมุน: &nbsp;∑<var>M</var> = 0 &nbsp;⇒&nbsp; ∑<var>M</var><sub>ทวน</sub> = ∑<var>M</var><sub>ตาม</sub></span>
+              <span class="eq-line">• แรงขึ้น = แรงลง &nbsp;|&nbsp; แรงซ้าย = แรงขวา</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. ทฤษฎีของลามี (Lami's Theorem: 3 แรงร่วมจุด)</h5>
+            <div class="formula-box">
+              <span class="eq-line"><span class="frac"><span class="num"><var>F</var>₁</span><span class="den">sinθ₁</span></span> = <span class="frac"><span class="num"><var>F</var>₂</span><span class="den">sinθ₂</span></span> = <span class="frac"><span class="num"><var>F</var>₃</span><span class="den">sinθ₃</span></span></span>
+              <span class="eq-line">• หลักสามเหลี่ยมแทนแรง: อัตราส่วน <span class="frac"><span class="num">แรง</span><span class="den">ความยาวด้านที่ขนาน</span></span> เท่ากันทุกด้าน</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. จุดศูนย์กลางมวล (CM) และจุดศูนย์ถ่วง (CG)</h5>
+            <div class="formula-box">
+              <span class="eq-line"><var>x</var><sub>cm</sub> = <span class="frac"><span class="num"><var>m</var>₁<var>x</var>₁ + <var>m</var>₂<var>x</var>₂ + ... + <var>m</var>ₙ<var>x</var>ₙ</span><span class="den"><var>m</var>₁ + <var>m</var>₂ + ... + <var>m</var>ₙ</span></span></span>
+              <span class="eq-line"><var>y</var><sub>cm</sub> = <span class="frac"><span class="num"><var>m</var>₁<var>y</var>₁ + <var>m</var>₂<var>y</var>₂ + ... + <var>m</var>ₙ<var>y</var>ₙ</span><span class="den"><var>m</var>₁ + <var>m</var>₂ + ... + <var>m</var>ₙ</span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. โมเมนต์ของแรง และโมเมนต์ของแรงคู่ควบ</h5>
+            <div class="formula-box">
+              <span class="eq-line">• โมเมนต์ของแรง: &nbsp;<var>M</var> = <var>F</var> · <var>l</var><sub>⊥</sub> = <var>F</var> · <var>r</var> sinθ &nbsp;(หน่วย N·m)</span>
+              <span class="eq-line">• โมเมนต์แรงคู่ควบ: &nbsp;<var>M</var><sub>c</sub> = <var>F</var> · <var>d</var> &nbsp;(<var>d</var> = ระยะตั้งฉากระหว่างคู่แรง)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-card" style="margin-top: 14px;">
+          <h5>5. การล้ม vs การไถล (วัตถุฐานกว้าง <var>w</var> ผลักด้วยแรง <var>F</var> ที่ความสูง <var>y</var>)</h5>
+          <div class="formula-box">
+            <span class="eq-line">• เริ่มไถลเมื่อ: &nbsp;<var>F</var><sub>ไถล</sub> = μ<sub>s</sub><var>mg</var> &nbsp;&nbsp;|&nbsp;&nbsp; เริ่มล้มเมื่อ: &nbsp;<var>F</var><sub>ล้ม</sub> = <span class="frac"><span class="num"><var>mg</var> · <var>w</var></span><span class="den">2<var>y</var></span></span></span>
+            <span class="eq-line">• สรุปเงื่อนไข: &nbsp;ถ้า μ<sub>s</sub> &lt; <span class="frac"><span class="num"><var>w</var></span><span class="den">2<var>y</var></span></span> ⇒ <strong>ไถลก่อนล้ม</strong> &nbsp;&nbsp;|&nbsp;&nbsp; ถ้า μ<sub>s</sub> &gt; <span class="frac"><span class="num"><var>w</var></span><span class="den">2<var>y</var></span></span> ⇒ <strong>ล้มก่อนไถล</strong></span>
+          </div>
+        </div>
+
+        <h4>6. เสถียรภาพของสมดุล 3 แบบ (เปรียบเทียบตำแหน่งจุด CG)</h4>
+        <div class="grid-3">
+          <div class="mini-card" style="text-align:center;">
+            <h5>สมดุลเสถียร (Stable)</h5>
+            <svg viewBox="0 0 200 100" width="100%" height="auto" style="max-width:190px;">
+              <line x1="20" y1="84" x2="180" y2="84" stroke="#475569" stroke-width="2"/>
+              <polygon points="100,18 66,84 134,84" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+              <circle cx="100" cy="64" r="4.5" fill="#dc2626"/>
+              <text x="110" y="68" font-size="11" font-weight="700" fill="#dc2626">CG</text>
+              <path d="M100 56 L100 42" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <polygon points="100,38 96,44 104,44" fill="#0f766e"/>
+            </svg>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0;">เอียงแล้ว <strong>CG สูงขึ้น</strong> → กลับมาตั้งเหมือนเดิม</p>
+          </div>
+
+          <div class="mini-card" style="text-align:center;">
+            <h5>สมดุลไม่เสถียร (Unstable)</h5>
+            <svg viewBox="0 0 200 100" width="100%" height="auto" style="max-width:190px;">
+              <line x1="20" y1="84" x2="180" y2="84" stroke="#475569" stroke-width="2"/>
+              <polygon points="100,84 68,18 132,18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+              <circle cx="100" cy="38" r="4.5" fill="#dc2626"/>
+              <text x="110" y="42" font-size="11" font-weight="700" fill="#dc2626">CG</text>
+              <path d="M100 46 L100 60" stroke="#b45309" stroke-width="1.8" stroke-dasharray="3 2"/>
+              <polygon points="100,64 96,58 104,58" fill="#b45309"/>
+            </svg>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0;">เอียงแล้ว <strong>CG ต่ำลง</strong> → ล้มทันทีไม่กลับที่เดิม</p>
+          </div>
+
+          <div class="mini-card" style="text-align:center;">
+            <h5>สมดุลสะเทิน (Neutral)</h5>
+            <svg viewBox="0 0 200 100" width="100%" height="auto" style="max-width:190px;">
+              <line x1="20" y1="84" x2="180" y2="84" stroke="#475569" stroke-width="2"/>
+              <circle cx="100" cy="54" r="30" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+              <circle cx="100" cy="54" r="4.5" fill="#dc2626"/>
+              <text x="110" y="58" font-size="11" font-weight="700" fill="#dc2626">CG</text>
+              <line x1="58" y1="54" x2="142" y2="54" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3"/>
+            </svg>
+            <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:0;">กลิ้งแล้ว <strong>CG สูงเท่าเดิม</strong> → สมดุลในตำแหน่งใหม่</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4.2: 6 STANDARD EQUILIBRIUM CASES -->
+      <section class="card" id="sec-ch4-cases">
+        <div class="section-title">
+          <div class="section-num">4.2</div>
+          <h3>รูปประกอบกรณีมาตรฐานของสมดุลกล (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดการเขียนแรงและสมการลัดพร้อมใช้งานของโจทย์สมดุลกลยอดฮิตทั้ง 6 รูปแบบ</p>
+        <div class="decomp-grid" id="ch4CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 4.3: INTERACTIVE BEAM EQUILIBRIUM SIMULATOR -->
+      <section class="card" id="sec-ch4-sim">
+        <div class="section-title">
+          <div class="section-num">4.3</div>
+          <h3>โปรแกรมจำลองคานสมดุลแบบโต้ตอบ (Lever / Beam Equilibrium)</h3>
+        </div>
+
+        <p>คานยาว <strong>10 เมตร</strong> (สเกลซ้าย −5 m ถึงขวา +5 m โดยมีจุดหมุนอยู่กึ่งกลาง 0 m) ลองปรับมวลและระยะห่างจากจุดหมุนเพื่อดูการเอียงของคานและโมเมนต์สุทธิแบบเรียลไทม์ (กำหนด g = 10 m/s²)</p>
+
+        <div class="sim-panel">
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>มวลฝั่งซ้าย (<var>m</var>₁)</span>
+                <span class="val-badge"><span id="lblBeamM1">6</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamM1', -1)">−</button>
+                <input type="range" id="sliderBeamM1" min="1" max="20" step="1" value="6" oninput="renderBeamSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamM1', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>ระยะฝั่งซ้าย (<var>d</var>₁)</span>
+                <span class="val-badge"><span id="lblBeamD1">3.0</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamD1', -0.5)">−</button>
+                <input type="range" id="sliderBeamD1" min="0.5" max="5" step="0.5" value="3" oninput="renderBeamSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamD1', 0.5)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>มวลฝั่งขวา (<var>m</var>₂)</span>
+                <span class="val-badge"><span id="lblBeamM2">9</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamM2', -1)">−</button>
+                <input type="range" id="sliderBeamM2" min="1" max="20" step="1" value="9" oninput="renderBeamSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamM2', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ระยะฝั่งขวา (<var>d</var>₂)</span>
+                <span class="val-badge"><span id="lblBeamD2">2.0</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamD2', -0.5)">−</button>
+                <input type="range" id="sliderBeamD2" min="0.5" max="5" step="0.5" value="2" oninput="renderBeamSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamD2', 0.5)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header" style="color:#475569;">
+                <span>มวลคาน (<var>m</var><sub>beam</sub>)</span>
+                <span class="val-badge"><span id="lblBeamMb">4</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamMb', -1)">−</button>
+                <input type="range" id="sliderBeamMb" min="0" max="10" step="1" value="4" oninput="renderBeamSim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderBeamMb', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm" onclick="balanceBeamAuto()">⚖️ ปรับระยะ d₂ ให้สมดุลอัตโนมัติ</button>
+            <button class="btn-sm outline" onclick="randomizeBeam()">🎲 สุ่มโจทย์</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="beamSimSvg" viewBox="0 0 720 270" width="100%" height="auto"></svg>
+          </div>
+
+          <div class="reading-box" id="beamReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch3')">← กลับบทที่ 3: แรงและกฎการเคลื่อนที่</button>
+          <button class="btn-sm" onclick="switchChapter('ch5')">ไปบทที่ 5: งานและพลังงาน →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 5 ==================== -->
+    <div id="view-ch5" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 5</span>
+        <h2>งานและพลังงาน (Work and Energy)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: งาน กำลัง พลังงานกล ทฤษฎีบทงาน–พลังงาน กฎการอนุรักษ์พลังงานกล และเครื่องกลอย่างง่าย พร้อมภาพประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองรางโค้งอนุรักษ์พลังงาน</p>
+      </section>
+
+      <!-- SECTION 5.1: WORK & ENERGY CHEAT SHEET -->
+      <section class="card" id="sec-ch5-formulas">
+        <div class="section-title">
+          <div class="section-num">5.1</div>
+          <h3>รวมสูตรงาน กำลัง และพลังงาน (Formula Cheat Sheet)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. งาน (Work, <var>W</var>) — หน่วย จูล (J)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แรงคงตัว: &nbsp;<var>W</var> = <var>Fs</var> cosθ &nbsp;(0° → +<var>Fs</var>, 90° → 0, 180° → −<var>Fs</var>)</span>
+              <span class="eq-line">• แรงไม่คงตัว: &nbsp;<var>W</var> = พื้นที่ใต้กราฟ <var>F</var>–<var>s</var></span>
+              <span class="eq-line">• งานแรงสปริง: &nbsp;<var>W</var><sub>s</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>kx</var>² = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>k</var>(<var>x</var>₂² − <var>x</var>₁²)</span>
+              <span class="eq-line">• งานยกวัตถุแนวดิ่ง (<var>v</var> คงตัว): &nbsp;<var>W</var> = <var>mgh</var></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. กำลัง (Power, <var>P</var>) — หน่วย วัตต์ (W = J/s)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• กำลังเฉลี่ย: &nbsp;<var>P</var> = <span class="frac"><span class="num"><var>W</var></span><span class="den"><var>t</var></span></span> = <span class="frac"><span class="num"><var>Fs</var> cosθ</span><span class="den"><var>t</var></span></span> = <var>Fv</var><sub>av</sub> cosθ</span>
+              <span class="eq-line">• กำลังชั่วขณะ: &nbsp;<var>P</var> = <var>Fv</var> cosθ</span>
+              <span class="eq-line">• กำลังม้า: &nbsp;1 hp ≈ 746 W</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. พลังงานกล (Mechanical Energy, <var>E</var>)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• พลังงานจลน์: &nbsp;<var>E</var><sub>k</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>mv</var>²</span>
+              <span class="eq-line">• พลังงานศักย์โน้มถ่วง: &nbsp;<var>E</var><sub>p</sub> = <var>mgh</var></span>
+              <span class="eq-line">• พลังงานศักย์ยืดหยุ่น: &nbsp;<var>E</var><sub>ps</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>kx</var>² = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>Fx</var></span>
+              <span class="eq-line">• พลังงานกลรวม: &nbsp;<var>E</var> = <var>E</var><sub>k</sub> + <var>E</var><sub>p</sub> + <var>E</var><sub>ps</sub></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. ทฤษฎีบทงาน–พลังงาน & กฎอนุรักษ์พลังงานกล</h5>
+            <div class="formula-box">
+              <span class="eq-line">• งาน–พลังงานจลน์: &nbsp;<var>W</var><sub>รวม</sub> = Δ<var>E</var><sub>k</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>mv</var>² − <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>mu</var>²</span>
+              <span class="eq-line">• อนุรักษ์พลังงาน (ไม่มี <var>f</var>): &nbsp;<var>E</var>₁ = <var>E</var>₂</span>
+              <span class="eq-line">&nbsp;&nbsp;⇒ <var>E</var><sub>k1</sub> + <var>E</var><sub>p1</sub> = <var>E</var><sub>k2</sub> + <var>E</var><sub>p2</sub></span>
+              <span class="eq-line">• มีแรงภายนอก/แรงเสียดทาน: &nbsp;<var>E</var>₁ + <var>W</var><sub>F</sub> − <var>W</var><sub>f</sub> = <var>E</var>₂</span>
+            </div>
+          </div>
+        </div>
+
+        <h4>5. เครื่องกลอย่างง่าย (Simple Machines) และประสิทธิภาพ</h4>
+        <div class="callout info">
+          <strong>ประสิทธิภาพ (Efficiency):</strong> &nbsp;
+          <span class="mono nowrap-eq">Eff = <span class="frac"><span class="num"><var>W</var><sub>out</sub></span><span class="den"><var>W</var><sub>in</sub></span></span> × 100% = <span class="frac"><span class="num"><var>P</var><sub>out</sub></span><span class="den"><var>P</var><sub>in</sub></span></span> × 100%</span>
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong>การได้เปรียบเชิงกล:</strong> &nbsp;
+          <span class="mono nowrap-eq">M.A. = <span class="frac"><span class="num"><var>W</var></span><span class="den"><var>E</var></span></span></span> ,
+          <span class="mono nowrap-eq">M.A.<sub>อุดมคติ</sub> = <span class="frac"><span class="num"><var>s</var><sub>E</sub></span><span class="den"><var>s</var><sub>W</sub></span></span></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>เครื่องกลอย่างง่าย</th>
+                <th>สมการอุดมคติ (<var>E</var>·<var>s</var><sub>E</sub> = <var>W</var>·<var>s</var><sub>W</sub>)</th>
+                <th>การได้เปรียบเชิงกลอุดมคติ (M.A.)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. คาน (Lever)</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>E</var> · <var>L</var><sub>E</sub> = <var>W</var> · <var>L</var><sub>W</sub></span></td>
+                <td class="mono"><span class="nowrap-eq"><span class="frac"><span class="num"><var>L</var><sub>E</sub></span><span class="den"><var>L</var><sub>W</sub></span></span></span></td>
+              </tr>
+              <tr>
+                <td><strong>2. พื้นเอียง (Inclined Plane)</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>E</var> · <var>L</var> = <var>W</var> · <var>h</var></span></td>
+                <td class="mono"><span class="nowrap-eq"><span class="frac"><span class="num"><var>L</var></span><span class="den"><var>h</var></span></span> = <span class="frac"><span class="num">1</span><span class="den">sinθ</span></span></span></td>
+              </tr>
+              <tr>
+                <td><strong>3. รอกเดี่ยวตายตัว</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>E</var> = <var>W</var></span></td>
+                <td class="mono">1</td>
+              </tr>
+              <tr>
+                <td><strong>4. รอกเดี่ยวเคลื่อนที่ / พวงรอก</strong></td>
+                <td class="mono">
+                  <span class="nowrap-eq">1 ตัว: <var>E</var> = <span class="frac"><span class="num"><var>W</var></span><span class="den">2</span></span></span> &nbsp;|&nbsp;
+                  <span class="nowrap-eq">แยกเชือก <var>n</var> ตัว: <var>E</var> = <span class="frac"><span class="num"><var>W</var></span><span class="den">2ⁿ</span></span></span> &nbsp;|&nbsp;
+                  <span class="nowrap-eq">เชือกเดี่ยว <var>n</var> เส้น: <var>E</var> = <span class="frac"><span class="num"><var>W</var></span><span class="den"><var>n</var></span></span></span>
+                </td>
+                <td class="mono">2 &nbsp;|&nbsp; 2ⁿ &nbsp;|&nbsp; <var>n</var></td>
+              </tr>
+              <tr>
+                <td><strong>5. ล้อและเพลา (Wheel & Axle)</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>E</var> · <var>R</var> = <var>W</var> · <var>r</var></span></td>
+                <td class="mono"><span class="nowrap-eq"><span class="frac"><span class="num"><var>R</var></span><span class="den"><var>r</var></span></span></span></td>
+              </tr>
+              <tr>
+                <td><strong>6. สกรู (Screw)</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>E</var> · 2π<var>R</var> = <var>W</var> · <var>p</var></span></td>
+                <td class="mono"><span class="nowrap-eq"><span class="frac"><span class="num">2π<var>R</var></span><span class="den"><var>p</var></span></span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 5.2: 6 STANDARD WORK & ENERGY CASES -->
+      <section class="card" id="sec-ch5-cases">
+        <div class="section-title">
+          <div class="section-num">5.2</div>
+          <h3>รูปประกอบกรณีมาตรฐานของงานและพลังงาน (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดและสูตรลัดสำหรับโจทย์งาน พลังงาน สปริง ลูกตุ้ม และพื้นเอียงที่มีแรงเสียดทาน</p>
+        <div class="decomp-grid" id="ch5CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 5.3: INTERACTIVE ENERGY CONSERVATION SIMULATOR -->
+      <section class="card" id="sec-ch5-sim">
+        <div class="section-title">
+          <div class="section-num">5.3</div>
+          <h3>โปรแกรมจำลองกฎการอนุรักษ์พลังงานกล (รางโค้ง / Roller Coaster)</h3>
+        </div>
+
+        <p>สังเกตการเปลี่ยนรูปพลังงานระหว่าง <strong>พลังงานศักย์โน้มถ่วง (<var>E</var><sub>p</sub>)</strong>, <strong>พลังงานจลน์ (<var>E</var><sub>k</sub>)</strong> และ <strong>พลังงานที่สูญเสียจากแรงเสียดทาน (<var>E</var><sub>loss</sub>)</strong> ตลอดแนวรางโค้ง (กำหนด <var>g</var> = 10 m/s²)</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm" id="btnEnergyPlay" onclick="toggleEnergyPlay()">▶ เล่นแอนิเมชัน</button>
+            <button class="btn-sm secondary" onclick="resetEnergySim()">↺ รีเซ็ต</button>
+            <button class="btn-sm outline" onclick="setEnergyPreset(2, 0, 0)">รางลื่นสนิท (อนุรักษ์ 100%)</button>
+            <button class="btn-sm outline" onclick="setEnergyPreset(2, 0, 25)">มีแรงเสียดทาน (สูญเสียความร้อน)</button>
+            <button class="btn-sm outline" onclick="setEnergyPreset(2, 6, 0)">มีแรงส่งต้น (u = 6 m/s)</button>
+          </div>
+
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <span>ตำแหน่งบนรางโค้ง</span>
+                <span class="val-badge"><span id="lblEnergyPos">0.0</span>%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyPos', -2)">−</button>
+                <input type="range" id="sliderEnergyPos" min="0" max="100" step="0.5" value="0" oninput="onEnergySliderInput()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyPos', 2)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>มวลวัตถุ (<var>m</var>)</span>
+                <span class="val-badge"><span id="lblEnergyMass">2</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyMass', -1)">−</button>
+                <input type="range" id="sliderEnergyMass" min="1" max="10" step="1" value="2" oninput="renderEnergySim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyMass', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ความเร็วเริ่มต้น (<var>u</var>)</span>
+                <span class="val-badge"><span id="lblEnergyU">0</span> m/s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyU', -1)">−</button>
+                <input type="range" id="sliderEnergyU" min="0" max="10" step="1" value="0" oninput="renderEnergySim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyU', 1)">+</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <div class="control-header" style="color:#b45309;">
+                <span>สูญเสียแรงเสียดทาน</span>
+                <span class="val-badge"><span id="lblEnergyFric">0</span>%</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyFric', -5)">−</button>
+                <input type="range" id="sliderEnergyFric" min="0" max="40" step="5" value="0" oninput="renderEnergySim()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderEnergyFric', 5)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="energySimSvg" viewBox="0 0 740 275" width="100%" height="auto"></svg>
+          </div>
+
+          <div class="reading-box" id="energyReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch4')">← กลับบทที่ 4: สมดุลกล</button>
+          <button class="btn-sm" onclick="switchChapter('ch6')">ไปบทที่ 6: โมเมนตัมและการชน →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 6 ==================== -->
+    <div id="view-ch6" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 6</span>
+        <h2>โมเมนตัมและการชน (Momentum and Collisions)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: โมเมนตัม แรงดลและการดล กฎการอนุรักษ์โมเมนตัม การชนแบบยืดหยุ่นและไม่ยืดหยุ่น การดีดตัวแยกจากกัน สัมประสิทธิ์การกระดอน (<var>e</var>) พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองการชน 1 มิติ</p>
+      </section>
+
+      <!-- SECTION 6.1: MOMENTUM & IMPULSE CHEAT SHEET -->
+      <section class="card" id="sec-ch6-formulas">
+        <div class="section-title">
+          <div class="section-num">6.1</div>
+          <h3>รวมสูตรโมเมนตัม แรงดล และการดล (Formula Cheat Sheet)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. โมเมนตัม (Momentum, <var>p</var>) — หน่วย kg·m/s</h5>
+            <div class="formula-box">
+              <span class="eq-line">• โมเมนตัมเชิงเส้น: &nbsp;<var>p</var> = <var>mv</var> &nbsp;(ทิศเดียวกับความเร็ว <var>v</var>)</span>
+              <span class="eq-line">• ความสัมพันธ์กับพลังงานจลน์: &nbsp;<var>E</var><sub>k</sub> = <span class="frac"><span class="num"><var>p</var>²</span><span class="den">2<var>m</var></span></span></span>
+              <span class="eq-line">• หาโมเมนตัมจากพลังงานจลน์: &nbsp;<var>p</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand">2<var>mE</var><sub>k</sub></span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. การดล (Impulse, <var>I</var>) และแรงดล (<var>F</var>)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• การดล (หน่วย N·s): &nbsp;<var>I</var> = Δ<var>p</var> = <var>mv</var> − <var>mu</var> = <var>m</var>(<var>v</var> − <var>u</var>)</span>
+              <span class="eq-line">• แรงดลเฉลี่ย (หน่วย N): &nbsp;<var>F</var> = <span class="frac"><span class="num">Δ<var>p</var></span><span class="den">Δ<var>t</var></span></span> = <span class="frac"><span class="num"><var>m</var>(<var>v</var> − <var>u</var>)</span><span class="den">Δ<var>t</var></span></span></span>
+              <span class="eq-line">• กราฟแรง–เวลา (<var>F</var>–<var>t</var>): &nbsp;<var>I</var> = Δ<var>p</var> = พื้นที่ใต้กราฟ <var>F</var>–<var>t</var></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. การหาขนาด Δ<var>p</var> เมื่อทิศทางเปลี่ยน</h5>
+            <div class="formula-box">
+              <span class="eq-line">• ทิศตรงข้าม (สะท้อนกลับทางเดิม): &nbsp;|Δ<var>p</var>| = <var>m</var>(|<var>v</var>| + |<var>u</var>|)</span>
+              <span class="eq-line">• ตั้งฉากกัน (90°): &nbsp;|Δ<var>p</var>| = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>p</var>₁² + <var>p</var>₂²</span></span></span>
+              <span class="eq-line">• ทำมุม θ ใดๆ ต่อกัน: &nbsp;|Δ<var>p</var>| = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>p</var>₁² + <var>p</var>₂² − 2<var>p</var>₁<var>p</var>₂cosθ</span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. กฎการอนุรักษ์โมเมนตัม (เมื่อ ∑<var>F</var><sub>ภายนอก</sub> = 0)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• โมเมนตัมก่อนชน = โมเมนตัมหลังชน: &nbsp;∑<var>p</var><sub>ก่อน</sub> = ∑<var>p</var><sub>หลัง</sub></span>
+              <span class="eq-line">• ระบบ 2 วัตถุ: &nbsp;<var>m</var>₁<var>u</var>₁ + <var>m</var>₂<var>u</var>₂ = <var>m</var>₁<var>v</var>₁ + <var>m</var>₂<var>v</var>₂</span>
+              <span class="eq-line">• 2 มิติ (แยกแกน X, Y): &nbsp;∑<var>p</var><sub>x,ก่อน</sub> = ∑<var>p</var><sub>x,หลัง</sub> , ∑<var>p</var><sub>y,ก่อน</sub> = ∑<var>p</var><sub>y,หลัง</sub></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6.2: COLLISION TYPES & COEFFICIENT OF RESTITUTION -->
+      <section class="card" id="sec-ch6-collisions">
+        <div class="section-title">
+          <div class="section-num">6.2</div>
+          <h3>การชน การระเบิด และสัมประสิทธิ์การกระดอน (<var>e</var>)</h3>
+        </div>
+
+        <div class="callout info">
+          <strong>สัมประสิทธิ์การกระดอน (Coefficient of Restitution, <var>e</var>):</strong> &nbsp;
+          <span class="mono nowrap-eq"><var>e</var> = <span class="frac"><span class="num"><var>v</var>₂ − <var>v</var>₁</span><span class="den"><var>u</var>₁ − <var>u</var>₂</span></span> = <span class="frac"><span class="num">ความเร็วสัมพัทธ์หลังชน</span><span class="den">ความเร็วสัมพัทธ์ก่อนชน</span></span></span>
+          &nbsp;&nbsp;|&nbsp;&nbsp;
+          <strong>ตกกระทบพื้นแล้วกระดอนขึ้น:</strong> &nbsp;
+          <span class="mono nowrap-eq"><var>e</var> = <span class="frac"><span class="num"><var>v</var></span><span class="den"><var>u</var></span></span> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>h</var>₂</span><span class="den"><var>h</var>₁</span></span></span></span></span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รูปแบบการชน / การเคลื่อนที่</th>
+                <th>ค่า <var>e</var></th>
+                <th>การอนุรักษ์โมเมนตัม (<var>p</var>) & พลังงานจลน์ (<var>E</var><sub>k</sub>)</th>
+                <th>สูตรลัดและข้อสังเกตสำคัญ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. การชนแบบยืดหยุ่นสมบูรณ์<br>(Elastic Collision)</strong></td>
+                <td class="mono"><span class="pill green"><var>e</var> = 1</span></td>
+                <td>
+                  • อนุรักษ์ <var>p</var> (<span class="mono">∑<var>p</var><sub>ก่อน</sub> = ∑<var>p</var><sub>หลัง</sub></span>)<br>
+                  • อนุรักษ์ <var>E</var><sub>k</sub> (<span class="mono">∑<var>E</var><sub>k,ก่อน</sub> = ∑<var>E</var><sub>k,หลัง</sub></span>)
+                </td>
+                <td class="mono">
+                  <span class="eq-line">• <var>u</var>₁ + <var>v</var>₁ = <var>u</var>₂ + <var>v</var>₂</span>
+                  <span class="eq-line">• ถ้า <var>m</var>₁ = <var>m</var>₂ ⇒ <strong>สลับความเร็วกัน</strong> (<var>v</var>₁ = <var>u</var>₂ , <var>v</var>₂ = <var>u</var>₁)</span>
+                  <span class="eq-line">• ชน 2 มิติ (<var>m</var>₁ = <var>m</var>₂, <var>u</var>₂ = 0) ⇒ แยกทำมุม <strong>θ₁ + θ₂ = 90°</strong></span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. การชนแบบไม่ยืดหยุ่นทั่วไป<br>(Inelastic Collision)</strong></td>
+                <td class="mono"><span class="pill blue">0 &lt; <var>e</var> &lt; 1</span></td>
+                <td>
+                  • อนุรักษ์ <var>p</var> (<span class="mono">∑<var>p</var><sub>ก่อน</sub> = ∑<var>p</var><sub>หลัง</sub></span>)<br>
+                  • <strong>ไม่</strong>อนุรักษ์ <var>E</var><sub>k</sub> (<span class="mono">∑<var>E</var><sub>k,ก่อน</sub> &gt; ∑<var>E</var><sub>k,หลัง</sub></span>)
+                </td>
+                <td class="mono">
+                  <span class="eq-line">• <var>v</var>₂ − <var>v</var>₁ = <var>e</var>(<var>u</var>₁ − <var>u</var>₂)</span>
+                  <span class="eq-line">• พลังงานสูญเสีย: Δ<var>E</var><sub>loss</sub> = <var>E</var><sub>k,ก่อน</sub> − <var>E</var><sub>k,หลัง</sub></span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. การชนแบบไม่ยืดหยุ่นสมบูรณ์<br>(ชนแล้วติดกันไป)</strong></td>
+                <td class="mono"><span class="pill red"><var>e</var> = 0</span></td>
+                <td>
+                  • อนุรักษ์ <var>p</var> (<span class="mono">∑<var>p</var><sub>ก่อน</sub> = ∑<var>p</var><sub>หลัง</sub></span>)<br>
+                  • สูญเสีย <var>E</var><sub>k</sub> <strong>มากที่สุด</strong>
+                </td>
+                <td class="mono">
+                  <span class="eq-line">• <var>m</var>₁<var>u</var>₁ + <var>m</var>₂<var>u</var>₂ = (<var>m</var>₁ + <var>m</var>₂)<var>v</var></span>
+                  <span class="eq-line">• <var>v</var> = <span class="frac"><span class="num"><var>m</var>₁<var>u</var>₁ + <var>m</var>₂<var>u</var>₂</span><span class="den"><var>m</var>₁ + <var>m</var>₂</span></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. การดีดตัวแยกจากกัน / การระเบิด<br>(Explosion / Recoil)</strong></td>
+                <td class="mono">—</td>
+                <td>
+                  • อนุรักษ์ <var>p</var> (ถ้าเริ่มจากนิ่ง <span class="mono">∑<var>p</var><sub>หลัง</sub> = 0</span>)<br>
+                  • พลังงานจลน์เพิ่มขึ้นจากพลังงานภายใน
+                </td>
+                <td class="mono">
+                  <span class="eq-line">• 2 ชิ้นเริ่มจากนิ่ง: <var>m</var>₁<var>v</var>₁ = <var>m</var>₂<var>v</var>₂ (ทิศตรงข้าม)</span>
+                  <span class="eq-line">• อัตราส่วนพลังงานจลน์: <span class="frac"><span class="num"><var>E</var><sub>k1</sub></span><span class="den"><var>E</var><sub>k2</sub></span></span> = <span class="frac"><span class="num"><var>m</var>₂</span><span class="den"><var>m</var>₁</span></span></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 6.3: 6 STANDARD MOMENTUM & COLLISION CASES -->
+      <section class="card" id="sec-ch6-cases">
+        <div class="section-title">
+          <div class="section-num">6.3</div>
+          <h3>รูปประกอบกรณีมาตรฐานของโมเมนตัมและการชน (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดการกำหนดเครื่องหมายบวก–ลบ การแตกเวกเตอร์โมเมนตัม 2 มิติ และสูตรลัดพร้อมใช้งาน</p>
+        <div class="decomp-grid" id="ch6CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 6.4: INTERACTIVE 1D COLLISION SIMULATOR -->
+      <section class="card" id="sec-ch6-sim">
+        <div class="section-title">
+          <div class="section-num">6.4</div>
+          <h3>โปรแกรมจำลองการชน 1 มิติ (1D Collision & Explosion Simulator)</h3>
+        </div>
+
+        <p>ปรับมวล (<var>m</var>₁, <var>m</var>₂), ความเร็วต้น (<var>u</var>₁, <var>u</var>₂) และสัมประสิทธิ์การกระดอน (<var>e</var>) เพื่อสังเกตการเคลื่อนที่ก่อนชน–หลังชน พร้อมดูค่าโมเมนตัม พลังงานจลน์ และการดลแบบเรียลไทม์ (กำหนดทิศขวาเป็น <strong>+</strong> และทิศซ้ายเป็น <strong>−</strong>)</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm" id="btnColPlay" onclick="toggleCollisionPlay()">▶ เริ่มจำลองการชน</button>
+            <button class="btn-sm secondary" onclick="resetCollisionSim()">↺ รีเซ็ตตำแหน่ง</button>
+            <button class="btn-sm outline" onclick="setCollisionPreset(4, 6, 4, 0, 1.0)">ยืดหยุ่นมวลเท่ากัน (สลับความเร็ว)</button>
+            <button class="btn-sm outline" onclick="setCollisionPreset(6, 5, 3, -4, 1.0)">ชนประสานงา (e = 1)</button>
+            <button class="btn-sm outline" onclick="setCollisionPreset(5, 8, 3, 0, 0.0)">ชนติดกันไป (e = 0)</button>
+            <button class="btn-sm outline" onclick="setCollisionPreset(2, 0, 6, 0, 1.0, true)">ดีดตัวแยกจากกัน (ระเบิด)</button>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>มวลก้อนที่ 1 (<var>m</var>₁)</span>
+                <span class="val-badge"><span id="lblColM1">4</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColM1', -1)">−</button>
+                <input type="range" id="sliderColM1" min="1" max="10" step="1" value="4" oninput="onCollisionParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColM1', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>ความเร็วต้น <var>m</var>₁ (<var>u</var>₁)</span>
+                <span class="val-badge"><span id="lblColU1">+6</span> m/s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColU1', -1)">−</button>
+                <input type="range" id="sliderColU1" min="-10" max="10" step="1" value="6" oninput="onCollisionParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColU1', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>มวลก้อนที่ 2 (<var>m</var>₂)</span>
+                <span class="val-badge"><span id="lblColM2">4</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColM2', -1)">−</button>
+                <input type="range" id="sliderColM2" min="1" max="10" step="1" value="4" oninput="onCollisionParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColM2', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ความเร็วต้น <var>m</var>₂ (<var>u</var>₂)</span>
+                <span class="val-badge"><span id="lblColU2">0</span> m/s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColU2', -1)">−</button>
+                <input type="range" id="sliderColU2" min="-10" max="10" step="1" value="0" oninput="onCollisionParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColU2', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#b45309;">
+                <span>สัมประสิทธิ์การกระดอน (<var>e</var>)</span>
+                <span class="val-badge"><span id="lblColE">1.00</span></span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColE', -0.1)">−</button>
+                <input type="range" id="sliderColE" min="0" max="1" step="0.1" value="1" oninput="onCollisionParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderColE', 0.1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="padding:8px;">
+            <canvas id="collisionCanvas" style="width:100%; height:230px; display:block; border-radius:8px; background:#f8fafc;"></canvas>
+          </div>
+
+          <div class="reading-box" id="collisionReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch5')">← กลับบทที่ 5: งานและพลังงาน</button>
+          <button class="btn-sm" onclick="switchChapter('ch7')">ไปบทที่ 7: การเคลื่อนที่แนวโค้ง →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 7 ==================== -->
+    <div id="view-ch7" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.4 • บทที่ 7</span>
+        <h2>การเคลื่อนที่แนวโค้ง (Curvilinear Motion)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: การเคลื่อนที่แบบโพรเจกไทล์ และการเคลื่อนที่แบบวงกลม (รถเลี้ยวโค้ง ลูกตุ้มกรวย วงกลมแนวดิ่ง ดาวเทียม) พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองการยิงโพรเจกไทล์</p>
+      </section>
+
+      <!-- SECTION 7.1: PROJECTILE MOTION CHEAT SHEET -->
+      <section class="card" id="sec-ch7-proj">
+        <div class="section-title">
+          <div class="section-num">7.1</div>
+          <h3>รวมสูตรการเคลื่อนที่แบบโพรเจกไทล์ (Projectile Motion)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. หลักคิดแยกแกนตั้งฉาก (แกน X และ แกน Y)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แกน X (<var>a</var><sub>x</sub> = 0, คงตัว): &nbsp;<var>u</var><sub>x</sub> = <var>v</var><sub>x</sub> = <var>u</var> cosθ , &nbsp;<var>s</var><sub>x</sub> = <var>u</var><sub>x</sub><var>t</var></span>
+              <span class="eq-line">• แกน Y (<var>a</var><sub>y</sub> = <var>g</var>): &nbsp;<var>u</var><sub>y</sub> = <var>u</var> sinθ , &nbsp;ใช้ 5 สูตรสุวัทแนวดิ่ง</span>
+              <span class="eq-line">• ความเร็วลัพธ์ ณ เวลาใดๆ: &nbsp;<var>v</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>v</var><sub>x</sub>² + <var>v</var><sub>y</sub>²</span></span> , &nbsp;tanα = <span class="frac"><span class="num"><var>v</var><sub>y</sub></span><span class="den"><var>v</var><sub>x</sub></span></span></span>
+              <span class="eq-line">• ณ จุดสูงสุด: &nbsp;<var>v</var><sub>y</sub> = 0 &nbsp;⇒&nbsp; <var>v</var> = <var>v</var><sub>x</sub> = <var>u</var> cosθ</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. สูตรลัดยิงจากพื้นราบตกที่ระดับเดิม (Δ<var>y</var> = 0)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• เวลาขึ้นจุดสูงสุด: &nbsp;<var>t</var><sub>ขึ้น</sub> = <span class="frac"><span class="num"><var>u</var> sinθ</span><span class="den"><var>g</var></span></span> &nbsp;|&nbsp; เวลารวม: &nbsp;<var>T</var> = <span class="frac"><span class="num">2<var>u</var> sinθ</span><span class="den"><var>g</var></span></span></span>
+              <span class="eq-line">• ความสูงสูงสุด: &nbsp;<var>H</var><sub>max</sub> = <span class="frac"><span class="num"><var>u</var>² sin²θ</span><span class="den">2<var>g</var></span></span></span>
+              <span class="eq-line">• ระยะตกไกลแนวราบ: &nbsp;<var>R</var> = <span class="frac"><span class="num"><var>u</var>² sin2θ</span><span class="den"><var>g</var></span></span> &nbsp;(ไกลสุดที่ θ = 45° ⇒ <var>R</var><sub>max</sub> = <span class="frac"><span class="num"><var>u</var>²</span><span class="den"><var>g</var></span></span>)</span>
+              <span class="eq-line">• ความสัมพันธ์ <var>H</var> กับ <var>R</var>: &nbsp;<span class="frac"><span class="num"><var>H</var><sub>max</sub></span><span class="den"><var>R</var></span></span> = <span class="frac"><span class="num">tanθ</span><span class="den">4</span></span> &nbsp;(θ₁ + θ₂ = 90° ⇒ <var>R</var> เท่ากัน)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-card" style="margin-top:14px;">
+          <h5>3. กรณียิงในแนวระดับจากที่สูง <var>h</var> (θ = 0° ⇒ <var>u</var><sub>x</sub> = <var>u</var> , <var>u</var><sub>y</sub> = 0)</h5>
+          <div class="formula-box">
+            <span class="eq-line">• เวลาตกถึงพื้น: &nbsp;<var>t</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num">2<var>h</var></span><span class="den"><var>g</var></span></span></span></span> &nbsp;&nbsp;|&nbsp;&nbsp; ระยะตกแนวราบ: &nbsp;<var>s</var><sub>x</sub> = <var>u</var><span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num">2<var>h</var></span><span class="den"><var>g</var></span></span></span></span> &nbsp;&nbsp;|&nbsp;&nbsp; อัตราเร็วกระทบพื้น: &nbsp;<var>v</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>u</var>² + 2<var>gh</var></span></span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 7.2: CIRCULAR MOTION CHEAT SHEET -->
+      <section class="card" id="sec-ch7-circ">
+        <div class="section-title">
+          <div class="section-num">7.2</div>
+          <h3>รวมสูตรการเคลื่อนที่แบบวงกลม (Circular Motion)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. ปริมาณพื้นฐานของการเคลื่อนที่วงกลม</h5>
+            <div class="formula-box">
+              <span class="eq-line">• คาบ (<var>T</var>) และความถี่ (<var>f</var>): &nbsp;<var>f</var> = <span class="frac"><span class="num">1</span><span class="den"><var>T</var></span></span> = <span class="frac"><span class="num">จำนวนรอบ</span><span class="den">เวลา</span></span></span>
+              <span class="eq-line">• อัตราเร็วเชิงมุม (rad/s): &nbsp;ω = <span class="frac"><span class="num">Δθ</span><span class="den"><var>t</var></span></span> = <span class="frac"><span class="num">2π</span><span class="den"><var>T</var></span></span> = 2π<var>f</var></span>
+              <span class="eq-line">• อัตราเร็วเชิงเส้น (m/s): &nbsp;<var>v</var> = <span class="frac"><span class="num">2π<var>R</var></span><span class="den"><var>T</var></span></span> = 2π<var>fR</var> = ω<var>R</var></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. ความเร่งและแรงเข้าสู่ศูนย์กลาง (<var>a</var><sub>c</sub>, <var>F</var><sub>c</sub>)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• ความเร่งสู่ศูนย์กลาง: &nbsp;<var>a</var><sub>c</sub> = <span class="frac"><span class="num"><var>v</var>²</span><span class="den"><var>R</var></span></span> = ω²<var>R</var> = <span class="frac"><span class="num">4π²<var>R</var></span><span class="den"><var>T</var>²</span></span></span>
+              <span class="eq-line">• แรงเข้าสู่ศูนย์กลาง: &nbsp;∑<var>F</var><sub>c</sub> = <var>ma</var><sub>c</sub> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span> = <var>m</var>ω²<var>R</var></span>
+              <span class="eq-line">• วงกลมไม่สม่ำเสมอ (มี <var>a</var><sub>t</sub>): &nbsp;<var>a</var><sub>รวม</sub> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>a</var><sub>c</sub>² + <var>a</var><sub>t</sub>²</span></span></span>
+            </div>
+          </div>
+        </div>
+
+        <h4>3. ตารางสูตรลัดการเคลื่อนที่วงกลมที่ออกสอบบ่อย</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รูปแบบการเคลื่อนที่วงกลม</th>
+                <th>สมการหลัก (∑<var>F</var><sub>c</sub> = <var>mv</var>²/<var>R</var>)</th>
+                <th>สูตรลัดพร้อมใช้งาน</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. รถเลี้ยวโค้งบนถนนพื้นราบ</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>f</var><sub>s</sub> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span> ⇒ μ<sub>s</sub><var>mg</var> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span></span></td>
+                <td class="mono"><span class="nowrap-eq"><var>v</var><sub>max</sub> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand">μ<sub>s</sub><var>gR</var></span></span></span></td>
+              </tr>
+              <tr>
+                <td><strong>2. ถนนยกโค้งลื่นมุม θ / จักรยานเอียง / ลูกตุ้มกรวย</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>N</var> sinθ = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span> , <var>N</var> cosθ = <var>mg</var></span></td>
+                <td class="mono"><span class="nowrap-eq">tanθ = <span class="frac"><span class="num"><var>v</var>²</span><span class="den"><var>gR</var></span></span> = <span class="frac"><span class="num">ω²<var>R</var></span><span class="den"><var>g</var></span></span> ⇒ <var>v</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>gR</var> tanθ</span></span></span></td>
+              </tr>
+              <tr>
+                <td><strong>3. วงกลมแนวดิ่ง (จุดสูงสุด & จุดต่ำสุด)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">จุดบนสุด: <var>T</var><sub>บน</sub> + <var>mg</var> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span></span>
+                  <span class="eq-line">จุดล่างสุด: <var>T</var><sub>ล่าง</sub> − <var>mg</var> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span></span>
+                </td>
+                <td class="mono">
+                  <span class="eq-line">ความเร็วต่ำสุดที่จุดบน (ไม่หลุด): <var>v</var><sub>min</sub> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>gR</var></span></span></span>
+                  <span class="eq-line">ขับข้ามสะพานโค้ง (ไม่ลอย): <var>v</var><sub>max</sub> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>gR</var></span></span></span>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. รถไต่ถัง (ผนังทรงกระบอกแนวดิ่ง)</strong></td>
+                <td class="mono"><span class="nowrap-eq"><var>N</var> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>R</var></span></span> , <var>f</var><sub>s</sub> = μ<sub>s</sub><var>N</var> = <var>mg</var></span></td>
+                <td class="mono"><span class="nowrap-eq"><var>v</var><sub>min</sub> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>gR</var></span><span class="den">μ<sub>s</sub></span></span></span></span></span></td>
+              </tr>
+              <tr>
+                <td><strong>5. ดาวเทียมโคจรรอบดาวมวล <var>M</var> รัศมี <var>r</var></strong></td>
+                <td class="mono"><span class="nowrap-eq"><span class="frac"><span class="num"><var>GMm</var></span><span class="den"><var>r</var>²</span></span> = <span class="frac"><span class="num"><var>mv</var>²</span><span class="den"><var>r</var></span></span> = <var>m</var>(<span class="frac"><span class="num">2π</span><span class="den"><var>T</var></span></span>)²<var>r</var></span></td>
+                <td class="mono">
+                  <span class="eq-line"><var>v</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>GM</var></span><span class="den"><var>r</var></span></span></span></span> &nbsp;|&nbsp; กฎเคปเลอร์: <span class="frac"><span class="num"><var>T</var>²</span><span class="den"><var>r</var>³</span></span> = <span class="frac"><span class="num">4π²</span><span class="den"><var>GM</var></span></span></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7.3: 6 STANDARD CURVILINEAR CASES -->
+      <section class="card" id="sec-ch7-cases">
+        <div class="section-title">
+          <div class="section-num">7.3</div>
+          <h3>รูปประกอบกรณีมาตรฐานของการเคลื่อนที่แนวโค้ง (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดการแตกองค์ประกอบความเร็วโพรเจกไทล์ และการแตกแรงเข้าสู่ศูนย์กลางในกรณีวงกลมรูปแบบต่างๆ</p>
+        <div class="decomp-grid" id="ch7CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 7.4: INTERACTIVE PROJECTILE MOTION SIMULATOR -->
+      <section class="card" id="sec-ch7-sim">
+        <div class="section-title">
+          <div class="section-num">7.4</div>
+          <h3>โปรแกรมจำลองการยิงโพรเจกไทล์ (Projectile Motion Simulator)</h3>
+        </div>
+
+        <p>ปรับ <strong>ความเร็วต้น (<var>u</var>)</strong>, <strong>มุมยิง (θ)</strong> และ <strong>ความสูงฐานยิง (<var>h</var>₀)</strong> พร้อมดูเวกเตอร์องค์ประกอบ <strong style="color:#1d4ed8;"><var>v</var><sub>x</sub></strong> (คงที่ตลอดทาง) และ <strong style="color:#0f766e;"><var>v</var><sub>y</sub></strong> (เปลี่ยนตามแรงโน้มถ่วง) แบบเรียลไทม์ (กำหนด <var>g</var> = 10 m/s²)</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm" id="btnProjPlay" onclick="toggleProjPlay()">▶ ยิงวัตถุ</button>
+            <button class="btn-sm secondary" onclick="resetProjSim()">↺ รีเซ็ต</button>
+            <button class="btn-sm outline" onclick="setProjPreset(25, 45, 0)">ยิงไกลสุด (45°)</button>
+            <button class="btn-sm outline" onclick="setProjPreset(25, 30, 0)">มุม 30° (คู่สมมาตร)</button>
+            <button class="btn-sm outline" onclick="setProjPreset(25, 60, 0)">มุม 60° (ตกไกลเท่า 30°)</button>
+            <button class="btn-sm outline" onclick="setProjPreset(20, 0, 20)">ยิงแนวราบจากหน้าผา (0°, h=20m)</button>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>ความเร็วต้น (<var>u</var>)</span>
+                <span class="val-badge"><span id="lblProjU">25</span> m/s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjU', -1)">−</button>
+                <input type="range" id="sliderProjU" min="5" max="40" step="1" value="25" oninput="onProjParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjU', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>มุมยิง (θ)</span>
+                <span class="val-badge"><span id="lblProjAngle">45</span>°</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjAngle', -5)">−</button>
+                <input type="range" id="sliderProjAngle" min="0" max="85" step="5" value="45" oninput="onProjParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjAngle', 5)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#b45309;">
+                <span>ความสูงฐานยิง (<var>h</var>₀)</span>
+                <span class="val-badge"><span id="lblProjH0">0</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjH0', -2)">−</button>
+                <input type="range" id="sliderProjH0" min="0" max="30" step="2" value="0" oninput="onProjParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjH0', 2)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <span>เลื่อนเวลาในวิถีโค้ง (<var>t</var>)</span>
+                <span class="val-badge"><span id="lblProjT">0.00</span> s</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjT', -2)">−</button>
+                <input type="range" id="sliderProjT" min="0" max="100" step="1" value="0" oninput="onProjTimeSlider()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderProjT', 2)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="padding:8px;">
+            <canvas id="projectileCanvas" style="width:100%; height:270px; display:block; border-radius:8px; background:#f8fafc;"></canvas>
+          </div>
+
+          <div class="reading-box" id="projectileReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch6')">← กลับบทที่ 6: โมเมนตัมและการชน</button>
+          <button class="btn-sm" onclick="switchChapter('ch8')">ไปบทที่ 8: การเคลื่อนที่แบบ SHM →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 8 ==================== -->
+    <div id="view-ch8" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.5 • บทที่ 8</span>
+        <h2>การเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย (Simple Harmonic Motion)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: สมการการกระจัด ความเร็ว ความเร่ง แรงดึงกลับ พลังงานในการสั่น มวลติดสปริง ลูกตุ้มอย่างง่าย การต่อสปริง ความถี่ธรรมชาติและการสั่นพ้อง พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองวงกลมอ้างอิงเชื่อมโยงกับมวลติดสปริง</p>
+      </section>
+
+      <!-- SECTION 8.1: SHM CORE FORMULAS & ENERGY -->
+      <section class="card" id="sec-ch8-formulas">
+        <div class="section-title">
+          <div class="section-num">8.1</div>
+          <h3>รวมสูตรการเคลื่อนที่แบบ SHM และพลังงาน (Formula Cheat Sheet)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. ปริมาณพื้นฐานและเงื่อนไข SHM</h5>
+            <div class="formula-box">
+              <span class="eq-line">• คาบ (<var>T</var>) และความถี่ (<var>f</var>): &nbsp;<var>f</var> = <span class="frac"><span class="num">1</span><span class="den"><var>T</var></span></span> = <span class="frac"><span class="num">จำนวนรอบ</span><span class="den">เวลา</span></span></span>
+              <span class="eq-line">• ความถี่เชิงมุม (rad/s): &nbsp;ω = <span class="frac"><span class="num">2π</span><span class="den"><var>T</var></span></span> = 2π<var>f</var></span>
+              <span class="eq-line">• เงื่อนไข SHM: &nbsp;<var>F</var> = −<var>kx</var> &nbsp;และ&nbsp; <var>a</var> = −ω²<var>x</var> &nbsp;(ชี้เข้าหาสมดุลเสมอ)</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. สมการเทียบเวลา <var>t</var> (เริ่มจากสมดุล vs จุดปลาย)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• การกระจัด: &nbsp;<var>x</var> = <var>A</var> sin(ω<var>t</var> + φ) &nbsp;หรือ&nbsp; <var>A</var> cos(ω<var>t</var>)</span>
+              <span class="eq-line">• ความเร็ว: &nbsp;<var>v</var> = ω<var>A</var> cos(ω<var>t</var> + φ) &nbsp;(นำหน้า <var>x</var> อยู่ <span class="frac"><span class="num">π</span><span class="den">2</span></span>)</span>
+              <span class="eq-line">• ความเร่ง: &nbsp;<var>a</var> = −ω²<var>A</var> sin(ω<var>t</var> + φ) &nbsp;(ตรงข้าม <var>x</var> อยู่ π)</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. สมการเทียบตำแหน่ง <var>x</var> และค่าสูงสุด (Max)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• ความเร็ว ณ ตำแหน่ง <var>x</var>: &nbsp;<var>v</var> = ±ω<span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>A</var>² − <var>x</var>²</span></span></span>
+              <span class="eq-line">• ความเร่ง ณ ตำแหน่ง <var>x</var>: &nbsp;<var>a</var> = −ω²<var>x</var></span>
+              <span class="eq-line">• ค่าสูงสุดที่จุดสมดุล (<var>x</var>=0): &nbsp;<var>v</var><sub>max</sub> = ω<var>A</var> , <var>a</var> = 0</span>
+              <span class="eq-line">• ค่าสูงสุดที่จุดปลาย (<var>x</var>=±<var>A</var>): &nbsp;<var>a</var><sub>max</sub> = ω²<var>A</var> , <var>v</var> = 0</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. พลังงานในการเคลื่อนที่แบบ SHM</h5>
+            <div class="formula-box">
+              <span class="eq-line">• พลังงานศักย์: &nbsp;<var>E</var><sub>p</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>kx</var>² = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>m</var>ω²<var>x</var>²</span>
+              <span class="eq-line">• พลังงานจลน์: &nbsp;<var>E</var><sub>k</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>mv</var>² = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>k</var>(<var>A</var>² − <var>x</var>²)</span>
+              <span class="eq-line">• พลังงานรวม (คงตัว): &nbsp;<var>E</var> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>kA</var>² = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>m</var>ω²<var>A</var>² = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>mv</var><sub>max</sub>²</span>
+              <span class="eq-line">• จุดที่ <var>E</var><sub>k</sub> = <var>E</var><sub>p</sub>: &nbsp;<var>x</var> = ±<span class="frac"><span class="num"><var>A</var></span><span class="den"><span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand">2</span></span></span></span> ≈ ±0.707<var>A</var></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8.2: SPRING, PENDULUM & RESONANCE TABLE -->
+      <section class="card" id="sec-ch8-systems">
+        <div class="section-title">
+          <div class="section-num">8.2</div>
+          <h3>ตารางสูตรลัดระบบสปริง ลูกตุ้มอย่างง่าย และการสั่นพ้อง</h3>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>รูปแบบระบบ SHM</th>
+                <th>ความถี่เชิงมุม (ω) และคาบ (<var>T</var>)</th>
+                <th>ข้อควรจำ / เงื่อนไขสำคัญ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. มวลติดปลายสปริง<br>(แนวราบ / แนวดิ่ง / พื้นเอียง)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">ω = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>k</var></span><span class="den"><var>m</var></span></span></span></span> &nbsp;|&nbsp; <var>T</var> = 2π<span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>m</var></span><span class="den"><var>k</var></span></span></span></span></span>
+                  <span class="eq-line"><var>f</var> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>k</var></span><span class="den"><var>m</var></span></span></span></span></span>
+                </td>
+                <td>คาบ <strong>ไม่ขึ้นกับ <var>g</var> และแอมพลิจูด <var>A</var></strong><br>แนวดิ่งยืดสมดุล <var>y</var>₀ = <var>mg</var>/<var>k</var> ⇒ <var>T</var> = 2π√(<var>y</var>₀/<var>g</var>)</td>
+              </tr>
+              <tr>
+                <td><strong>2. การต่อสปริงหลายตัว<br>(อนุกรม vs ขนาน)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">• อนุกรม: <span class="frac"><span class="num">1</span><span class="den"><var>k</var><sub>รวม</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den"><var>k</var>₁</span></span> + <span class="frac"><span class="num">1</span><span class="den"><var>k</var>₂</span></span> &nbsp;(2 ตัว: <span class="frac"><span class="num"><var>k</var>₁<var>k</var>₂</span><span class="den"><var>k</var>₁+<var>k</var>₂</span></span>)</span>
+                  <span class="eq-line">• ขนาน / ขนาบ 2 ข้าง: <var>k</var><sub>รวม</sub> = <var>k</var>₁ + <var>k</var>₂</span>
+                </td>
+                <td>ตัดสปริงยาว <var>L</var> เป็น <var>n</var> ท่อนเท่ากัน:<br>แต่ละท่อนมีค่า <span class="mono"><var>k</var>' = <var>nk</var></span> (สั้นลง → แข็งขึ้น)</td>
+              </tr>
+              <tr>
+                <td><strong>3. ลูกตุ้มอย่างง่าย<br>(Simple Pendulum)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">ω = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>g</var></span><span class="den"><var>L</var></span></span></span></span> &nbsp;|&nbsp; <var>T</var> = 2π<span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>L</var></span><span class="den"><var>g</var></span></span></span></span></span>
+                  <span class="eq-line"><var>f</var> = <span class="frac"><span class="num">1</span><span class="den">2π</span></span><span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>g</var></span><span class="den"><var>L</var></span></span></span></span></span>
+                </td>
+                <td>ใช้เมื่อมุมแกว่งเล็ก (θ ≤ 10°)<br>คาบ <strong>ไม่ขึ้นกับมวล <var>m</var></strong> (ขึ้นกับ <var>L</var> และ <var>g</var> เท่านั้น)</td>
+              </tr>
+              <tr>
+                <td><strong>4. ลูกตุ้มในลิฟต์เร่ง / รถเร่ง</strong></td>
+                <td class="mono">
+                  <span class="eq-line">• ลิฟต์เร่งขึ้น/ลง: <var>T</var> = 2π<span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>L</var></span><span class="den"><var>g</var> ± <var>a</var></span></span></span></span></span>
+                  <span class="eq-line">• รถเร่งแนวราบ: <var>g</var><sub>eff</sub> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>g</var>² + <var>a</var>²</span></span></span>
+                </td>
+                <td>ลิฟต์เร่งขึ้นใช้ (<var>g</var> + <var>a</var>) → คาบสั้นลง (แกว่งเร็วขึ้น)<br>ลิฟต์เร่งลงใช้ (<var>g</var> − <var>a</var>) → คาบยาวขึ้น (แกว่งช้าลง)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>ความถี่ธรรมชาติ (<var>f</var>₀) และการสั่นพ้อง (Resonance):</strong> วัตถุทุกชนิดมีความถี่ในการสั่นตามธรรมชาติเฉพาะตัว เมื่อมีแรงภายนอกมากระตุ้นด้วยความถี่เท่ากับความถี่ธรรมชาติ (<span class="mono"><var>f</var><sub>กระตุ้น</sub> = <var>f</var>₀</span>) วัตถุจะรับพลังงานได้มากที่สุดและสั่นด้วย <strong>แอมพลิจูดสูงสุด</strong> เรียกว่า <em>การสั่นพ้อง</em> (เช่น การไกวชิงช้าให้ถูกจังหวะ, สะพานทาโคมาถล่มจากลม, การจูนคลื่นวิทยุ)
+        </div>
+      </section>
+
+      <!-- SECTION 8.3: 6 STANDARD SHM CASES -->
+      <section class="card" id="sec-ch8-cases">
+        <div class="section-title">
+          <div class="section-num">8.3</div>
+          <h3>รูปประกอบกรณีมาตรฐานของการเคลื่อนที่แบบ SHM (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดความสัมพันธ์ระหว่างวงกลมอ้างอิง จุดสมดุล–จุดปลาย สปริง ลูกตุ้ม กราฟเฟส และกราฟพลังงาน</p>
+        <div class="decomp-grid" id="ch8CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 8.4: INTERACTIVE SHM SIMULATOR -->
+      <section class="card" id="sec-ch8-sim">
+        <div class="section-title">
+          <div class="section-num">8.4</div>
+          <h3>โปรแกรมจำลองการเคลื่อนที่แบบฮาร์มอนิกอย่างง่าย (SHM & Reference Circle)</h3>
+        </div>
+
+        <p>สังเกต <strong>เงาของจุดบนวงกลมอ้างอิง</strong> ที่ตรงกับตำแหน่งของ <strong>มวลติดสปริง</strong> ทุกขณะ พร้อมดูกราฟเฟส <strong style="color:#1d4ed8;"><var>x</var>(<var>t</var>)</strong>, <strong style="color:#0f766e;"><var>v</var>(<var>t</var>)</strong>, <strong style="color:#dc2626;"><var>a</var>(<var>t</var>)</strong> และการถ่ายโอนพลังงาน <var>E</var><sub>p</sub> ↔ <var>E</var><sub>k</sub> แบบเรียลไทม์</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm" id="btnShmPlay" onclick="toggleShmPlay()">▶ เล่นแอนิเมชัน</button>
+            <button class="btn-sm secondary" onclick="resetShmSim()">↺ รีเซ็ต (θ = 0°)</button>
+            <button class="btn-sm outline" onclick="setShmPreset(2, 32, 2.0, 0)">มาตรฐาน (ω = 4 rad/s)</button>
+            <button class="btn-sm outline" onclick="setShmPreset(1, 64, 2.5, 0)">สปริงแข็ง–สั่นเร็ว (ω = 8)</button>
+            <button class="btn-sm outline" onclick="setShmPreset(8, 32, 2.0, 0)">มวลหนัก–สั่นช้า (ω = 2)</button>
+            <button class="btn-sm outline" onclick="jumpShmPhase(90)">หยุดที่สมดุล (x = 0, v สูงสุด)</button>
+            <button class="btn-sm outline" onclick="jumpShmPhase(180)">หยุดที่ปลายซ้าย (x = −A, a สูงสุด)</button>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>มวลวัตถุ (<var>m</var>)</span>
+                <span class="val-badge"><span id="lblShmM">2</span> kg</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmM', -1)">−</button>
+                <input type="range" id="sliderShmM" min="1" max="10" step="1" value="2" oninput="onShmParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmM', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ค่าคงตัวสปริง (<var>k</var>)</span>
+                <span class="val-badge"><span id="lblShmK">32</span> N/m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmK', -4)">−</button>
+                <input type="range" id="sliderShmK" min="8" max="100" step="4" value="32" oninput="onShmParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmK', 4)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#b45309;">
+                <span>แอมพลิจูด (<var>A</var>)</span>
+                <span class="val-badge"><span id="lblShmA">2.0</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmA', -0.5)">−</button>
+                <input type="range" id="sliderShmA" min="0.5" max="3.0" step="0.5" value="2.0" oninput="onShmParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmA', 0.5)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <span>เลื่อนมุมเฟสบนวงกลมอ้างอิง (θ = ω<var>t</var>)</span>
+                <span class="val-badge"><span id="lblShmPhase">0</span>°</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmPhase', -15)">−</button>
+                <input type="range" id="sliderShmPhase" min="0" max="360" step="1" value="0" oninput="onShmPhaseSlider()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderShmPhase', 15)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="padding:8px;">
+            <canvas id="shmCanvas" style="width:100%; aspect-ratio: 720 / 300; height:auto; display:block; border-radius:8px; background:#f8fafc;"></canvas>
+          </div>
+
+          <div class="reading-box" id="shmReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch7')">← กลับบทที่ 7: การเคลื่อนที่แนวโค้ง</button>
+          <button class="btn-sm" onclick="switchChapter('ch9')">ไปบทที่ 9: คลื่น (Waves) →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 9 ==================== -->
+    <div id="view-ch9" class="chapter-view">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.5 • บทที่ 9</span>
+        <h2>คลื่น (Waves)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: องค์ประกอบของคลื่น ความต่างเฟส อัตราเร็วคลื่นในเส้นเชือกและผิวน้ำ สมบัติของคลื่น 4 ประการ (สะท้อน หักเห แทรกสอด เลี้ยวเบน) คลื่นนิ่ง พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองการซ้อนทับของคลื่น</p>
+      </section>
+
+      <!-- SECTION 9.1: WAVE BASICS, PHASE & SPEED -->
+      <section class="card" id="sec-ch9-formulas">
+        <div class="section-title">
+          <div class="section-num">9.1</div>
+          <h3>รวมสูตรองค์ประกอบของคลื่น เฟส และอัตราเร็วคลื่น</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. อัตราเร็ว คาบ ความถี่ และความยาวคลื่น</h5>
+            <div class="formula-box">
+              <span class="eq-line">• สมการคลื่นหลัก: &nbsp;<var>v</var> = <var>f</var>λ = <span class="frac"><span class="num">λ</span><span class="den"><var>T</var></span></span> = <span class="frac"><span class="num"><var>s</var></span><span class="den"><var>t</var></span></span></span>
+              <span class="eq-line">• คาบ (<var>T</var>) และความถี่ (<var>f</var>): &nbsp;<var>f</var> = <span class="frac"><span class="num">1</span><span class="den"><var>T</var></span></span> = <span class="frac"><span class="num">จำนวนลูกคลื่น</span><span class="den">เวลา (<var>t</var>)</span></span></span>
+              <span class="eq-line">• 1 ความยาวคลื่น (λ) = ระยะสัน–สัน หรือ ท้อง–ท้องที่ติดกัน</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. ความต่างเฟส (Phase Difference, Δφ)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• เทียบระยะห่าง Δ<var>x</var>: &nbsp;Δφ = <span class="frac"><span class="num">Δ<var>x</var></span><span class="den">λ</span></span>(2π) = <span class="frac"><span class="num">Δ<var>x</var></span><span class="den">λ</span></span>(360°)</span>
+              <span class="eq-line">• เทียบเวลา Δ<var>t</var>: &nbsp;Δφ = <span class="frac"><span class="num">Δ<var>t</var></span><span class="den"><var>T</var></span></span>(2π) = 2π<var>f</var>Δ<var>t</var></span>
+              <span class="eq-line">• เฟสตรงกัน: Δ<var>x</var> = <var>n</var>λ &nbsp;|&nbsp; เฟสตรงข้าม: Δ<var>x</var> = (<var>n</var> − <span class="frac"><span class="num">1</span><span class="den">2</span></span>)λ</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. อัตราเร็วคลื่นกลในตัวกลางต่างๆ</h5>
+            <div class="formula-box">
+              <span class="eq-line">• คลื่นในเส้นเชือก: &nbsp;<var>v</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>T</var></span><span class="den">μ</span></span></span></span> &nbsp;โดย μ = <span class="frac"><span class="num"><var>m</var></span><span class="den"><var>L</var></span></span></span>
+              <span class="eq-line">&nbsp;&nbsp;(<var>T</var> = แรงตึงเชือก N, μ = มวลต่อหนึ่งหน่วยความยาว kg/m)</span>
+              <span class="eq-line">• คลื่นผิวน้ำตื้น (ลึก <var>d</var>): &nbsp;<var>v</var> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>gd</var></span></span> &nbsp;⇒&nbsp; <var>v</var> ∝ <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><var>d</var></span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. หลักการซ้อนทับและคลื่นนิ่ง (Standing Wave)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• การซ้อนทับ: &nbsp;<var>y</var><sub>รวม</sub> = <var>y</var>₁ + <var>y</var>₂ (บวกแบบเวกเตอร์)</span>
+              <span class="eq-line">• ระยะบัพ–บัพ (<var>N</var>–<var>N</var>) = ปฏิบัพ–ปฏิบัพ (<var>A</var>–<var>A</var>) = <span class="frac"><span class="num">λ</span><span class="den">2</span></span></span>
+              <span class="eq-line">• ระยะบัพ–ปฏิบัพที่ติดกัน (<var>N</var>–<var>A</var>) = <span class="frac"><span class="num">λ</span><span class="den">4</span></span></span>
+              <span class="eq-line">• เชือกตรึง 2 ปลายยาว <var>L</var> (<var>n</var> ลูป): &nbsp;<var>L</var> = <var>n</var>(<span class="frac"><span class="num">λ</span><span class="den">2</span></span>) ⇒ <var>f</var><sub>n</sub> = <span class="frac"><span class="num"><var>nv</var></span><span class="den">2<var>L</var></span></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9.2: 4 WAVE PROPERTIES -->
+      <section class="card" id="sec-ch9-properties">
+        <div class="section-title">
+          <div class="section-num">9.2</div>
+          <h3>ตารางสรุปสมบัติของคลื่น 4 ประการ (สะท้อน • หักเห • แทรกสอด • เลี้ยวเบน)</h3>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>สมบัติของคลื่น</th>
+                <th>สมการและกฎสำคัญ</th>
+                <th>ข้อควรจำสำคัญที่ออกสอบบ่อย</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. การสะท้อน<br>(Reflection)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">• มุมตกกระทบ = มุมสะท้อน (θ₁ = θ₂)</span>
+                  <span class="eq-line">• ความถี่ <var>f</var>, อัตราเร็ว <var>v</var>, ความยาวคลื่น λ <strong>คงเดิม</strong></span>
+                </td>
+                <td>
+                  • <strong>ปลายตรึง (Fixed end) / รอยต่อเบา→หนัก:</strong> เฟสเปลี่ยน <strong>180°</strong> (สันกลับเป็นท้อง)<br>
+                  • <strong>ปลายอิสระ (Free end) / รอยต่อหนัก→เบา:</strong> เฟส<strong>คงเดิม 0°</strong>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. การหักเห<br>(Refraction)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">• กฎของสเนลล์: <span class="frac"><span class="num">sinθ₁</span><span class="den">sinθ₂</span></span> = <span class="frac"><span class="num"><var>v</var>₁</span><span class="den"><var>v</var>₂</span></span> = <span class="frac"><span class="num">λ₁</span><span class="den">λ₂</span></span> = <span class="sqrt"><svg class="sqrt-glyph" viewBox="0 0 14 24" preserveAspectRatio="none"><path d="M1 14 L5 22 L13 1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="radicand"><span class="frac"><span class="num"><var>d</var>₁</span><span class="den"><var>d</var>₂</span></span></span></span></span>
+                  <span class="eq-line">• มุมวิกฤต (θ₂ = 90°): sinθ<sub>c</sub> = <span class="frac"><span class="num"><var>v</var>₁</span><span class="den"><var>v</var>₂</span></span> = <span class="frac"><span class="num">λ₁</span><span class="den">λ₂</span></span></span>
+                </td>
+                <td>
+                  • <strong>ความถี่ (<var>f</var>) คงที่เสมอ!</strong> (ขึ้นกับแหล่งกำเนิดเท่านั้น)<br>
+                  • น้ำลึก → น้ำตื้น: <var>v</var> ลด, λ สั้นลง, เบนเข้าเส้นปกติ<br>
+                  • สะท้อนกลับหมดเกิดเมื่อเคลื่อนที่จาก <strong>น้ำตื้น → น้ำลึก</strong> และ θ₁ &gt; θ<sub>c</sub>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. การแทรกสอด<br>(Interference)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">• <strong>เฟสตรงกัน:</strong></span>
+                  <span class="eq-line">&nbsp;&nbsp;ปฏิบัพ (A, เสริม): |<var>S</var>₁<var>P</var> − <var>S</var>₂<var>P</var>| = <var>d</var> sinθ = <var>n</var>λ</span>
+                  <span class="eq-line">&nbsp;&nbsp;บัพ (N, หักล้าง): |<var>S</var>₁<var>P</var> − <var>S</var>₂<var>P</var>| = <var>d</var> sinθ = (<var>n</var> − <span class="frac"><span class="num">1</span><span class="den">2</span></span>)λ</span>
+                </td>
+                <td>
+                  • ใช้กับแหล่งกำเนิดอาพันธ์ (Coherent: <var>f</var> เท่ากัน, Δφ คงตัว)<br>
+                  • ถ้า <strong>เฟสตรงข้ามกัน</strong> ให้สลับสูตรกัน (บัพเป็น <var>n</var>λ, ปฏิบัพเป็น (<var>n</var> − ½)λ)<br>
+                  • หาจำนวนแนวทั้งหมด: แทน sinθ = 1 (ไม่นับกรณีลงตัวเป๊ะที่จุดแหล่งกำเนิด)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>4. การเลี้ยวเบน<br>(Diffraction)</strong></td>
+                <td class="mono">
+                  <span class="eq-line">• ช่องเปิดเดี่ยวกว้าง <var>d</var> (แนวบัพ): <var>d</var> sinθ = <var>n</var>λ</span>
+                  <span class="eq-line">• เงื่อนไขเลี้ยวเบนชัดเจน: <var>d</var> ≤ λ</span>
+                </td>
+                <td>
+                  • อธิบายด้วย<strong>หลักของฮอยเกนส์</strong> (ทุกจุดบนหน้าคลื่นเป็นแหล่งกำเนิดคลื่นย่อย)<br>
+                  • <var>d</var> ≤ λ คลื่นแผ่อ้อมเป็นวงกลมชัดเจน (ไม่เกิดแนวบัพ)<br>
+                  • <var>d</var> &gt; λ คลื่นแผ่อ้อมน้อยลงและเกิดแนวบัพจากการแทรกสอดหลังช่อง
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>สูตรหาจำนวนแนวปฏิบัพและแนวบัพ (เฟสตรงกัน):</strong> หาค่า <span class="mono"><var>n</var><sub>max</sub></span> จาก <span class="mono nowrap-eq"><var>n</var> &lt; <span class="frac"><span class="num"><var>d</var></span><span class="den">λ</span></span></span> แล้วจำนวนแนวปฏิบัพทั้งหมด = <span class="mono">2<var>n</var><sub>max</sub> + 1</span> (รวมแนวกลาง <var>A</var>₀) ส่วนแนวบัพหาจาก <span class="mono nowrap-eq"><var>n</var> − 0.5 &lt; <span class="frac"><span class="num"><var>d</var></span><span class="den">λ</span></span></span> แล้วจำนวนแนวบัพทั้งหมด = <span class="mono">2<var>n</var><sub>max</sub></span>
+        </div>
+      </section>
+
+      <!-- SECTION 9.3: 6 STANDARD WAVE CASES -->
+      <section class="card" id="sec-ch9-cases">
+        <div class="section-title">
+          <div class="section-num">9.3</div>
+          <h3>รูปประกอบกรณีมาตรฐานของคลื่น (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดองค์ประกอบคลื่น การสะท้อนปลายตรึง–ปลายอิสระ การหักเหผิวน้ำ การแทรกสอด คลื่นนิ่ง และการเลี้ยวเบน</p>
+        <div class="decomp-grid" id="ch9CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 9.4: INTERACTIVE WAVE SUPERPOSITION & STANDING WAVE SIMULATOR -->
+      <section class="card" id="sec-ch9-sim">
+        <div class="section-title">
+          <div class="section-num">9.4</div>
+          <h3>โปรแกรมจำลองการซ้อนทับของคลื่นและคลื่นนิ่ง (Wave & Standing Wave Simulator)</h3>
+        </div>
+
+        <p>เลือกโหมดเพื่อสังเกตการรวมกันของคลื่น <strong style="color:#1d4ed8;"><var>y</var>₁</strong> และ <strong style="color:#0f766e;"><var>y</var>₂</strong> จนเกิดเป็นคลื่นลัพธ์ <strong style="color:#dc2626;"><var>y</var><sub>รวม</sub> = <var>y</var>₁ + <var>y</var>₂</strong> พร้อมจุดสีแดงแสดงการสั่นขึ้น–ลงของอนุภาคตัวกลาง</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm" id="btnWavePlay" onclick="toggleWavePlay()">⏸ หยุดชั่วคราว</button>
+            <button class="btn-sm secondary" onclick="resetWaveSim()">↺ รีเซ็ตเวลา (t = 0)</button>
+            <button class="btn-sm outline active-tab" id="btnWaveStanding" onclick="setWaveMode('standing')">1. คลื่นนิ่ง (สวนทางกัน)</button>
+            <button class="btn-sm outline" id="btnWaveSuper" onclick="setWaveMode('super')">2. แทรกสอด (ทางเดียวกัน, ปรับ Δφ)</button>
+            <button class="btn-sm outline" id="btnWaveSingle" onclick="setWaveMode('single')">3. คลื่นเดี่ยวเคลื่อนที่</button>
+          </div>
+
+          <div id="wavePhasePresets" style="display:none; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm outline" onclick="setWavePhase(0)">เสริมสมบูรณ์ (Δφ = 0°)</button>
+            <button class="btn-sm outline" onclick="setWavePhase(90)">ต่างเฟส 90° (π/2)</button>
+            <button class="btn-sm outline" onclick="setWavePhase(120)">ต่างเฟส 120° (A_รวม = A)</button>
+            <button class="btn-sm outline" onclick="setWavePhase(180)">หักล้างสมบูรณ์ (Δφ = 180°)</button>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>ความยาวคลื่น (λ)</span>
+                <span class="val-badge"><span id="lblWaveLam">4.0</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWaveLam', -0.5)">−</button>
+                <input type="range" id="sliderWaveLam" min="2.0" max="8.0" step="0.5" value="4.0" oninput="onWaveParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWaveLam', 0.5)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ความถี่ (<var>f</var>)</span>
+                <span class="val-badge"><span id="lblWaveFreq">1.0</span> Hz</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWaveFreq', -0.25)">−</button>
+                <input type="range" id="sliderWaveFreq" min="0.5" max="2.5" step="0.25" value="1.0" oninput="onWaveParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWaveFreq', 0.25)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#b45309;">
+                <span>แอมพลิจูดแต่ละขบวน (<var>A</var>)</span>
+                <span class="val-badge"><span id="lblWaveAmp">1.0</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWaveAmp', -0.2)">−</button>
+                <input type="range" id="sliderWaveAmp" min="0.4" max="1.6" step="0.2" value="1.0" oninput="onWaveParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWaveAmp', 0.2)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group" id="wavePhaseControl" style="display:none;">
+              <div class="control-header" style="color:#6d28d9;">
+                <span>ความต่างเฟส (Δφ)</span>
+                <span class="val-badge"><span id="lblWavePhase">0</span>°</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWavePhase', -15)">−</button>
+                <input type="range" id="sliderWavePhase" min="0" max="360" step="15" value="0" oninput="onWaveParamChange()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderWavePhase', 15)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="padding:8px;">
+            <canvas id="waveCanvas" style="width:100%; aspect-ratio: 720 / 285; height:auto; display:block; border-radius:8px; background:#f8fafc;"></canvas>
+          </div>
+
+          <div class="reading-box" id="waveReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch8')">← กลับบทที่ 8: การเคลื่อนที่แบบ SHM</button>
+          <button class="btn-sm" onclick="switchChapter('ch10')">ไปบทที่ 10: แสงเชิงคลื่น →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 10 (DEFAULT ACTIVE) ==================== -->
+    <div id="view-ch10" class="chapter-view active">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.5 • บทที่ 10</span>
+        <h2>แสงเชิงคลื่น (Wave Optics)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: การแทรกสอดผ่านสลิตคู่ (Young's Double Slit) การเลี้ยวเบนผ่านสลิตเดี่ยว เกรตติงและการแยกสเปกตรัมแสงขาว โพลาไรเซชันและการกระเจิงของแสง พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองแถบสีบนฉากจริง</p>
+      </section>
+
+      <!-- SECTION 10.1: WAVE OPTICS FORMULA CHEAT SHEET -->
+      <section class="card" id="sec-ch10-formulas">
+        <div class="section-title">
+          <div class="section-num">10.1</div>
+          <h3>รวมสูตรสลิตคู่ สลิตเดี่ยว และเกรตติง (Formula Cheat Sheet)</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. สมบัติพื้นฐานของแสง (คลื่นแม่เหล็กไฟฟ้า)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• อัตราเร็วแสงในสุญญากาศ: &nbsp;<var>c</var> = <var>f</var>λ ≈ 3 × 10⁸ m/s</span>
+              <span class="eq-line">• แสงที่ตามองเห็น: &nbsp;λ ≈ 400 nm (ม่วง) ถึง 700 nm (แดง)</span>
+              <span class="eq-line">• ในตัวกลางดัชนีหักเห <var>n</var>: &nbsp;<var>v</var> = <span class="frac"><span class="num"><var>c</var></span><span class="den"><var>n</var></span></span> , λ<sub>n</sub> = <span class="frac"><span class="num">λ</span><span class="den"><var>n</var></span></span> (<var>f</var> คงที่)</span>
+              <span class="eq-line">• มุมเล็ก (θ ≤ 10°): &nbsp;sinθ ≈ tanθ = <span class="frac"><span class="num"><var>x</var></span><span class="den"><var>L</var></span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. การแทรกสอดผ่านสลิตคู่ (Young's Double Slit)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แถบสว่าง (ปฏิบัพ <var>A</var><sub>n</sub>): &nbsp;<var>d</var> sinθ = <var>d</var><span class="frac"><span class="num"><var>x</var></span><span class="den"><var>L</var></span></span> = <var>n</var>λ &nbsp;(<var>n</var> = 0, 1, 2, ...)</span>
+              <span class="eq-line">• แถบมืด (บัพ <var>N</var><sub>n</sub>): &nbsp;<var>d</var> sinθ = <var>d</var><span class="frac"><span class="num"><var>x</var></span><span class="den"><var>L</var></span></span> = (<var>n</var> − <span class="frac"><span class="num">1</span><span class="den">2</span></span>)λ &nbsp;(<var>n</var> = 1, 2, ...)</span>
+              <span class="eq-line">• ระยะห่างระหว่างแถบติดกัน: &nbsp;Δ<var>x</var> = <span class="frac"><span class="num">λ<var>L</var></span><span class="den"><var>d</var></span></span> &nbsp;(กว้างเท่ากันทุกแถบ)</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. การเลี้ยวเบนผ่านสลิตเดี่ยว (Single Slit, ช่องกว้าง <var>a</var>)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แถบมืด (บัพ <var>N</var><sub>n</sub>): &nbsp;<var>a</var> sinθ = <var>a</var><span class="frac"><span class="num"><var>x</var></span><span class="den"><var>L</var></span></span> = <var>n</var>λ &nbsp;(<var>n</var> = 1, 2, 3, ...)</span>
+              <span class="eq-line">• แถบสว่างรอง (ประมาณ): &nbsp;<var>a</var> sinθ = (<var>n</var> + <span class="frac"><span class="num">1</span><span class="den">2</span></span>)λ &nbsp;(<var>n</var> = 1, 2, ...)</span>
+              <span class="eq-line">• ความกว้างแถบสว่างกลาง: &nbsp;<var>W</var><sub>0</sub> = 2<var>x</var><sub>1</sub> = <span class="frac"><span class="num">2λ<var>L</var></span><span class="den"><var>a</var></span></span> (กว้าง 2 เท่า!)</span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. เกรตติงเลี้ยวเบน (Diffraction Grating)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• ระยะระหว่างช่อง (<var>d</var>): &nbsp;<var>d</var> = <span class="frac"><span class="num">1</span><span class="den"><var>N</var></span></span> &nbsp;(<var>N</var> = จำนวนช่องต่อหน่วยความยาว)</span>
+              <span class="eq-line">• ตำแหน่งแถบสว่างคมชัด: &nbsp;<var>d</var> sinθ = <var>n</var>λ &nbsp;(<var>n</var> = 0, 1, 2, ...)</span>
+              <span class="eq-line">• ลำดับสูงสุดที่เกิดได้: &nbsp;<var>n</var><sub>max</sub> ≤ <span class="frac"><span class="num"><var>d</var></span><span class="den">λ</span></span> &nbsp;⇒&nbsp; รวม = 2<var>n</var><sub>max</sub> + 1 แถบ</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout warn">
+          <strong>ข้อควรระวังอันดับ 1 ของบทนี้:</strong> ใน <strong>เกรตติง</strong> มุมเบี่ยงเบนมักมีค่าใหญ่ (θ &gt; 10°) จึง <u>ห้ามประมาณ</u> <span class="mono">sinθ ≈ <var>x</var>/<var>L</var></span> ทันที! ต้องหา <span class="mono">sinθ</span> จาก <span class="mono"><var>d</var> sinθ = <var>n</var>λ</span> ก่อน แล้วจึงใช้ <span class="mono">tanθ = <var>x</var>/<var>L</var></span> เพื่อหาระยะบนฉาก
+        </div>
+      </section>
+
+      <!-- SECTION 10.2: COMPARISON TABLE + POLARIZATION & SCATTERING -->
+      <section class="card" id="sec-ch10-compare">
+        <div class="section-title">
+          <div class="section-num">10.2</div>
+          <h3>ตารางเปรียบเทียบสลิตคู่–เดี่ยว–เกรตติง โพลาไรเซชัน และการกระเจิง</h3>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>หัวข้อเปรียบเทียบ</th>
+                <th>สลิตคู่ (Double Slit)</th>
+                <th>สลิตเดี่ยว (Single Slit)</th>
+                <th>เกรตติง (Grating)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>สูตรแถบสว่าง (A)</strong></td>
+                <td class="mono"><var>d</var> sinθ = <var>n</var>λ &nbsp;(<var>n</var>=0,1,2..)</td>
+                <td class="mono"><var>a</var> sinθ = (<var>n</var>+½)λ &nbsp;(<var>n</var>=1,2..)</td>
+                <td class="mono"><var>d</var> sinθ = <var>n</var>λ &nbsp;(<var>n</var>=0,1,2..)</td>
+              </tr>
+              <tr>
+                <td><strong>สูตรแถบมืด (N)</strong></td>
+                <td class="mono"><var>d</var> sinθ = (<var>n</var>−½)λ &nbsp;(<var>n</var>=1,2..)</td>
+                <td class="mono"><var>a</var> sinθ = <var>n</var>λ &nbsp;(<var>n</var>=1,2,3..)</td>
+                <td>มืดเกือบตลอดช่วงระหว่างเส้นสว่าง</td>
+              </tr>
+              <tr>
+                <td><strong>ความกว้างแถบสว่างกลาง</strong></td>
+                <td class="mono"><span class="frac"><span class="num">λ<var>L</var></span><span class="den"><var>d</var></span></span> (เท่ากับแถบอื่น)</td>
+                <td class="mono"><span class="pill red"><span class="frac"><span class="num">2λ<var>L</var></span><span class="den"><var>a</var></span></span> (กว้าง 2 เท่า!)</span></td>
+                <td>แคบ คมชัด และสว่างมากที่สุด</td>
+              </tr>
+              <tr>
+                <td><strong>เมื่อฉายแสงขาว</strong></td>
+                <td>กลางขาว ข้างๆ แยกสีแคบๆ ซ้อนกันง่าย</td>
+                <td>กลางขาว ข้างๆ แยกสีจางๆ</td>
+                <td><strong>กลางขาว</strong> ข้างๆ แยกสเปกตรัมชัดเจน (ม่วงใกล้กลาง แดงไกลกลาง)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid-2" style="margin-top:14px;">
+          <div class="mini-card">
+            <h5>โพลาไรเซชันของแสง (Polarization)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• แสงไม่โพลาไรซ์ผ่านแผ่นแรก: &nbsp;<var>I</var><sub>1</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span><var>I</var><sub>0</sub></span>
+              <span class="eq-line">• กฎของมาลุส (ผ่านแผ่นที่ 2 ทำมุม θ): &nbsp;<var>I</var><sub>2</sub> = <var>I</var><sub>1</sub> cos²θ</span>
+              <span class="eq-line">• มุมบริวสเตอร์ (สะท้อนเป็นโพลาไรซ์ 100%): &nbsp;tanθ<sub>B</sub> = <span class="frac"><span class="num"><var>n</var><sub>2</sub></span><span class="den"><var>n</var><sub>1</sub></span></span></span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0;">โพลาไรเซชันเป็นสมบัติที่พิสูจน์ว่า <strong>แสงเป็นคลื่นตามขวาง</strong> (คลื่นตามยาวเช่นเสียงไม่เกิดโพลาไรเซชัน)</p>
+          </div>
+
+          <div class="mini-card">
+            <h5>การกระเจิงของแสง (Light Scattering)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• การกระเจิงเรย์ลี (อนุภาคเล็กกว่า λ): &nbsp;<var>I</var><sub>กระเจิง</sub> ∝ <span class="frac"><span class="num">1</span><span class="den">λ⁴</span></span></span>
+              <span class="eq-line">• λ สั้น (ม่วง/น้ำเงิน) กระเจิงมาก → <strong>ท้องฟ้ากลางวันสีฟ้า</strong></span>
+              <span class="eq-line">• ช่วงเย็นแสงผ่านอากาศไกล → เหลือ λ ยาว → <strong>ท้องฟ้าสีส้มแดง</strong></span>
+            </div>
+            <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:0;">ก้อนเมฆและหมอกมีหยดน้ำขนาดใหญ่กว่า λ จึงกระเจิงทุกสีเท่าๆ กัน ทำให้มองเห็นเป็น <strong>สีขาว</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10.3: 6 STANDARD WAVE OPTICS CASES -->
+      <section class="card" id="sec-ch10-cases">
+        <div class="section-title">
+          <div class="section-num">10.3</div>
+          <h3>รูปประกอบกรณีมาตรฐานของแสงเชิงคลื่น (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดการจัดวางอุปกรณ์และลวดลายความเข้มแสงบนฉากสำหรับสลิตคู่ สลิตเดี่ยว เกรตติง โพลาไรเซชัน และการกระเจิง</p>
+        <div class="decomp-grid" id="ch10CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 10.4: INTERACTIVE WAVE OPTICS SIMULATOR -->
+      <section class="card" id="sec-ch10-sim">
+        <div class="section-title">
+          <div class="section-num">10.4</div>
+          <h3>โปรแกรมจำลองการแทรกสอดและเลี้ยวเบนของแสง (สลิตคู่ • สลิตเดี่ยว • เกรตติง)</h3>
+        </div>
+
+        <p>เลือกอุปกรณ์และปรับ <strong>ความยาวคลื่นแสง (λ)</strong>, <strong>ระยะห่าง/ความกว้างช่อง (<var>d</var> หรือ <var>a</var>)</strong> และ <strong>ระยะถึงฉาก (<var>L</var>)</strong> เพื่อดูลวดลายแถบแสงสีจริงบนฉากคู่กับกราฟความเข้มแสง <var>I</var>(<var>x</var>) แบบเรียลไทม์</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm outline active-tab" id="btnOptDouble" onclick="setOpticsMode('double')">1. สลิตคู่ (Double Slit)</button>
+            <button class="btn-sm outline" id="btnOptSingle" onclick="setOpticsMode('single')">2. สลิตเดี่ยว (Single Slit)</button>
+            <button class="btn-sm outline" id="btnOptGrating" onclick="setOpticsMode('grating')">3. เกรตติง (Grating)</button>
+            <button class="btn-sm outline" id="btnOptWhite" onclick="setOpticsMode('white')">4. เกรตติง + แสงขาว (สเปกตรัมรุ้ง)</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;" id="optColorPresets">
+            <button class="btn-sm outline" onclick="setOpticsLambda(430)">แสงม่วง–น้ำเงิน (430 nm)</button>
+            <button class="btn-sm outline" onclick="setOpticsLambda(532)">เลเซอร์เขียว (532 nm)</button>
+            <button class="btn-sm outline" onclick="setOpticsLambda(589)">แสงเหลืองโซเดียม (589 nm)</button>
+            <button class="btn-sm outline" onclick="setOpticsLambda(650)">เลเซอร์แดง (650 nm)</button>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group" id="optLamGroup">
+              <div class="control-header" style="color:#6d28d9;">
+                <span>ความยาวคลื่นแสง (λ)</span>
+                <span class="val-badge" id="badgeOptLam"><span id="lblOptLam">532</span> nm</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderOptLam', -10)">−</button>
+                <input type="range" id="sliderOptLam" min="400" max="700" step="2" value="532" oninput="drawOpticsCanvas()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderOptLam', 10)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span id="lblOptGapTitle">ระยะห่างช่องสลิตคู่ (<var>d</var>)</span>
+                <span class="val-badge"><span id="lblOptGap">0.20</span> <span id="lblOptGapUnit">mm</span></span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderOptGap', -1)">−</button>
+                <input type="range" id="sliderOptGap" min="1" max="10" step="0.5" value="4" oninput="drawOpticsCanvas()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderOptGap', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ระยะจากช่องถึงฉาก (<var>L</var>)</span>
+                <span class="val-badge"><span id="lblOptL">1.5</span> m</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderOptL', -0.25)">−</button>
+                <input type="range" id="sliderOptL" min="0.5" max="3.0" step="0.25" value="1.5" oninput="drawOpticsCanvas()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderOptL', 0.25)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="padding:8px;">
+            <canvas id="opticsCanvas" style="width:100%; aspect-ratio: 720 / 315; height:auto; display:block; border-radius:8px; background:#0f172a;"></canvas>
+          </div>
+
+          <div class="reading-box" id="opticsReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch9')">← กลับบทที่ 9: คลื่น (Waves)</button>
+          <span style="font-size:0.86rem; color:var(--text-muted);">พร้อมต่อยอดบทที่ 11 (แสงเชิงรังสี) ได้ทุกเมื่อ</span>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="chapters-1-3.js"></script>
+  <script src="chapters-4-6.js"></script>
+  <script src="chapters-7-10.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

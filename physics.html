@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ฟิสิกส์ ม.ปลาย | บทที่ 1–10 สรุปสูตรและเครื่องมือจำลอง</title>
+  <title>ฟิสิกส์ ม.ปลาย | บทที่ 1–11 สรุปสูตรและเครื่องมือจำลอง</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=STIX+Two+Text:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
@@ -1090,16 +1090,27 @@
       <a href="#sec-ch9-sim" onclick="closeSidebarMobile()">9.4 จำลองการซ้อนทับและคลื่นนิ่ง</a>
     </nav>
 
-    <!-- Chapter 10 (Default Active) -->
-    <button class="chapter-btn active" id="btn-ch10" onclick="switchChapter('ch10')">
+    <!-- Chapter 10 -->
+    <button class="chapter-btn" id="btn-ch10" onclick="switchChapter('ch10')">
       <span>บทที่ 10 แสงเชิงคลื่น</span>
-      <span class="badge-new">ใหม่</span>
     </button>
-    <nav class="sub-nav open" id="sub-ch10">
+    <nav class="sub-nav" id="sub-ch10">
       <a href="#sec-ch10-formulas" onclick="closeSidebarMobile()">10.1 สูตรสลิตคู่ สลิตเดี่ยว และเกรตติง</a>
       <a href="#sec-ch10-compare" onclick="closeSidebarMobile()">10.2 เทียบสลิต โพลาไรเซชัน & กระเจิง</a>
       <a href="#sec-ch10-cases" onclick="closeSidebarMobile()">10.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
       <a href="#sec-ch10-sim" onclick="closeSidebarMobile()">10.4 จำลองสลิตคู่–เดี่ยว–เกรตติง</a>
+    </nav>
+
+    <!-- Chapter 11 (Default Active) -->
+    <button class="chapter-btn active" id="btn-ch11" onclick="switchChapter('ch11')">
+      <span>บทที่ 11 แสงเชิงรังสี</span>
+      <span class="badge-new">ใหม่</span>
+    </button>
+    <nav class="sub-nav open" id="sub-ch11">
+      <a href="#sec-ch11-formulas" onclick="closeSidebarMobile()">11.1 สูตรการสะท้อน หักเห กระจก & เลนส์</a>
+      <a href="#sec-ch11-tables" onclick="closeSidebarMobile()">11.2 ตารางเครื่องหมายและลักษณะภาพ</a>
+      <a href="#sec-ch11-cases" onclick="closeSidebarMobile()">11.3 รูปประกอบ 6 กรณีมาตรฐาน</a>
+      <a href="#sec-ch11-sim" onclick="closeSidebarMobile()">11.4 จำลองการเกิดภาพ (กระจก–เลนส์)</a>
     </nav>
   </aside>
 
@@ -3018,8 +3029,8 @@
       </section>
     </div>
 
-    <!-- ==================== CHAPTER 10 (DEFAULT ACTIVE) ==================== -->
-    <div id="view-ch10" class="chapter-view active">
+    <!-- ==================== CHAPTER 10 ==================== -->
+    <div id="view-ch10" class="chapter-view">
       <section class="hero">
         <span class="hero-tag">ฟิสิกส์ ม.5 • บทที่ 10</span>
         <h2>แสงเชิงคลื่น (Wave Optics)</h2>
@@ -3227,7 +3238,245 @@
 
         <div class="chapter-footer-nav">
           <button class="btn-sm secondary" onclick="switchChapter('ch9')">← กลับบทที่ 9: คลื่น (Waves)</button>
-          <span style="font-size:0.86rem; color:var(--text-muted);">พร้อมต่อยอดบทที่ 11 (แสงเชิงรังสี) ได้ทุกเมื่อ</span>
+          <button class="btn-sm" onclick="switchChapter('ch11')">ไปบทที่ 11: แสงเชิงรังสี →</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CHAPTER 11 (DEFAULT ACTIVE) ==================== -->
+    <div id="view-ch11" class="chapter-view active">
+      <section class="hero">
+        <span class="hero-tag">ฟิสิกส์ ม.5 • บทที่ 11</span>
+        <h2>แสงเชิงรังสี (Ray Optics)</h2>
+        <p>สรุปสูตรทบทวนฉบับกระชับ: การสะท้อนและกระจกโค้ง การหักเห กฎของสเนลล์ มุมวิกฤต ความลึกปรากฏ เลนส์บาง กำลังเลนส์ การแก้สายตาสั้น–ยาว พร้อมรูปประกอบ 6 กรณีมาตรฐานและโปรแกรมจำลองการเขียนรังสีเกิดภาพ</p>
+      </section>
+
+      <!-- SECTION 11.1: RAY OPTICS FORMULA CHEAT SHEET -->
+      <section class="card" id="sec-ch11-formulas">
+        <div class="section-title">
+          <div class="section-num">11.1</div>
+          <h3>รวมสูตรการสะท้อน การหักเห กระจกโค้ง และเลนส์บาง</h3>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h5>1. การสะท้อนและกระจกเงาราบ (Plane Mirror)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• กฎการสะท้อน: &nbsp;θ<sub>ตกกระทบ</sub> = θ<sub>สะท้อน</sub></span>
+              <span class="eq-line">• กระจกราบ 2 บานทำมุม θ: &nbsp;<var>n</var> = <span class="frac"><span class="num">360°</span><span class="den">θ</span></span> − 1 ภาพ</span>
+              <span class="eq-line">• กระจกสูงน้อยสุดที่ส่องเห็นเต็มตัว: &nbsp;<var>H</var><sub>กระจก</sub> = <span class="frac"><span class="num"><var>H</var><sub>คน</sub></span><span class="den">2</span></span></span>
+              <span class="eq-line">• หมุนกระจกไปมุม α ⇒ รังสีสะท้อนหมุนไป <strong>2α</strong></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>2. การหักเห กฎของสเนลล์ มุมวิกฤต และความลึกปรากฏ</h5>
+            <div class="formula-box">
+              <span class="eq-line">• ดัชนีหักเหสัมบูรณ์: &nbsp;<var>n</var> = <span class="frac"><span class="num"><var>c</var></span><span class="den"><var>v</var></span></span> = <span class="frac"><span class="num">λ<sub>0</sub></span><span class="den">λ</span></span></span>
+              <span class="eq-line">• กฎของสเนลล์: &nbsp;<var>n</var><sub>1</sub> sinθ<sub>1</sub> = <var>n</var><sub>2</sub> sinθ<sub>2</sub> &nbsp;⇔&nbsp; <span class="frac"><span class="num">sinθ<sub>1</sub></span><span class="den">sinθ<sub>2</sub></span></span> = <span class="frac"><span class="num"><var>v</var><sub>1</sub></span><span class="den"><var>v</var><sub>2</sub></span></span> = <span class="frac"><span class="num">λ<sub>1</sub></span><span class="den">λ<sub>2</sub></span></span> = <span class="frac"><span class="num"><var>n</var><sub>2</sub></span><span class="den"><var>n</var><sub>1</sub></span></span></span>
+              <span class="eq-line">• มุมวิกฤต (<var>n</var><sub>1</sub> &gt; <var>n</var><sub>2</sub>, θ<sub>2</sub> = 90°): &nbsp;sinθ<sub>c</sub> = <span class="frac"><span class="num"><var>n</var><sub>2</sub></span><span class="den"><var>n</var><sub>1</sub></span></span></span>
+              <span class="eq-line">• ความลึกปรากฏ (มองตรง): &nbsp;<span class="frac"><span class="num">ลึกปรากฏ (<var>s'</var>)</span><span class="den">ลึกจริง (<var>s</var>)</span></span> = <span class="frac"><span class="num"><var>n</var><sub>ตา</sub></span><span class="den"><var>n</var><sub>วัตถุ</sub></span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>3. สมการกระจกโค้งและเลนส์บาง (Mirror &amp; Thin Lens)</h5>
+            <div class="formula-box">
+              <span class="eq-line">• สมการหลัก: &nbsp;<span class="frac"><span class="num">1</span><span class="den"><var>f</var></span></span> = <span class="frac"><span class="num">1</span><span class="den"><var>s</var></span></span> + <span class="frac"><span class="num">1</span><span class="den"><var>s'</var></span></span> &nbsp;โดยกระจกโค้งมี <var>f</var> = <span class="frac"><span class="num"><var>R</var></span><span class="den">2</span></span></span>
+              <span class="eq-line">• กำลังขยาย (<var>m</var>): &nbsp;<var>m</var> = <span class="frac"><span class="num"><var>y'</var></span><span class="den"><var>y</var></span></span> = <span class="frac"><span class="num"><var>s'</var></span><span class="den"><var>s</var></span></span> = <span class="frac"><span class="num"><var>f</var></span><span class="den"><var>s</var> − <var>f</var></span></span> = <span class="frac"><span class="num"><var>s'</var> − <var>f</var></span><span class="den"><var>f</var></span></span></span>
+              <span class="eq-line">• กำลังเลนส์ (หน่วยไดออปเตอร์, D): &nbsp;<var>P</var> = <span class="frac"><span class="num">1</span><span class="den"><var>f</var> (เมตร)</span></span> = <span class="frac"><span class="num">100</span><span class="den"><var>f</var> (cm)</span></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <h5>4. ระบบเลนส์ซ้อนและการแก้สายตา</h5>
+            <div class="formula-box">
+              <span class="eq-line">• เลนส์บางวางติดกัน: &nbsp;<span class="frac"><span class="num">1</span><span class="den"><var>f</var><sub>รวม</sub></span></span> = <span class="frac"><span class="num">1</span><span class="den"><var>f</var><sub>1</sub></span></span> + <span class="frac"><span class="num">1</span><span class="den"><var>f</var><sub>2</sub></span></span> &nbsp;|&nbsp; <var>P</var><sub>รวม</sub> = <var>P</var><sub>1</sub> + <var>P</var><sub>2</sub></span>
+              <span class="eq-line">• กำลังขยายรวมของระบบ 2 อุปกรณ์: &nbsp;<var>m</var><sub>รวม</sub> = <var>m</var><sub>1</sub> × <var>m</var><sub>2</sub></span>
+              <span class="eq-line">• สายตาสั้น (จุดไกล = <var>D</var>): แก้ด้วย<strong>เลนส์เว้า</strong> <var>f</var> = −<var>D</var></span>
+              <span class="eq-line">• สายตายาว (จุดใกล้ = <var>d</var>): แก้ด้วย<strong>เลนส์นูน</strong> <span class="frac"><span class="num">1</span><span class="den"><var>f</var></span></span> = <span class="frac"><span class="num">1</span><span class="den">25</span></span> − <span class="frac"><span class="num">1</span><span class="den"><var>d</var></span></span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 11.2: SIGN CONVENTION & IMAGE SUMMARY TABLES -->
+      <section class="card" id="sec-ch11-tables">
+        <div class="section-title">
+          <div class="section-num">11.2</div>
+          <h3>ตารางกฎเครื่องหมาย (+ / −) และสรุปลักษณะภาพจากกระจก–เลนส์</h3>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ปริมาณ</th>
+                <th>เครื่องหมายบวก (+)</th>
+                <th>เครื่องหมายลบ (−)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ความยาวโฟกัส (<var>f</var>)</strong></td>
+                <td><span class="pill green">รวมแสง: กระจกเว้า / เลนส์นูน</span></td>
+                <td><span class="pill red">กระจายแสง: กระจกนูน / เลนส์เว้า</span></td>
+              </tr>
+              <tr>
+                <td><strong>ระยะวัตถุ (<var>s</var>)</strong></td>
+                <td>วัตถุจริง (อยู่หน้ากระจกหรือหน้าเลนส์)</td>
+                <td>วัตถุเสมือน (เกิดจากระบบเลนส์/กระจกซ้อน)</td>
+              </tr>
+              <tr>
+                <td><strong>ระยะภาพ (<var>s'</var>)</strong></td>
+                <td><span class="pill blue">ภาพจริง (หัวกลับ, รับด้วยฉากได้)</span></td>
+                <td><span class="pill">ภาพเสมือน (หัวตั้ง, รับด้วยฉากไม่ได้)</span></td>
+              </tr>
+              <tr>
+                <td><strong>กำลังขยาย (<var>m</var>)</strong></td>
+                <td>ภาพจริงหัวกลับ (<span class="mono">|<var>m</var>| &gt; 1</span> ขยาย, <span class="mono">|<var>m</var>| &lt; 1</span> ย่อ)</td>
+                <td>ภาพเสมือนหัวตั้ง (<span class="mono">|<var>m</var>| &gt; 1</span> ขยาย, <span class="mono">|<var>m</var>| &lt; 1</span> ย่อ)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>สรุปลักษณะภาพเมื่อเปลี่ยนระยะวัตถุ (<var>s</var>)</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>อุปกรณ์ทัศนศาสตร์</th>
+                <th>ตำแหน่งวัตถุ (<var>s</var>)</th>
+                <th>ตำแหน่งภาพ (<var>s'</var>)</th>
+                <th>ลักษณะภาพที่ได้</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="5"><strong>กระจกเว้า / เลนส์นูน</strong><br><span class="pill green">รวมแสง (<var>f</var> &gt; 0)</span></td>
+                <td class="mono"><var>s</var> &gt; 2<var>f</var></td>
+                <td class="mono"><var>f</var> &lt; <var>s'</var> &lt; 2<var>f</var></td>
+                <td>ภาพจริง หัวกลับ <strong>ขนาดเล็กกว่าวัตถุ</strong> (กล้องถ่ายรูป)</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>s</var> = 2<var>f</var></td>
+                <td class="mono"><var>s'</var> = 2<var>f</var></td>
+                <td>ภาพจริง หัวกลับ <strong>ขนาดเท่าวัตถุ</strong> (<var>m</var> = +1)</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>f</var> &lt; <var>s</var> &lt; 2<var>f</var></td>
+                <td class="mono"><var>s'</var> &gt; 2<var>f</var></td>
+                <td>ภาพจริง หัวกลับ <strong>ขนาดใหญ่กว่าวัตถุ</strong> (เครื่องฉายภาพ)</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>s</var> = <var>f</var></td>
+                <td class="mono"><var>s'</var> = ∞</td>
+                <td>รังสีขนานกัน <strong>เกิดภาพที่ระยะอนันต์</strong> (ไฟฉาย)</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>s</var> &lt; <var>f</var></td>
+                <td class="mono"><var>s'</var> &lt; 0 (เสมือน)</td>
+                <td><strong>ภาพเสมือน หัวตั้ง ขนาดใหญ่กว่าวัตถุ</strong> (แว่นขยาย/กระจกแต่งหน้า)</td>
+              </tr>
+              <tr>
+                <td><strong>กระจกนูน / เลนส์เว้า</strong><br><span class="pill red">กระจายแสง (<var>f</var> &lt; 0)</span></td>
+                <td class="mono">ทุกตำแหน่ง (<var>s</var> &gt; 0)</td>
+                <td class="mono">−|<var>f</var>| &lt; <var>s'</var> &lt; 0</td>
+                <td><strong>ภาพเสมือน หัวตั้ง ขนาดเล็กกว่าวัตถุเสมอ</strong> (กระจกมองข้าง/ทางแยก)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>หลักวาดรังสีแสง 2 เส้นหาตำแหน่งภาพ:</strong> (1) รังสีขนานแกนมุขสำคัญ → สะท้อน/หักเหผ่าน (หรือเสมือนออกจาก) จุดโฟกัส <strong><var>F</var></strong> &nbsp;|&nbsp; (2) รังสีผ่านจุดกึ่งกลางเลนส์ (ไม่เบน) หรือตกกระทบขั้วกระจก (สะท้อนมุมเท่ากัน) — จุดตัดของรังสีจริงคือ <strong>ภาพจริง</strong> ส่วนจุดตัดของเส้นประที่ต่อย้อนกลับคือ <strong>ภาพเสมือน</strong>
+        </div>
+      </section>
+
+      <!-- SECTION 11.3: 6 STANDARD RAY OPTICS CASES -->
+      <section class="card" id="sec-ch11-cases">
+        <div class="section-title">
+          <div class="section-num">11.3</div>
+          <h3>รูปประกอบกรณีมาตรฐานของแสงเชิงรังสี (6 กรณีที่ออกสอบบ่อย)</h3>
+        </div>
+        <p>รวมภาพแนวคิดการหักเห มุมวิกฤต ความลึกปรากฏ การเกิดภาพจากเลนส์–กระจก และการแก้ความผิดปกติของสายตา</p>
+        <div class="decomp-grid" id="ch11CasesGrid"></div>
+      </section>
+
+      <!-- SECTION 11.4: INTERACTIVE RAY OPTICS SIMULATOR -->
+      <section class="card" id="sec-ch11-sim">
+        <div class="section-title">
+          <div class="section-num">11.4</div>
+          <h3>โปรแกรมจำลองการเกิดภาพด้วยรังสีแสง (กระจกโค้ง &amp; เลนส์บาง)</h3>
+        </div>
+
+        <p>เลือกชนิดอุปกรณ์แล้วปรับ <strong>ความยาวโฟกัส (<var>f</var>)</strong>, <strong>ระยะวัตถุ (<var>s</var>)</strong> และ <strong>ความสูงวัตถุ (<var>y</var>)</strong> เพื่อดูแนวทางเดินรังสีแสงและตำแหน่ง–ขนาดของภาพแบบเรียลไทม์</p>
+
+        <div class="sim-panel">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn-sm outline active-tab" id="btnRayConvLens" onclick="setRayDevice('convex_lens')">1. เลนส์นูน (f &gt; 0)</button>
+            <button class="btn-sm outline" id="btnRayConcLens" onclick="setRayDevice('concave_lens')">2. เลนส์เว้า (f &lt; 0)</button>
+            <button class="btn-sm outline" id="btnRayConcMir" onclick="setRayDevice('concave_mirror')">3. กระจกเว้า (f &gt; 0)</button>
+            <button class="btn-sm outline" id="btnRayConvMir" onclick="setRayDevice('convex_mirror')">4. กระจกนูน (f &lt; 0)</button>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+            <button class="btn-sm outline" onclick="setRayPreset(2.8)">s &gt; 2f (จริง-ย่อ)</button>
+            <button class="btn-sm outline" onclick="setRayPreset(2.0)">s = 2f (จริง-เท่า)</button>
+            <button class="btn-sm outline" onclick="setRayPreset(1.5)">f &lt; s &lt; 2f (จริง-ขยาย)</button>
+            <button class="btn-sm outline" onclick="setRayPreset(1.0)">s = f (อนันต์)</button>
+            <button class="btn-sm outline" onclick="setRayPreset(0.6)">s &lt; f (เสมือน-ขยาย)</button>
+          </div>
+
+          <div class="controls-grid-spacious">
+            <div class="control-group">
+              <div class="control-header" style="color:#0f766e;">
+                <span>ขนาดความยาวโฟกัส (|<var>f</var>|)</span>
+                <span class="val-badge"><span id="lblRayF">15</span> cm</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderRayF', -1)">−</button>
+                <input type="range" id="sliderRayF" min="6" max="26" step="1" value="15" oninput="drawRayOpticsCanvas()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderRayF', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#1d4ed8;">
+                <span>ระยะวัตถุ (<var>s</var>)</span>
+                <span class="val-badge"><span id="lblRayS">36</span> cm</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderRayS', -1)">−</button>
+                <input type="range" id="sliderRayS" min="4" max="60" step="1" value="36" oninput="drawRayOpticsCanvas()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderRayS', 1)">+</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header" style="color:#b45309;">
+                <span>ความสูงวัตถุ (<var>y</var>)</span>
+                <span class="val-badge"><span id="lblRayY">6</span> cm</span>
+              </div>
+              <div class="slider-row">
+                <button type="button" class="step-btn" onclick="stepSlider('sliderRayY', -1)">−</button>
+                <input type="range" id="sliderRayY" min="2" max="10" step="1" value="6" oninput="drawRayOpticsCanvas()" />
+                <button type="button" class="step-btn" onclick="stepSlider('sliderRayY', 1)">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-stage" style="padding:8px;">
+            <canvas id="rayOpticsCanvas" style="width:100%; aspect-ratio: 720 / 310; height:auto; display:block; border-radius:8px; background:#f8fafc;"></canvas>
+          </div>
+
+          <div class="reading-box" id="rayOpticsReading"></div>
+        </div>
+
+        <div class="chapter-footer-nav">
+          <button class="btn-sm secondary" onclick="switchChapter('ch10')">← กลับบทที่ 10: แสงเชิงคลื่น</button>
+          <span style="font-size:0.86rem; color:var(--text-muted);">พร้อมต่อยอดบทที่ 12 (เสียง) ได้ทุกเมื่อ</span>
         </div>
       </section>
     </div>
@@ -3329,6 +3578,9 @@
       }
       if (chId === 'ch10') {
         setTimeout(drawOpticsCanvas, 30);
+      }
+      if (chId === 'ch11') {
+        setTimeout(drawRayOpticsCanvas, 30);
       }
     }
 
@@ -6942,8 +7194,428 @@
     buildCh9Diagrams();
     resetWaveSim();
     waveAnimId = requestAnimationFrame(stepWaveAnim);
+    // ==================== CH 11: 6 STANDARD RAY OPTICS DIAGRAMS ====================
+    function buildCh11Diagrams() {
+      const grid = document.getElementById('ch11CasesGrid');
+      if (!grid) return;
+
+      const markerDefs = `
+        <defs>
+          <marker id="c11Red" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#dc2626"/></marker>
+          <marker id="c11Blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#1d4ed8"/></marker>
+          <marker id="c11Green" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#0f766e"/></marker>
+          <marker id="c11Purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="#6d28d9"/></marker>
+        </defs>
+      `;
+
+      const cases = [
+        {
+          badge: 'กรณีที่ 1', badgeClass: 'blue',
+          title: 'การหักเห มุมวิกฤต และการสะท้อนกลับหมด (TIR)',
+          svg: `
+            <rect x="20" y="96" width="320" height="84" fill="#dbeafe" fill-opacity="0.55"/>
+            <line x1="20" y1="96" x2="340" y2="96" stroke="#1d4ed8" stroke-width="2"/>
+            <line x1="180" y1="22" x2="180" y2="176" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="34" y="42" font-size="11" font-weight="700" fill="#475569">ตัวกลางโปร่ง (n₂ น้อย)</text>
+            <text x="34" y="168" font-size="11" font-weight="700" fill="#1e3a8a">ตัวกลางทึบแสงกว่า (n₁ มาก)</text>
+            <line x1="92" y1="162" x2="180" y2="96" stroke="#dc2626" stroke-width="2.4" marker-end="url(#c11Red)"/>
+            <line x1="180" y1="96" x2="305" y2="96" stroke="#0f766e" stroke-width="2.4" marker-end="url(#c11Green)"/>
+            <line x1="180" y1="96" x2="268" y2="162" stroke="#6d28d9" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#c11Purple)"/>
+            <text x="150" y="138" font-size="11" font-weight="700" fill="#dc2626">θ_c</text>
+            <text x="274" y="88" font-size="10.5" font-weight="700" fill="#0f766e">θ₂ = 90°</text>
+            <text x="275" y="156" font-size="10.5" font-weight="700" fill="#6d28d9">θ₁ &gt; θ_c (TIR)</text>
+          `,
+          eq: `<span class="eq-line">มุมวิกฤต (<var>n</var><sub>1</sub> &gt; <var>n</var><sub>2</sub>): &nbsp;<span style="color:#38bdf8;">sinθ<sub>c</sub> = ${fracHTML('<var>n</var><sub>2</sub>', '<var>n</var><sub>1</sub>')}</span></span><span class="eq-line">สะท้อนกลับหมดเมื่อ <span style="color:#fbbf24;">θ<sub>1</sub> &gt; θ<sub>c</sub></span> (เช่น ใยแก้วนำแสง)</span>`
+        },
+        {
+          badge: 'กรณีที่ 2', badgeClass: 'blue',
+          title: 'ความลึกปรากฏ (มองวัตถุในน้ำเห็นตื้นกว่าจริง)',
+          svg: `
+            <rect x="20" y="76" width="320" height="106" fill="#dbeafe" fill-opacity="0.55"/>
+            <line x1="20" y1="76" x2="340" y2="76" stroke="#1d4ed8" stroke-width="2"/>
+            <text x="28" y="66" font-size="11" font-weight="700" fill="#475569">อากาศ (n_ตา = 1)</text>
+            <text x="28" y="96" font-size="11" font-weight="700" fill="#1e3a8a">น้ำ (n_วัตถุ = 4/3)</text>
+            <circle cx="135" cy="158" r="8" fill="#dc2626"/>
+            <text x="115" y="162" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">วัตถุจริง</text>
+            <circle cx="135" cy="126" r="7" fill="none" stroke="#6d28d9" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="115" y="130" text-anchor="end" font-size="10.5" font-weight="700" fill="#6d28d9">ภาพตื้นขึ้น</text>
+            <line x1="135" y1="158" x2="192" y2="76" stroke="#dc2626" stroke-width="2.2"/>
+            <line x1="192" y1="76" x2="265" y2="30" stroke="#dc2626" stroke-width="2.2" marker-end="url(#c11Red)"/>
+            <line x1="192" y1="76" x2="135" y2="126" stroke="#6d28d9" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="275" y="34" font-size="11" font-weight="700" fill="#0f766e">ตาผู้มอง</text>
+          `,
+          eq: `<span class="eq-line"><span style="color:#38bdf8;">${fracHTML('<var>s'</var> (ลึกปรากฏ)', '<var>s</var> (ลึกจริง)')} = ${fracHTML('<var>n</var><sub>ตา</sub>', '<var>n</var><sub>วัตถุ</sub>')}</span></span><span class="eq-line">มองจากอากาศลงน้ำ: เห็นตื้นขึ้น (${fracHTML('3', '4')} ของลึกจริง)</span>`
+        },
+        {
+          badge: 'กรณีที่ 3', badgeClass: 'green',
+          title: 'เลนส์นูน เมื่อ s > 2f (เกิดภาพจริง หัวกลับ ขนาดย่อ)',
+          svg: `
+            <line x1="20" y1="102" x2="340" y2="102" stroke="#64748b" stroke-width="1.5"/>
+            <ellipse cx="180" cy="102" rx="9" ry="72" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="125" cy="102" r="3" fill="#0f766e"/><text x="125" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">F</text>
+            <circle cx="70" cy="102" r="3" fill="#0f766e"/><text x="70" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">2F</text>
+            <circle cx="235" cy="102" r="3" fill="#0f766e"/><text x="235" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">F</text>
+            <circle cx="290" cy="102" r="3" fill="#0f766e"/><text x="290" y="118" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">2F</text>
+            <line x1="48" y1="102" x2="48" y2="46" stroke="#1d4ed8" stroke-width="3" marker-end="url(#c11Blue)"/>
+            <line x1="48" y1="46" x2="180" y2="46" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="180" y1="46" x2="274" y2="142" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="48" y1="46" x2="274" y2="142" stroke="#b45309" stroke-width="1.8"/>
+            <line x1="274" y1="102" x2="274" y2="140" stroke="#0f766e" stroke-width="3" marker-end="url(#c11Green)"/>
+            <text x="295" y="148" font-size="10.5" font-weight="700" fill="#0f766e">ภาพจริง</text>
+          `,
+          eq: `<span class="eq-line"><var>s</var> &gt; 2<var>f</var> &nbsp;⇒&nbsp; <span style="color:#38bdf8;"><var>f</var> &lt; <var>s'</var> &lt; 2<var>f</var></span></span><span class="eq-line">ภาพจริง หัวกลับ ขนาดเล็กกว่าวัตถุ (0 &lt; <var>m</var> &lt; 1)</span>`
+        },
+        {
+          badge: 'กรณีที่ 4', badgeClass: 'green',
+          title: 'เลนส์นูนเป็นแว่นขยาย (s < f → ภาพเสมือนขยาย)',
+          svg: `
+            <line x1="20" y1="118" x2="340" y2="118" stroke="#64748b" stroke-width="1.5"/>
+            <ellipse cx="205" cy="118" rx="9" ry="68" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+            <circle cx="130" cy="118" r="3" fill="#0f766e"/><text x="130" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">F</text>
+            <circle cx="280" cy="118" r="3" fill="#0f766e"/><text x="280" y="134" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">F</text>
+            <line x1="162" y1="118" x2="162" y2="82" stroke="#1d4ed8" stroke-width="3" marker-end="url(#c11Blue)"/>
+            <line x1="162" y1="82" x2="205" y2="82" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="205" y1="82" x2="310" y2="132" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="205" y1="82" x2="96" y2="30" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="162" y1="82" x2="295" y2="192" stroke="#b45309" stroke-width="1.8"/>
+            <line x1="162" y1="82" x2="96" y2="30" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="96" y1="118" x2="96" y2="34" stroke="#6d28d9" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#c11Purple)"/>
+            <text x="86" y="42" text-anchor="end" font-size="10.5" font-weight="700" fill="#6d28d9">ภาพเสมือน</text>
+          `,
+          eq: `<span class="eq-line"><var>s</var> &lt; <var>f</var> &nbsp;⇒&nbsp; <span style="color:#fbbf24;"><var>s'</var> &lt; 0 , <var>m</var> &lt; −1</span></span><span class="eq-line">ภาพเสมือน หัวตั้ง ขนาดใหญ่กว่าวัตถุ (อยู่หน้าเลนส์)</span>`
+        },
+        {
+          badge: 'กรณีที่ 5', badgeClass: '',
+          title: 'เลนส์เว้า / กระจกนูน (กระจายแสง → เสมือนย่อเสมอ)',
+          svg: `
+            <line x1="20" y1="112" x2="340" y2="112" stroke="#64748b" stroke-width="1.5"/>
+            <path d="M 185 38 Q 198 112 185 186 L 205 186 Q 192 112 205 38 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+            <circle cx="120" cy="112" r="3" fill="#dc2626"/><text x="120" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">F</text>
+            <line x1="72" y1="112" x2="72" y2="54" stroke="#1d4ed8" stroke-width="3" marker-end="url(#c11Blue)"/>
+            <line x1="72" y1="54" x2="195" y2="54" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="195" y1="54" x2="295" y2="20" stroke="#dc2626" stroke-width="1.8"/>
+            <line x1="195" y1="54" x2="120" y2="112" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="72" y1="54" x2="310" y2="166" stroke="#b45309" stroke-width="1.8"/>
+            <line x1="148" y1="112" x2="148" y2="91" stroke="#6d28d9" stroke-width="2.8" stroke-dasharray="4 2" marker-end="url(#c11Purple)"/>
+            <text x="148" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">ภาพเสมือนย่อ</text>
+          `,
+          eq: `<span class="eq-line"><var>f</var> &lt; 0 &nbsp;⇒&nbsp; <span style="color:#38bdf8;">−|<var>f</var>| &lt; <var>s'</var> &lt; 0</span> เสมอ</span><span class="eq-line">ภาพเสมือน หัวตั้ง ขนาดเล็กกว่าวัตถุทุกตำแหน่ง</span>`
+        },
+        {
+          badge: 'กรณีที่ 6', badgeClass: '',
+          title: 'การแก้สายตาสั้น (เลนส์เว้า) และสายตายาว (เลนส์นูน)',
+          svg: `
+            <text x="90" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">สายตาสั้น (ตกก่อนเรตินา)</text>
+            <circle cx="110" cy="82" r="36" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <path d="M 52 54 Q 60 82 52 110 L 62 110 Q 54 82 62 54 Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+            <line x1="22" y1="70" x2="56" y2="70" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="22" y1="94" x2="56" y2="94" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="56" y1="70" x2="146" y2="82" stroke="#0f766e" stroke-width="1.6"/>
+            <line x1="56" y1="94" x2="146" y2="82" stroke="#0f766e" stroke-width="1.6"/>
+            <text x="90" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">แก้ด้วยเลนส์เว้า (f &lt; 0)</text>
+
+            <line x1="180" y1="16" x2="180" y2="178" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="270" y="24" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">สายตายาว (ตกเลยเรตินา)</text>
+            <circle cx="290" cy="82" r="36" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+            <ellipse cx="236" cy="82" rx="6" ry="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <line x1="196" y1="82" x2="236" y2="66" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="196" y1="82" x2="236" y2="98" stroke="#1d4ed8" stroke-width="1.6"/>
+            <line x1="236" y1="66" x2="326" y2="82" stroke="#0f766e" stroke-width="1.6"/>
+            <line x1="236" y1="98" x2="326" y2="82" stroke="#0f766e" stroke-width="1.6"/>
+            <text x="270" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">แก้ด้วยเลนส์นูน (f &gt; 0)</text>
+          `,
+          eq: `<span class="eq-line">สายตาสั้น (จุดไกล <var>D</var>): <span style="color:#fbbf24;"><var>f</var> = −<var>D</var></span> (เลนส์เว้า)</span><span class="eq-line">สายตายาว (จุดใกล้ <var>d</var>): <span style="color:#38bdf8;">${fracHTML('1', '<var>f</var>')} = ${fracHTML('1', '25')} − ${fracHTML('1', '<var>d</var>')}</span> (เลนส์นูน)</span>`
+        }
+      ];
+
+      grid.innerHTML = cases.map(c => `
+        <div class="decomp-card">
+          <h5><span class="pill ${c.badgeClass}">${c.badge}</span> ${c.title}</h5>
+          <div class="decomp-svg-wrap">
+            <svg viewBox="0 0 360 198" width="100%" height="auto">${markerDefs}${c.svg}</svg>
+          </div>
+          <div class="decomp-eq">${c.eq}</div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CH 11: INTERACTIVE RAY OPTICS CANVAS SIMULATOR ====================
+    let rayDevice = 'convex_lens';
+
+    function setRayDevice(dev) {
+      rayDevice = dev;
+      const mapBtn = {
+        convex_lens: 'btnRayConvLens',
+        concave_lens: 'btnRayConcLens',
+        concave_mirror: 'btnRayConcMir',
+        convex_mirror: 'btnRayConvMir'
+      };
+      Object.values(mapBtn).forEach(id => {
+        const b = document.getElementById(id);
+        if (b) b.classList.remove('active-tab');
+      });
+      const activeBtn = document.getElementById(mapBtn[dev]);
+      if (activeBtn) activeBtn.classList.add('active-tab');
+      drawRayOpticsCanvas();
+    }
+
+    function setRayPreset(sRatio) {
+      const fAbs = parseFloat(document.getElementById('sliderRayF').value);
+      const targetS = Math.max(4, Math.min(60, Math.round(fAbs * sRatio)));
+      document.getElementById('sliderRayS').value = targetS;
+      drawRayOpticsCanvas();
+    }
+
+    function drawRayArrow(ctx, x1, y1, x2, y2, color, dashed = false, width = 3) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      if (dashed) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const h = 9;
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - h * Math.cos(ang - Math.PI / 6), y2 - h * Math.sin(ang - Math.PI / 6));
+      ctx.lineTo(x2 - h * Math.cos(ang + Math.PI / 6), y2 - h * Math.sin(ang + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawRayOpticsCanvas() {
+      const canvas = document.getElementById('rayOpticsCanvas');
+      if (!canvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const W = 720, H = 310;
+      if (canvas.width !== W * dpr || canvas.height !== H * dpr) {
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(0, 0, W, H);
+
+      const fAbs = parseFloat(document.getElementById('sliderRayF').value);
+      const s = parseFloat(document.getElementById('sliderRayS').value);
+      const y = parseFloat(document.getElementById('sliderRayY').value);
+
+      document.getElementById('lblRayF').textContent = fAbs;
+      document.getElementById('lblRayS').textContent = s;
+      document.getElementById('lblRayY').textContent = y;
+
+      const isLens = rayDevice === 'convex_lens' || rayDevice === 'concave_lens';
+      const isConverging = rayDevice === 'convex_lens' || rayDevice === 'concave_mirror';
+      const f = isConverging ? fAbs : -fAbs;
+
+      const x0 = W / 2;
+      const y0 = H / 2 + 6;
+      const pxX = 5.0;
+      const pxY = 7.5;
+
+      // Principal axis
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(16, y0);
+      ctx.lineTo(W - 16, y0);
+      ctx.stroke();
+
+      // Draw optical element
+      ctx.save();
+      if (rayDevice === 'convex_lens') {
+        ctx.fillStyle = 'rgba(219, 234, 254, 0.72)';
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(x0, y0, 11, 118, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (rayDevice === 'concave_lens') {
+        ctx.fillStyle = 'rgba(254, 226, 226, 0.72)';
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(x0 - 13, y0 - 118);
+        ctx.quadraticCurveTo(x0 - 2, y0, x0 - 13, y0 + 118);
+        ctx.lineTo(x0 + 13, y0 + 118);
+        ctx.quadraticCurveTo(x0 + 2, y0, x0 + 13, y0 - 118);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (rayDevice === 'concave_mirror') {
+        ctx.strokeStyle = '#1d4ed8';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x0 - 10, y0 - 118);
+        ctx.quadraticCurveTo(x0 + 14, y0, x0 - 10, y0 + 118);
+        ctx.stroke();
+      } else {
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x0 + 10, y0 - 118);
+        ctx.quadraticCurveTo(x0 - 14, y0, x0 + 10, y0 + 118);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Mark F and 2F / C points
+      const markPts = isLens
+        ? [
+            { x: x0 - fAbs * pxX, lbl: 'F' },
+            { x: x0 - 2 * fAbs * pxX, lbl: '2F' },
+            { x: x0 + fAbs * pxX, lbl: 'F' },
+            { x: x0 + 2 * fAbs * pxX, lbl: '2F' }
+          ]
+        : [
+            { x: x0 - f * pxX, lbl: 'F' },
+            { x: x0 - 2 * f * pxX, lbl: 'C' }
+          ];
+
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      markPts.forEach(pt => {
+        if (pt.x > 16 && pt.x < W - 16) {
+          ctx.fillStyle = '#0f766e';
+          ctx.beginPath();
+          ctx.arc(pt.x, y0, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillText(pt.lbl, pt.x, y0 + 17);
+        }
+      });
+
+      const atInfinity = Math.abs(s - f) < 1e-6;
+      const sPrime = atInfinity ? Infinity : (s * f) / (s - f);
+      const m = atInfinity ? Infinity : sPrime / s;
+      const yPrime = atInfinity ? Infinity : m * y;
+
+      const objX = x0 - s * pxX;
+      const objTopY = y0 - y * pxY;
+
+      const drawRayLine = (ax, ay, bx, by, color, dashed = false) => {
+        ctx.save();
+        ctx.strokeStyle = color;
+        ctx.lineWidth = dashed ? 1.6 : 2.1;
+        if (dashed) ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const imgX = atInfinity ? null : (isLens ? x0 + sPrime * pxX : x0 - sPrime * pxX);
+      const imgTopY = atInfinity ? null : y0 + m * y * pxY;
+
+      if (isLens) {
+        drawRayLine(objX, objTopY, x0, objTopY, '#dc2626', false);
+        const fX = x0 + f * pxX;
+        const dx1 = f > 0 ? (fX - x0) : (x0 - fX);
+        const dy1 = f > 0 ? (y0 - objTopY) : (objTopY - y0);
+        const tEdge1 = (W - x0) / dx1;
+        drawRayLine(x0, objTopY, W, objTopY + dy1 * tEdge1, '#dc2626', false);
+        if (!atInfinity && sPrime < 0) {
+          drawRayLine(x0, objTopY, imgX, imgTopY, '#dc2626', true);
+        }
+
+        const dx2 = x0 - objX;
+        const dy2 = y0 - objTopY;
+        const tEdge2 = (W - objX) / dx2;
+        drawRayLine(objX, objTopY, W, objTopY + dy2 * tEdge2, '#d97706', false);
+        if (!atInfinity && sPrime < 0) {
+          drawRayLine(objX, objTopY, imgX, imgTopY, '#d97706', true);
+        }
+      } else {
+        drawRayLine(objX, objTopY, x0, objTopY, '#dc2626', false);
+        const fX = x0 - f * pxX;
+        const dx1 = f > 0 ? (fX - x0) : (x0 - fX);
+        const dy1 = f > 0 ? (y0 - objTopY) : (objTopY - y0);
+        const tEdge1 = (0 - x0) / dx1;
+        drawRayLine(x0, objTopY, 0, objTopY + dy1 * tEdge1, '#dc2626', false);
+        if (!atInfinity && sPrime < 0) {
+          drawRayLine(x0, objTopY, imgX, imgTopY, '#dc2626', true);
+        }
+
+        drawRayLine(objX, objTopY, x0, y0, '#d97706', false);
+        const dx2 = objX - x0;
+        const dy2 = y0 - objTopY;
+        const tEdge2 = (0 - x0) / dx2;
+        drawRayLine(x0, y0, 0, y0 + dy2 * tEdge2, '#d97706', false);
+        if (!atInfinity && sPrime < 0) {
+          drawRayLine(x0, y0, imgX, imgTopY, '#d97706', true);
+        }
+      }
+
+      drawRayArrow(ctx, objX, y0, objX, objTopY, '#1d4ed8', false, 3.4);
+      ctx.fillStyle = '#1e3a8a';
+      ctx.font = 'bold 11.5px "IBM Plex Sans Thai", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('วัตถุ', objX, objTopY - 8);
+
+      if (!atInfinity && imgX >= 8 && imgX <= W - 8) {
+        const isReal = sPrime > 0;
+        const clampedTopY = Math.max(18, Math.min(H - 18, imgTopY));
+        drawRayArrow(ctx, imgX, y0, imgX, clampedTopY, isReal ? '#0f766e' : '#6d28d9', !isReal, 3.4);
+        ctx.fillStyle = isReal ? '#0f766e' : '#6d28d9';
+        ctx.fillText(isReal ? 'ภาพจริง' : 'ภาพเสมือน', imgX, clampedTopY + (isReal ? 15 : -8));
+      }
+
+      const devNames = {
+        convex_lens: 'เลนส์นูน (Convex Lens)',
+        concave_lens: 'เลนส์เว้า (Concave Lens)',
+        concave_mirror: 'กระจกเว้า (Concave Mirror)',
+        convex_mirror: 'กระจกนูน (Convex Mirror)'
+      };
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 12.5px "IBM Plex Sans Thai", sans-serif';
+      ctx.fillText(devNames[rayDevice], 16, 22);
+
+      ctx.restore();
+
+      const readEl = document.getElementById('rayOpticsReading');
+      const powerText = isLens ? ` &nbsp;|&nbsp; กำลังเลนส์ <strong>P = ${fracHTML('100', 'f')}</strong> = <strong>${(100 / f).toFixed(2)} D</strong>` : '';
+
+      if (atInfinity) {
+        readEl.innerHTML = `
+          <div>• ความยาวโฟกัส <strong>f = ${f > 0 ? '+' : ''}${f} cm</strong> &nbsp;|&nbsp; ระยะวัตถุ <strong>s = ${s} cm</strong> (= f)${powerText}</div>
+          <div style="margin-top:4px;">• ผลลัพธ์: <span style="color:#fbbf24; font-weight:700;">รังสีหักเห/สะท้อนขนานกัน → เกิดภาพที่ระยะอนันต์ (s' = ∞)</span></div>
+        `;
+      } else {
+        const isReal = sPrime > 0;
+        const absM = Math.abs(m);
+        const sizeDesc = Math.abs(absM - 1) < 0.02 ? 'ขนาดเท่าวัตถุ' : (absM > 1 ? 'ขนาดใหญ่กว่าวัตถุ (ขยาย)' : 'ขนาดเล็กกว่าวัตถุ (ย่อ)');
+        const typeHtml = isReal
+          ? `<span style="color:#4ade80; font-weight:700;">ภาพจริง หัวกลับ ${sizeDesc}</span>`
+          : `<span style="color:#c084fc; font-weight:700;">ภาพเสมือน หัวตั้ง ${sizeDesc}</span>`;
+
+        readEl.innerHTML = `
+          <div>• ความยาวโฟกัส <strong>f = ${f > 0 ? '+' : ''}${f} cm</strong> &nbsp;|&nbsp; ระยะวัตถุ <strong>s = ${s} cm</strong>${powerText}</div>
+          <div style="margin-top:4px;">
+            • ระยะภาพ <strong>s'</strong> = <span class="highlight">${sPrime > 0 ? '+' : ''}${sPrime.toFixed(2)} cm</span> &nbsp;|&nbsp;
+            กำลังขยาย <strong>m = ${fracHTML("s'", 's')}</strong> = <span class="highlight">${m > 0 ? '+' : ''}${m.toFixed(2)} เท่า</span> &nbsp;|&nbsp;
+            ความสูงภาพ <strong>|y'|</strong> = <strong>${Math.abs(yPrime).toFixed(2)} cm</strong>
+          </div>
+          <div style="margin-top:4px;">• ลักษณะภาพที่ได้: ${typeHtml}</div>
+        `;
+      }
+    }
+
     buildCh10Diagrams();
     drawOpticsCanvas();
+    buildCh11Diagrams();
+    drawRayOpticsCanvas();
   </script>
 </body>
 </html>

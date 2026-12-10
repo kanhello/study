@@ -558,7 +558,7 @@ function buildDecompDiagrams() {
         <text x="145" y="50" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f766e">F sinθ</text>
         <text x="184" y="121" font-size="11.5" font-weight="700">θ</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>F</var><sub>x</sub> = <var>F</var> cosθ</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>F</var><sub>y</sub> = <var>F</var> sinθ</span></span></span><span class="eq-line"><span class="nowrap-eq">แรงแนวฉาก: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>N</var> = <var>mg</var> − <var>F</var> sinθ</span></span></span>`
+      eq: `<span class="eq-line"><var>F</var><sub>x</sub> = <var>F</var> cosθ &nbsp;|&nbsp; <var>F</var><sub>y</sub> = <var>F</var> sinθ</span><span class="eq-line">แรงแนวฉาก: &nbsp;<span style="color:#38bdf8;"><var>N</var> = <var>mg</var> − <var>F</var> sinθ</span></span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -575,7 +575,7 @@ function buildDecompDiagrams() {
         <text x="216" y="185" font-size="11.5" font-weight="700" fill="#0f766e">F sinθ</text>
         <text x="132" y="121" font-size="11.5" font-weight="700">θ</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>F</var><sub>x</sub> = <var>F</var> cosθ</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>F</var><sub>y</sub> = <var>F</var> sinθ</span> <span class="nowrap-eq">(กดลง)</span></span></span><span class="eq-line"><span class="nowrap-eq">แรงแนวฉาก: &nbsp;</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>N</var> = <var>mg</var> + <var>F</var> sinθ</span></span></span>`
+      eq: `<span class="eq-line"><var>F</var><sub>x</sub> = <var>F</var> cosθ &nbsp;|&nbsp; <var>F</var><sub>y</sub> = <var>F</var> sinθ (กดลง)</span><span class="eq-line">แรงแนวฉาก: &nbsp;<span style="color:#fbbf24;"><var>N</var> = <var>mg</var> + <var>F</var> sinθ</span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -596,7 +596,7 @@ function buildDecompDiagrams() {
         <line x1="178" y1="86" x2="178" y2="162" stroke="#dc2626" stroke-width="2.4" marker-end="url(#dRed)"/>
         <text x="168" y="158" text-anchor="end" font-size="11.5" font-weight="700" fill="#dc2626">mg</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ขนานพื้นเอียง:</span> <span style="color:#38bdf8;"><var>mg</var> sinθ</span> &nbsp;|&nbsp; ตั้งฉาก: <span style="color:#38bdf8;"><var>N</var> = <var>mg</var> cosθ</span></span><span class="eq-line"><span class="nowrap-eq">แรงเสียดทานสูงสุด: &nbsp;</span> <span class="nowrap-eq"><var>f</var><sub>s,max</sub> = μ<sub>s</sub><var>mg</var> cosθ</span></span>`
+      eq: `<span class="eq-line">ขนานพื้นเอียง: <span style="color:#38bdf8;"><var>mg</var> sinθ</span> &nbsp;|&nbsp; ตั้งฉาก: <span style="color:#38bdf8;"><var>N</var> = <var>mg</var> cosθ</span></span><span class="eq-line">แรงเสียดทานสูงสุด: &nbsp;<var>f</var><sub>s,max</sub> = μ<sub>s</sub><var>mg</var> cosθ</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'green',
@@ -615,7 +615,7 @@ function buildDecompDiagrams() {
         <line x1="88" y1="86" x2="158" y2="86" stroke="#dc2626" stroke-width="2.5" marker-end="url(#dRed)"/>
         <text x="82" y="83" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">F</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ดันขึ้นพื้นเอียง: &nbsp;</span> <span style="color:#38bdf8;"><var>F</var> cosθ</span></span><span class="eq-line"><span class="nowrap-eq">กดตั้งฉากพื้นเอียง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>N</var> = <var>mg</var> cosθ + <var>F</var> sinθ</span></span></span>`
+      eq: `<span class="eq-line">ดันขึ้นพื้นเอียง: &nbsp;<span style="color:#38bdf8;"><var>F</var> cosθ</span></span><span class="eq-line">กดตั้งฉากพื้นเอียง: &nbsp;<span style="color:#fbbf24;"><var>N</var> = <var>mg</var> cosθ + <var>F</var> sinθ</span></span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: '',
@@ -633,7 +633,7 @@ function buildDecompDiagrams() {
         <rect x="158" y="132" width="44" height="34" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
         <text x="180" y="154" text-anchor="middle" font-size="12" font-weight="700">mg</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">แกน X: &nbsp;</span> <span class="nowrap-eq"><var>T</var>₁ cosθ₁ = <var>T</var>₂ cosθ₂</span></span><span class="eq-line"><span class="nowrap-eq">แกน Y: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>T</var>₁ sinθ₁ + <var>T</var>₂ sinθ₂ = <var>mg</var></span></span></span>`
+      eq: `<span class="eq-line">แกน X: &nbsp;<var>T</var>₁ cosθ₁ = <var>T</var>₂ cosθ₂</span><span class="eq-line">แกน Y: &nbsp;<span style="color:#38bdf8;"><var>T</var>₁ sinθ₁ + <var>T</var>₂ sinθ₂ = <var>mg</var></span></span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: '',
@@ -651,7 +651,7 @@ function buildDecompDiagrams() {
         <line x1="225" y1="144" x2="225" y2="184" stroke="#475569" stroke-width="2" marker-end="url(#dSlate)"/>
         <text x="234" y="178" font-size="11.5" font-weight="700">mg</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>T</var> cosθ = <var>mg</var></span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>T</var> sinθ = <var>F</var></span> <span class="nowrap-eq">(หรือ <var>ma</var>)</span></span></span><span class="eq-line"><span class="nowrap-eq">สูตรลัดมุมเอียง: &nbsp;</span> <span style="color:#38bdf8;">tanθ = ${fracHTML('<var>F</var>', '<var>mg</var>')} = ${fracHTML('<var>a</var>', '<var>g</var>')}</span></span>`
+      eq: `<span class="eq-line"><var>T</var> cosθ = <var>mg</var> &nbsp;|&nbsp; <var>T</var> sinθ = <var>F</var> (หรือ <var>ma</var>)</span><span class="eq-line">สูตรลัดมุมเอียง: &nbsp;<span style="color:#38bdf8;">tanθ = ${fracHTML('<var>F</var>', '<var>mg</var>')} = ${fracHTML('<var>a</var>', '<var>g</var>')}</span></span>`
     }
   ];
 

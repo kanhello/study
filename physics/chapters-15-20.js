@@ -46,7 +46,7 @@ function buildCh15Diagrams() {
         <text x="278" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">ฝ่ามือ → F_B (สู่ศูนย์กลาง)</text>
         <text x="278" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">แรง F_B ทำหน้าที่เป็น F_c</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>F</var><sub>B</sub> = <var>qvB</var> sinθ</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">รัศมีวงกลม:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>r</var> = ${fracHTML('<var>mv</var>', '<var>qB</var>')}</span></span></span></span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">คาบ:</span> <span class="nowrap-eq"><var>T</var> = ${fracHTML('2π<var>m</var>'</span>, '<var>qB</var>')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">ลวดมีกระแส:</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>F</var><sub>B</sub> = <var>IlB</var> sinθ</span></span></span></span>`
+      eq: `<span class="eq-line"><var>F</var><sub>B</sub> = <var>qvB</var> sinθ &nbsp;|&nbsp; รัศมีวงกลม: <span style="color:#38bdf8;"><var>r</var> = ${fracHTML('<var>mv</var>', '<var>qB</var>')}</span></span><span class="eq-line">คาบ: <var>T</var> = ${fracHTML('2π<var>m</var>', '<var>qB</var>')} &nbsp;|&nbsp; ลวดมีกระแส: <span style="color:#fbbf24;"><var>F</var><sub>B</sub> = <var>IlB</var> sinθ</span></span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -79,7 +79,7 @@ function buildCh15Diagrams() {
         <text x="270" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">N (ขั้วเหนือ) อยู่ขวา</text>
         <text x="270" y="158" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">B = μ₀nI = μ₀NI / L</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ลวดตรง:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>B</var> = ${fracHTML('μ₀<var>I</var>', '2π<var>r</var>')}</span></span> &nbsp;|&nbsp; วงกลม: <var>B</var> = ${fracHTML('μ₀<var>NI</var>', '2<var>R</var>')}</span><span class="eq-line"><span class="nowrap-eq">โซลีนอยด์:</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>B</var> = μ₀<var>nI</var> = ${fracHTML('μ₀<var>NI</var>', '<var>L</var>')}</span></span> &nbsp;(μ₀ = 4π×10⁻⁷ T·m/A)</span>`
+      eq: `<span class="eq-line">ลวดตรง: <span style="color:#38bdf8;"><var>B</var> = ${fracHTML('μ₀<var>I</var>', '2π<var>r</var>')}</span> &nbsp;|&nbsp; วงกลม: <var>B</var> = ${fracHTML('μ₀<var>NI</var>', '2<var>R</var>')}</span><span class="eq-line">โซลีนอยด์: <span style="color:#fbbf24;"><var>B</var> = μ₀<var>nI</var> = ${fracHTML('μ₀<var>NI</var>', '<var>L</var>')}</span> &nbsp;(μ₀ = 4π×10⁻⁷ T·m/A)</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -108,7 +108,7 @@ function buildCh15Diagrams() {
         <text x="285" y="112" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">θ วัดระหว่าง B</text>
         <text x="285" y="128" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">กับเส้นตั้งฉากระนาบ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ฟลักซ์แม่เหล็ก:</span> <span class="nowrap-eq"><span style="color:#34d399;">Φ<sub>B</sub> = <var>BA</var> cosθ</span></span> (Wb) &nbsp;|&nbsp; ฟาราเดย์: ε = −<var>N</var>${fracHTML('ΔΦ<sub>B</sub>', 'Δ<var>t</var>')}</span><span class="eq-line"><span class="nowrap-eq">ลวดตัดสนาม:</span> <span class="nowrap-eq"><span style="color:#fca5a5;">ε = <var>Blv</var> sinθ</span></span> &nbsp;(เลนซ์: ต้านการเปลี่ยนแปลง Φ<sub>B</sub>)</span>`
+      eq: `<span class="eq-line">ฟลักซ์แม่เหล็ก: <span style="color:#34d399;">Φ<sub>B</sub> = <var>BA</var> cosθ</span> (Wb) &nbsp;|&nbsp; ฟาราเดย์: ε = −<var>N</var>${fracHTML('ΔΦ<sub>B</sub>', 'Δ<var>t</var>')}</span><span class="eq-line">ลวดตัดสนาม: <span style="color:#fca5a5;">ε = <var>Blv</var> sinθ</span> &nbsp;(เลนซ์: ต้านการเปลี่ยนแปลง Φ<sub>B</sub>)</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'amber',
@@ -131,7 +131,7 @@ function buildCh15Diagrams() {
 
         <text x="180" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">ส่งไฟไกล: เพิ่ม V สูง → ลด I → ลดกำลังสูญเสีย I²R_สาย</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">หม้อแปลงอุดมคติ:</span> <span style="color:#fbbf24;">${fracHTML('<var>V</var>₁', '<var>V</var>₂')} = ${fracHTML('<var>N</var>₁', '<var>N</var>₂')} = ${fracHTML('<var>I</var>₂', '<var>I</var>₁')}</span></span><span class="eq-line"><span class="nowrap-eq">กำลังสูญเสียบนสายส่ง:</span> <span class="nowrap-eq"><span style="color:#fca5a5;"><var>P</var><sub>สูญเสีย</sub> = <var>I</var><sub>สาย</sub>²<var>R</var><sub>สาย</sub></span></span> &nbsp;|&nbsp; ประสิทธิภาพ: η = ${fracHTML('<var>P</var><sub>ออก</sub>', '<var>P</var><sub>เข้า</sub>')}</span>`
+      eq: `<span class="eq-line">หม้อแปลงอุดมคติ: <span style="color:#fbbf24;">${fracHTML('<var>V</var>₁', '<var>V</var>₂')} = ${fracHTML('<var>N</var>₁', '<var>N</var>₂')} = ${fracHTML('<var>I</var>₂', '<var>I</var>₁')}</span></span><span class="eq-line">กำลังสูญเสียบนสายส่ง: <span style="color:#fca5a5;"><var>P</var><sub>สูญเสีย</sub> = <var>I</var><sub>สาย</sub>²<var>R</var><sub>สาย</sub></span> &nbsp;|&nbsp; ประสิทธิภาพ: η = ${fracHTML('<var>P</var><sub>ออก</sub>', '<var>P</var><sub>เข้า</sub>')}</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'red',
@@ -154,7 +154,7 @@ function buildCh15Diagrams() {
         <text x="275" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">CIVIL: C นำ V • L ตาม V</text>
         <text x="275" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">เส้นประ: กระแสตามหลังแรงดัน</text>
       `,
-      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>V</var><sub>rms</sub> = ${fracHTML('<var>V</var>₀', sqrtHTML('2'))}</span>, &nbsp;<span style="color:#34d399;"><var>I</var><sub>rms</sub> = ${fracHTML('<var>I</var>₀', sqrtHTML('2'))}</span> &nbsp;(V₀ ≈ 1.414 V_rms)</span><span class="eq-line"><span class="nowrap-eq">กำลังเฉลี่ย:</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>P</var><sub>เฉลี่ย</sub> = <var>I</var><sub>rms</sub><var>V</var><sub>rms</sub> cosφ</span></span> &nbsp;(ตัวประกอบกำลัง cosφ)</span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>V</var><sub>rms</sub> = ${fracHTML('<var>V</var>₀', sqrtHTML('2'))}</span>, &nbsp;<span style="color:#34d399;"><var>I</var><sub>rms</sub> = ${fracHTML('<var>I</var>₀', sqrtHTML('2'))}</span> &nbsp;(V₀ ≈ 1.414 V_rms)</span><span class="eq-line">กำลังเฉลี่ย: <span style="color:#fbbf24;"><var>P</var><sub>เฉลี่ย</sub> = <var>I</var><sub>rms</sub><var>V</var><sub>rms</sub> cosφ</span> &nbsp;(ตัวประกอบกำลัง cosφ)</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'blue',
@@ -181,7 +181,7 @@ function buildCh15Diagrams() {
         <text x="275" y="110" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">I_rms สูงสุด • cosφ = 1</text>
         <text x="275" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">f₀ = 1 / (2π√LC)</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>X</var><sub>L</sub> = 2π<var>fL</var></span>, &nbsp;<span class="nowrap-eq"><var>X</var><sub>C</sub> = ${fracHTML('1'</span>, '2π<var>fC</var>')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><span style="color:#38bdf8;"><var>Z</var> = ${sqrtHTML('<var>R</var>² + (<var>X</var><sub>L</sub> − <var>X</var><sub>C</sub>)²')}</span></span></span></span><span class="eq-line"><span class="nowrap-eq">เรโซแนนซ์ (<var>X</var><sub>L</sub></span> = <var>X</var><sub>C</sub>): <span style="color:#34d399;"><var>f</var>₀ = ${fracHTML('1', '2π' + sqrtHTML('<var>LC</var>'))}</span> &nbsp;|&nbsp; <var>I</var><sub>rms</sub> = ${fracHTML('<var>V</var><sub>rms</sub>', '<var>Z</var>')}</span>`
+      eq: `<span class="eq-line"><var>X</var><sub>L</sub> = 2π<var>fL</var>, &nbsp;<var>X</var><sub>C</sub> = ${fracHTML('1', '2π<var>fC</var>')} &nbsp;|&nbsp; <span style="color:#38bdf8;"><var>Z</var> = ${sqrtHTML('<var>R</var>² + (<var>X</var><sub>L</sub> − <var>X</var><sub>C</sub>)²')}</span></span><span class="eq-line">เรโซแนนซ์ (<var>X</var><sub>L</sub> = <var>X</var><sub>C</sub>): <span style="color:#34d399;"><var>f</var>₀ = ${fracHTML('1', '2π' + sqrtHTML('<var>LC</var>'))}</span> &nbsp;|&nbsp; <var>I</var><sub>rms</sub> = ${fracHTML('<var>V</var><sub>rms</sub>', '<var>Z</var>')}</span>`
     }
   ];
 
@@ -770,7 +770,7 @@ function buildCh16Diagrams() {
         <text x="240" y="55" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">เดือดกลายเป็นไอ mL_v (ยาวสุด!)</text>
         <text x="318" y="25" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">ไอน้ำ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ช่วงเฉียง (เปลี่ยน <var>T</var>): <span style="color:#38bdf8;"><var>Q</var> = <var>mc</var>Δ<var>T</var></span></span> &nbsp;|&nbsp; ช่วงราบ (เปลี่ยนสถานะ): <span style="color:#fbbf24;"><var>Q</var> = <var>mL</var></span></span><span class="eq-line"><span class="nowrap-eq">สมดุลความร้อน:</span> <span class="nowrap-eq"><span style="color:#34d399;">Σ<var>Q</var><sub>ลด</sub> = Σ<var>Q</var><sub>เพิ่ม</sub></span></span> &nbsp;(ช่วงเปลี่ยนสถานะ <var>T</var> คงที่)</span>`
+      eq: `<span class="eq-line">ช่วงเฉียง (เปลี่ยน <var>T</var>): <span style="color:#38bdf8;"><var>Q</var> = <var>mc</var>Δ<var>T</var></span> &nbsp;|&nbsp; ช่วงราบ (เปลี่ยนสถานะ): <span style="color:#fbbf24;"><var>Q</var> = <var>mL</var></span></span><span class="eq-line">สมดุลความร้อน: <span style="color:#34d399;">Σ<var>Q</var><sub>ลด</sub> = Σ<var>Q</var><sub>เพิ่ม</sub></span> &nbsp;(ช่วงเปลี่ยนสถานะ <var>T</var> คงที่)</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -802,7 +802,7 @@ function buildCh16Diagrams() {
         <text x="218" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">−273°C (0 K)</text>
         <text x="256" y="156" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">0°C</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#38bdf8;"><var>PV</var> = <var>nRT</var> = <var>Nk</var><sub>B</sub><var>T</var></span></span> &nbsp;|&nbsp; กฎรวมแก๊ส: ${fracHTML('<var>P</var>₁<var>V</var>₁', '<var>T</var>₁')} = ${fracHTML('<var>P</var>₂<var>V</var>₂', '<var>T</var>₂')}</span><span class="eq-line">เส้นไอโซเทอร์มยิ่งสูง (<var>T</var>₂ &gt; <var>T</var>₁) ยิ่งห่างจุดกำเนิด • <span style="color:#fca5a5;">0 K = −273.15°C</span></span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>PV</var> = <var>nRT</var> = <var>Nk</var><sub>B</sub><var>T</var></span> &nbsp;|&nbsp; กฎรวมแก๊ส: ${fracHTML('<var>P</var>₁<var>V</var>₁', '<var>T</var>₁')} = ${fracHTML('<var>P</var>₂<var>V</var>₂', '<var>T</var>₂')}</span><span class="eq-line">เส้นไอโซเทอร์มยิ่งสูง (<var>T</var>₂ &gt; <var>T</var>₁) ยิ่งห่างจุดกำเนิด • <span style="color:#fca5a5;">0 K = −273.15°C</span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -858,7 +858,7 @@ function buildCh16Diagrams() {
 
         <circle cx="94" cy="48" r="4.5" fill="#0f172a"/>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">จากจุดเดียวกันขยายตัวเท่ากัน:</span> <span style="color:#fca5a5;"><var>W</var><sub>Isobaric</sub> &gt; <var>W</var><sub>Isothermal</sub> &gt; <var>W</var><sub>Adiabatic</sub> &gt; <var>W</var><sub>Isochoric</sub> = 0</span></span><span class="eq-line"><span class="nowrap-eq">เส้น Adiabatic (<var>PV</var><sup>γ</sup> = คงที่) <span style="color:#fbbf24;">ชันกว่า</span></span> เส้น Isothermal (<var>PV</var> = คงที่) เสมอ</span>`
+      eq: `<span class="eq-line">จากจุดเดียวกันขยายตัวเท่ากัน: <span style="color:#fca5a5;"><var>W</var><sub>Isobaric</sub> &gt; <var>W</var><sub>Isothermal</sub> &gt; <var>W</var><sub>Adiabatic</sub> &gt; <var>W</var><sub>Isochoric</sub> = 0</span></span><span class="eq-line">เส้น Adiabatic (<var>PV</var><sup>γ</sup> = คงที่) <span style="color:#fbbf24;">ชันกว่า</span> เส้น Isothermal (<var>PV</var> = คงที่) เสมอ</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'red',
@@ -891,7 +891,7 @@ function buildCh16Diagrams() {
         <text x="271" y="99" text-anchor="middle" font-size="9" font-weight="700" fill="#334155">วนตามเข็ม (+) ↻</text>
         <text x="271" y="163" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">ครบ 1 รอบ: Q_สุทธิ = W_สุทธิ</text>
       `,
-      eq: `<span class="eq-line">ขยายตัว (<var>V</var> เพิ่ม): <span style="color:#34d399;"><var>W</var> &gt; 0</span> &nbsp;|&nbsp; อัดตัว (<var>V</var> ลด): <span style="color:#fca5a5;"><var>W</var> &lt; 0</span></span><span class="eq-line"><span class="nowrap-eq">ครบ 1 วัฏจักร:</span> <span class="nowrap-eq">Δ<var>U</var></span> <span class="nowrap-eq">= 0</span> <span class="nowrap-eq">⇒ <span style="color:#fbbf24;"><var>Q</var><sub>สุทธิ</sub> = <var>W</var><sub>สุทธิ</sub> = พื้นที่ในวงปิด</span></span> (ตามเข็ม +, ทวนเข็ม −)</span>`
+      eq: `<span class="eq-line">ขยายตัว (<var>V</var> เพิ่ม): <span style="color:#34d399;"><var>W</var> &gt; 0</span> &nbsp;|&nbsp; อัดตัว (<var>V</var> ลด): <span style="color:#fca5a5;"><var>W</var> &lt; 0</span></span><span class="eq-line">ครบ 1 วัฏจักร: Δ<var>U</var> = 0 ⇒ <span style="color:#fbbf24;"><var>Q</var><sub>สุทธิ</sub> = <var>W</var><sub>สุทธิ</sub> = พื้นที่ในวงปิด</span> (ตามเข็ม +, ทวนเข็ม −)</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'blue',
@@ -917,7 +917,7 @@ function buildCh16Diagrams() {
 
         <text x="180" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">หลังเปิดวาล์ว: n_รวม = n₁ + n₂  และ  V_รวม = V₁ + V₂</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ทั่วไป:</span> <span style="color:#38bdf8;">${fracHTML('<var>P</var><sub>รวม</sub>(<var>V</var>₁+<var>V</var>₂)', '<var>T</var><sub>รวม</sub>')} = ${fracHTML('<var>P</var>₁<var>V</var>₁', '<var>T</var>₁')} + ${fracHTML('<var>P</var>₂<var>V</var>₂', '<var>T</var>₂')}</span></span><span class="eq-line"><span class="nowrap-eq">ถ้าหุ้มฉนวน (Δ<var>U</var></span> <span class="nowrap-eq">= 0): <span style="color:#34d399;"><var>P</var><sub>รวม</sub>(<var>V</var>₁+<var>V</var>₂) = <var>P</var>₁<var>V</var>₁ + <var>P</var>₂<var>V</var>₂</span></span></span>`
+      eq: `<span class="eq-line">ทั่วไป: <span style="color:#38bdf8;">${fracHTML('<var>P</var><sub>รวม</sub>(<var>V</var>₁+<var>V</var>₂)', '<var>T</var><sub>รวม</sub>')} = ${fracHTML('<var>P</var>₁<var>V</var>₁', '<var>T</var>₁')} + ${fracHTML('<var>P</var>₂<var>V</var>₂', '<var>T</var>₂')}</span></span><span class="eq-line">ถ้าหุ้มฉนวน (Δ<var>U</var> = 0): <span style="color:#34d399;"><var>P</var><sub>รวม</sub>(<var>V</var>₁+<var>V</var>₂) = <var>P</var>₁<var>V</var>₁ + <var>P</var>₂<var>V</var>₂</span></span>`
     }
   ];
 
@@ -1642,7 +1642,7 @@ function buildCh17Diagrams() {
         <text x="96" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">ความชัน = Y</text>
         <text x="230" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">ช่วงสภาพพลาสติก (เสียรูปถาวร)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#38bdf8;">σ = ${fracHTML('<var>F</var>', '<var>A</var>')}</span></span> &nbsp;|&nbsp; <span style="color:#34d399;">ε = ${fracHTML('Δ<var>L</var>', '<var>L</var>₀')}</span> &nbsp;|&nbsp; <span style="color:#fbbf24;"><var>Y</var> = ${fracHTML('σ', 'ε')} = ${fracHTML('<var>F</var><var>L</var>₀', '<var>A</var>Δ<var>L</var>')}</span></span><span class="eq-line"><span class="nowrap-eq">เฉพาะช่วงแปรผันตรง (0</span> → <var>a</var>) ที่ความชันคงที่เท่ากับมอดุลัสของยัง <var>Y</var></span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;">σ = ${fracHTML('<var>F</var>', '<var>A</var>')}</span> &nbsp;|&nbsp; <span style="color:#34d399;">ε = ${fracHTML('Δ<var>L</var>', '<var>L</var>₀')}</span> &nbsp;|&nbsp; <span style="color:#fbbf24;"><var>Y</var> = ${fracHTML('σ', 'ε')} = ${fracHTML('<var>F</var><var>L</var>₀', '<var>A</var>Δ<var>L</var>')}</span></span><span class="eq-line">เฉพาะช่วงแปรผันตรง (0 → <var>a</var>) ที่ความชันคงที่เท่ากับมอดุลัสของยัง <var>Y</var></span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'green',
@@ -1675,7 +1675,7 @@ function buildCh17Diagrams() {
         <line x1="268" y1="114" x2="268" y2="152" stroke="#dc2626" stroke-width="2.4" marker-end="url(#c17Red)"/>
         <text x="278" y="148" font-size="10" font-weight="700" fill="#dc2626">mg</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ความตึงผิว:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>F</var> = γ<var>l</var></span></span> (ห่วงลวดใช้ <var>l</var> = 4π<var>R</var>) &nbsp;|&nbsp; แรงหนืด: <span style="color:#38bdf8;"><var>F</var><sub>v</sub> = 6πη<var>rv</var></span></span><span class="eq-line">อัตราเร็วสุดท้าย (<var>v</var><sub>T</sub> คงที่): <span style="color:#fca5a5;"><var>F</var><sub>B</sub> + <var>F</var><sub>v</sub> = <var>mg</var></span></span>`
+      eq: `<span class="eq-line">ความตึงผิว: <span style="color:#34d399;"><var>F</var> = γ<var>l</var></span> (ห่วงลวดใช้ <var>l</var> = 4π<var>R</var>) &nbsp;|&nbsp; แรงหนืด: <span style="color:#38bdf8;"><var>F</var><sub>v</sub> = 6πη<var>rv</var></span></span><span class="eq-line">อัตราเร็วสุดท้าย (<var>v</var><sub>T</sub> คงที่): <span style="color:#fca5a5;"><var>F</var><sub>B</sub> + <var>F</var><sub>v</sub> = <var>mg</var></span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'blue',
@@ -1710,7 +1710,7 @@ function buildCh17Diagrams() {
         <text x="234" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">P₀ ↓</text>
         <text x="268" y="175" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">P₀ = ρ_ปรอท g h</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ความดันสัมบูรณ์:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>P</var> = <var>P</var>₀ + ρ<var>gh</var></span></span> &nbsp;|&nbsp; หลอดตัวยูเปิดสองข้าง: <span style="color:#fbbf24;">ρ₁<var>h</var>₁ = ρ₂<var>h</var>₂</span></span><span class="eq-line"><span class="nowrap-eq">1 atm</span> <span class="nowrap-eq">= 760 mmHg</span> <span class="nowrap-eq">= 1.013 × 10⁵ Pa</span> <span class="nowrap-eq">≈ 10⁵ N/m²</span></span>`
+      eq: `<span class="eq-line">ความดันสัมบูรณ์: <span style="color:#38bdf8;"><var>P</var> = <var>P</var>₀ + ρ<var>gh</var></span> &nbsp;|&nbsp; หลอดตัวยูเปิดสองข้าง: <span style="color:#fbbf24;">ρ₁<var>h</var>₁ = ρ₂<var>h</var>₂</span></span><span class="eq-line">1 atm = 760 mmHg = 1.013 × 10⁵ Pa ≈ 10⁵ N/m²</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'amber',
@@ -1761,7 +1761,7 @@ function buildCh17Diagrams() {
         <text x="286" y="84" text-anchor="start" font-size="9.5" font-weight="700" fill="#1d4ed8">N</text>
         <text x="268" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">F_B + N = mg (จม 100%)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">แรงพยุง:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>F</var><sub>B</sub> = ρ<sub>เหลว</sub><var>V</var><sub>จม</sub><var>g</var></span></span> &nbsp;|&nbsp; สัดส่วนจมเมื่อลอย: <span style="color:#fbbf24;">${fracHTML('<var>V</var><sub>จม</sub>', '<var>V</var>')} = ${fracHTML('ρ<sub>วัตถุ</sub>', 'ρ<sub>เหลว</sub>')}</span></span><span class="eq-line"><span class="nowrap-eq">ชั่งวัตถุในของเหลวด้วยตาชั่งสปริง:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>T</var> + <var>F</var><sub>B</sub> = <var>mg</var></span></span></span>`
+      eq: `<span class="eq-line">แรงพยุง: <span style="color:#34d399;"><var>F</var><sub>B</sub> = ρ<sub>เหลว</sub><var>V</var><sub>จม</sub><var>g</var></span> &nbsp;|&nbsp; สัดส่วนจมเมื่อลอย: <span style="color:#fbbf24;">${fracHTML('<var>V</var><sub>จม</sub>', '<var>V</var>')} = ${fracHTML('ρ<sub>วัตถุ</sub>', 'ρ<sub>เหลว</sub>')}</span></span><span class="eq-line">ชั่งวัตถุในของเหลวด้วยตาชั่งสปริง: <span style="color:#38bdf8;"><var>T</var> + <var>F</var><sub>B</sub> = <var>mg</var></span></span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'red',
@@ -1782,7 +1782,7 @@ function buildCh17Diagrams() {
         <text x="190" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">A₂ เล็ก → v₂ สูง → P₂ ต่ำ!</text>
         <text x="298" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">Q = A₁v₁ = A₂v₂</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#34d399;"><var>A</var>₁<var>v</var>₁ = <var>A</var>₂<var>v</var>₂</span></span> &nbsp;|&nbsp; <span style="color:#38bdf8;"><var>P</var>₁ + ${fracHTML('1', '2')}ρ<var>v</var>₁² + ρ<var>gy</var>₁ = <var>P</var>₂ + ${fracHTML('1', '2')}ρ<var>v</var>₂² + ρ<var>gy</var>₂</span></span><span class="eq-line"><span class="nowrap-eq">เมื่อท่ออยู่ระดับเดียวกัน (<var>y</var>₁</span> = <var>y</var>₂): บริเวณที่ของไหลเร็วกว่าจะมี <span style="color:#fca5a5;">ความดันต่ำกว่า</span></span>`
+      eq: `<span class="eq-line"><span style="color:#34d399;"><var>A</var>₁<var>v</var>₁ = <var>A</var>₂<var>v</var>₂</span> &nbsp;|&nbsp; <span style="color:#38bdf8;"><var>P</var>₁ + ${fracHTML('1', '2')}ρ<var>v</var>₁² + ρ<var>gy</var>₁ = <var>P</var>₂ + ${fracHTML('1', '2')}ρ<var>v</var>₂² + ρ<var>gy</var>₂</span></span><span class="eq-line">เมื่อท่ออยู่ระดับเดียวกัน (<var>y</var>₁ = <var>y</var>₂): บริเวณที่ของไหลเร็วกว่าจะมี <span style="color:#fca5a5;">ความดันต่ำกว่า</span></span>`
     }
   ];
 
@@ -2459,7 +2459,7 @@ function buildCh18Diagrams() {
         <text x="288" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">I₂ = I₁ cos²θ</text>
         <text x="180" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">ถ้า θ = 90° (ตั้งฉาก) → I₂ = 0 (แสงผ่านไม่ได้)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">แผ่นแรก:</span> <span class="nowrap-eq"><span style="color:#fca5a5;"><var>I</var>₁ = ${fracHTML('1', '2')}<var>I</var>₀</span></span> &nbsp;|&nbsp; แผ่นวิเคราะห์ (มาลุส): <span style="color:#34d399;"><var>I</var>₂ = <var>I</var>₁ cos²θ</span></span><span class="eq-line">หากสอดแผ่นกลางมุม 45° ระหว่างแผ่นตั้งฉาก 2 แผ่น <span class="nowrap-eq">→ <var>I</var>₃</span> <span class="nowrap-eq">= (½<var>I</var>₀)(cos²45°)²</span> <span class="nowrap-eq">= ⅛<var>I</var>₀</span></span>`
+      eq: `<span class="eq-line">แผ่นแรก: <span style="color:#fca5a5;"><var>I</var>₁ = ${fracHTML('1', '2')}<var>I</var>₀</span> &nbsp;|&nbsp; แผ่นวิเคราะห์ (มาลุส): <span style="color:#34d399;"><var>I</var>₂ = <var>I</var>₁ cos²θ</span></span><span class="eq-line">หากสอดแผ่นกลางมุม 45° ระหว่างแผ่นตั้งฉาก 2 แผ่น → <var>I</var>₃ = (½<var>I</var>₀)(cos²45°)² = ⅛<var>I</var>₀</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'red',
@@ -2492,7 +2492,7 @@ function buildCh18Diagrams() {
         <path d="M198 90 L208 104 L194 114" fill="none" stroke="#dc2626" stroke-width="1.6"/>
         <text x="228" y="118" font-size="9.5" font-weight="700" fill="#dc2626">90°</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">เงื่อนไขมุมบรูว์สเตอร์:</span> <span class="nowrap-eq"><span style="color:#fca5a5;">θ<sub>p</sub> + θ<sub>r</sub> = 90°</span></span> ⇒ <span style="color:#fbbf24;">tan θ<sub>p</sub> = ${fracHTML('<var>n</var>₂', '<var>n</var>₁')}</span></span><span class="eq-line">แสงสะท้อนมีสนาม <strong>E</strong> ขนานกับผิวสะท้อน (จึงใช้แว่นกันแดดโพลารอยด์แนวดิ่งตัดแสงจ้าได้)</span>`
+      eq: `<span class="eq-line">เงื่อนไขมุมบรูว์สเตอร์: <span style="color:#fca5a5;">θ<sub>p</sub> + θ<sub>r</sub> = 90°</span> ⇒ <span style="color:#fbbf24;">tan θ<sub>p</sub> = ${fracHTML('<var>n</var>₂', '<var>n</var>₁')}</span></span><span class="eq-line">แสงสะท้อนมีสนาม <strong>E</strong> ขนานกับผิวสะท้อน (จึงใช้แว่นกันแดดโพลารอยด์แนวดิ่งตัดแสงจ้าได้)</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'green',
@@ -2524,7 +2524,7 @@ function buildCh18Diagrams() {
         <text x="216" y="72" text-anchor="end" font-size="8.5" font-weight="700" fill="#dc2626">FM/ไมโครเวฟ</text>
         <text x="216" y="83" text-anchor="end" font-size="8.5" font-weight="700" fill="#dc2626">ทะลุไปดาวเทียม</text>
       `,
-      eq: `<span class="eq-line"><span style="color:#93c5fd;">AM <span class="nowrap-eq">(530–1600 kHz)</span></span> สะท้อนชั้นไอโอโนสเฟียร์ได้ไกล &nbsp;|&nbsp; <span style="color:#34d399;">FM (88–108 MHz)</span> ทะลุชั้นบรรยากาศ</span><span class="eq-line">การสื่อสารยุคใหม่ใช้ <span style="color:#fbbf24;">สัญญาณดิจิทัล <span class="nowrap-eq">(0/1)</span></span> และไมโครเวฟ/เส้นใยนำแสงเพื่อลดสัญญาณรบกวน</span>`
+      eq: `<span class="eq-line"><span style="color:#93c5fd;">AM (530–1600 kHz)</span> สะท้อนชั้นไอโอโนสเฟียร์ได้ไกล &nbsp;|&nbsp; <span style="color:#34d399;">FM (88–108 MHz)</span> ทะลุชั้นบรรยากาศ</span><span class="eq-line">การสื่อสารยุคใหม่ใช้ <span style="color:#fbbf24;">สัญญาณดิจิทัล (0/1)</span> และไมโครเวฟ/เส้นใยนำแสงเพื่อลดสัญญาณรบกวน</span>`
     }
   ];
 
@@ -3143,7 +3143,7 @@ function buildCh19Diagrams() {
         <circle cx="322" cy="94" r="4.5" fill="#0f766e"/>
         <text x="314" y="28" text-anchor="end" font-size="9" font-weight="700" fill="#0f766e">ไม่เบี่ยงเบน: qE = qvB</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>qE</var> = <var>qvB</var> ⇒ <span style="color:#34d399;"><var>v</var> = ${fracHTML('<var>E</var>', '<var>B</var>')}</span></span> &nbsp;|&nbsp; <var>qvB</var> = ${fracHTML('<var>mv</var>²', '<var>R</var>')} ⇒ <span style="color:#fbbf24;">${fracHTML('<var>q</var>', '<var>m</var>')} = ${fracHTML('<var>E</var>', '<var>B</var>²<var>R</var>')}</span></span><span class="eq-line">ค่า ${fracHTML('<var>q</var>', <span class="nowrap-eq">'<var>m</var>')}</span> ≈ 1.76×10¹¹ C/kg คงที่เสมอไม่ว่าใช้ก๊าซหรือโลหะขั้วใด</span>`
+      eq: `<span class="eq-line"><var>qE</var> = <var>qvB</var> ⇒ <span style="color:#34d399;"><var>v</var> = ${fracHTML('<var>E</var>', '<var>B</var>')}</span> &nbsp;|&nbsp; <var>qvB</var> = ${fracHTML('<var>mv</var>²', '<var>R</var>')} ⇒ <span style="color:#fbbf24;">${fracHTML('<var>q</var>', '<var>m</var>')} = ${fracHTML('<var>E</var>', '<var>B</var>²<var>R</var>')}</span></span><span class="eq-line">ค่า ${fracHTML('<var>q</var>', '<var>m</var>')} ≈ 1.76×10¹¹ C/kg คงที่เสมอไม่ว่าใช้ก๊าซหรือโลหะขั้วใด</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'green',
@@ -3171,7 +3171,7 @@ function buildCh19Diagrams() {
         <line x1="180" y1="108" x2="180" y2="138" stroke="#0f766e" stroke-width="2.4" marker-end="url(#c19Green)"/>
         <text x="190" y="132" font-size="10" font-weight="700" fill="#0f766e">W = mg</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">หยดน้ำมันลอยนิ่ง:</span> <span class="nowrap-eq"><span style="color:#fca5a5;"><var>qE</var> = <var>mg</var></span></span> ⇒ <span style="color:#fbbf24;"><var>q</var> = ${fracHTML('<var>mgd</var>', '<var>V</var>')} = <var>ne</var></span></span><span class="eq-line"><span class="nowrap-eq">ประจุ <var>q</var> เป็นจำนวนเต็มเท่าของ <var>e</var></span> <span class="nowrap-eq">= 1.60×10⁻¹⁹ C เสมอ</span></span>`
+      eq: `<span class="eq-line">หยดน้ำมันลอยนิ่ง: <span style="color:#fca5a5;"><var>qE</var> = <var>mg</var></span> ⇒ <span style="color:#fbbf24;"><var>q</var> = ${fracHTML('<var>mgd</var>', '<var>V</var>')} = <var>ne</var></span></span><span class="eq-line">ประจุ <var>q</var> เป็นจำนวนเต็มเท่าของ <var>e</var> = 1.60×10⁻¹⁹ C เสมอ</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'amber',
@@ -3203,7 +3203,7 @@ function buildCh19Diagrams() {
         <line x1="186" y1="42" x2="186" y2="94" stroke="#0284c7" stroke-width="2.2" marker-end="url(#c19Blue)"/>
         <text x="192" y="82" font-size="8.5" font-weight="700" fill="#0284c7">Hβ 486 nm</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#fbbf24;"><var>E</var><sub>n</sub> = −${fracHTML('13.6', '<var>n</var>²')} eV</span></span> &nbsp;|&nbsp; คายโฟตอน: <span style="color:#34d399;">Δ<var>E</var> = <var>E</var><sub>i</sub> − <var>E</var><sub>f</sub> = ${fracHTML('<var>hc</var>', 'λ')}</span></span><span class="eq-line"><span class="nowrap-eq">ตกมา <var>n</var><sub>f</sub></span> <span class="nowrap-eq">= 1: Lyman (UV) • <var>n</var><sub>f</sub></span> <span class="nowrap-eq">= 2: Balmer (แสงที่ตามองเห็น) • <var>n</var><sub>f</sub></span> <span class="nowrap-eq">= 3: Paschen</span> <span class="nowrap-eq">(IR)</span></span>`
+      eq: `<span class="eq-line"><span style="color:#fbbf24;"><var>E</var><sub>n</sub> = −${fracHTML('13.6', '<var>n</var>²')} eV</span> &nbsp;|&nbsp; คายโฟตอน: <span style="color:#34d399;">Δ<var>E</var> = <var>E</var><sub>i</sub> − <var>E</var><sub>f</sub> = ${fracHTML('<var>hc</var>', 'λ')}</span></span><span class="eq-line">ตกมา <var>n</var><sub>f</sub>=1: Lyman (UV) • <var>n</var><sub>f</sub>=2: Balmer (แสงที่ตามองเห็น) • <var>n</var><sub>f</sub>=3: Paschen (IR)</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'blue',
@@ -3228,7 +3228,7 @@ function buildCh19Diagrams() {
         <text x="282" y="162" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626">14.7 V</text>
         <text x="160" y="34" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">ΔV = 4.9 V คงที่!</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">กระแสตกทุกช่วง <span style="color:#fca5a5;">Δ<var>V</var> = 4.9 V</span></span> เพราะอิเล็กตรอนถ่ายโอนพลังงาน <span style="color:#fbbf24;">4.9 eV</span> ให้อะตอมปรอท</span><span class="eq-line">ยืนยันว่า <span style="color:#34d399;">ระดับพลังงานในอะตอมมีค่าไม่ต่อเนื่อง <span class="nowrap-eq">(Quantized)</span></span></span>`
+      eq: `<span class="eq-line">กระแสตกทุกช่วง <span style="color:#fca5a5;">Δ<var>V</var> = 4.9 V</span> เพราะอิเล็กตรอนถ่ายโอนพลังงาน <span style="color:#fbbf24;">4.9 eV</span> ให้อะตอมปรอท</span><span class="eq-line">ยืนยันว่า <span style="color:#34d399;">ระดับพลังงานในอะตอมมีค่าไม่ต่อเนื่อง (Quantized)</span></span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'red',
@@ -3253,7 +3253,7 @@ function buildCh19Diagrams() {
 
         <text x="234" y="64" font-size="9.5" font-weight="700" fill="#0f766e">ความชัน = h เท่ากันทุกโลหะ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#fbbf24;"><var>E</var><sub>k,max</sub> = <var>hf</var> − <var>W</var> = <var>eV</var><sub>s</sub></span></span> &nbsp;|&nbsp; <var>W</var> = <var>hf</var>₀</span><span class="eq-line">ความชันกราฟ <var>E</var><sub>k,max</sub>–<var>f</var> คือ <span style="color:#34d399;"><var>h</var></span> • ตัดแกนนอนที่ความถี่ขีดเริ่ม <var>f</var>₀</span>`
+      eq: `<span class="eq-line"><span style="color:#fbbf24;"><var>E</var><sub>k,max</sub> = <var>hf</var> − <var>W</var> = <var>eV</var><sub>s</sub></span> &nbsp;|&nbsp; <var>W</var> = <var>hf</var>₀</span><span class="eq-line">ความชันกราฟ <var>E</var><sub>k,max</sub>–<var>f</var> คือ <span style="color:#34d399;"><var>h</var></span> • ตัดแกนนอนที่ความถี่ขีดเริ่ม <var>f</var>₀</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'green',
@@ -3284,7 +3284,7 @@ function buildCh19Diagrams() {
         <path d="M316 94 C324 114, 304 134, 293 134 C282 134, 278 148, 270 148 C262 148, 258 134, 247 134 C236 134, 216 114, 224 94 C216 74, 236 54, 247 54 C258 54, 262 40, 270 40 C278 40, 282 54, 293 54 C304 54, 324 74, 316 94 Z" fill="none" stroke="#0f766e" stroke-width="2.2"/>
         <text x="270" y="164" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">คลื่นนิ่ง n = 4 รอบวงโคจร</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">คอมป์ตัน:</span> <span class="nowrap-eq"><span style="color:#fca5a5;"><var>p</var><sub>โฟตอน</sub> = ${fracHTML('<var>h</var>', 'λ')}</span></span> (λ' &gt; λ) &nbsp;|&nbsp; เดอบรอยล์: <span style="color:#34d399;">λ = ${fracHTML('<var>h</var>', '<var>mv</var>')} = ${fracHTML('<var>h</var>', sqrtHTML('2<var>mE</var><sub>k</sub>'))}</span></span><span class="eq-line">ทั้งคลื่นและอนุภาคแสดงสมบัติของกันและกันได้ <span class="nowrap-eq">(ทวิภาวะของคลื่นและอนุภาค)</span></span>`
+      eq: `<span class="eq-line">คอมป์ตัน: <span style="color:#fca5a5;"><var>p</var><sub>โฟตอน</sub> = ${fracHTML('<var>h</var>', 'λ')}</span> (λ' &gt; λ) &nbsp;|&nbsp; เดอบรอยล์: <span style="color:#34d399;">λ = ${fracHTML('<var>h</var>', '<var>mv</var>')} = ${fracHTML('<var>h</var>', sqrtHTML('2<var>mE</var><sub>k</sub>'))}</span></span><span class="eq-line">ทั้งคลื่นและอนุภาคแสดงสมบัติของกันและกันได้ (ทวิภาวะของคลื่นและอนุภาค)</span>`
     }
   ];
 
@@ -3911,7 +3911,7 @@ function buildCh20Diagrams() {
         <text x="236" y="42" font-size="8.5" font-weight="700" fill="#0f766e">แถบเสถียรภาพ</text>
         <text x="236" y="54" font-size="8" fill="#0f766e">(ธาตุหนัก N &gt; Z)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#34d399;"><var>R</var> = <var>R</var>₀<var>A</var><sup>1/3</sup></span></span> (<var>R</var>₀ ≈ 1.2×10⁻¹⁵ m) &nbsp;|&nbsp; ความหนาแน่นนิวเคลียสคงที่ (~2×10¹⁷ kg/m³)</span><span class="eq-line">ธาตุหนักต้องมีนิวตรอนมากกว่าโปรตอน (<var>N</var> &gt; <var>Z</var>) เพื่อช่วยเพิ่มแรงนิวเคลียร์ต้านแรงผลักโปรตอน</span>`
+      eq: `<span class="eq-line"><span style="color:#34d399;"><var>R</var> = <var>R</var>₀<var>A</var><sup>1/3</sup></span> (<var>R</var>₀ ≈ 1.2×10⁻¹⁵ m) &nbsp;|&nbsp; ความหนาแน่นนิวเคลียสคงที่ (~2×10¹⁷ kg/m³)</span><span class="eq-line">ธาตุหนักต้องมีนิวตรอนมากกว่าโปรตอน (<var>N</var> &gt; <var>Z</var>) เพื่อช่วยเพิ่มแรงนิวเคลียร์ต้านแรงผลักโปรตอน</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'green',
@@ -3943,7 +3943,7 @@ function buildCh20Diagrams() {
         <line x1="306" y1="120" x2="196" y2="120" stroke="#d97706" stroke-width="2" marker-end="url(#c20Amber)"/>
         <text x="252" y="114" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">ฟิชชัน (แตกตัว)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#fbbf24;"><var>BE</var> = Δ<var>m</var>(u) × 931.5 MeV</span></span> &nbsp;|&nbsp; <span style="color:#34d399;">${fracHTML('<var>BE</var>', '<var>A</var>')} ยิ่งมาก นิวเคลียสยิ่งเสถียร</span></span><span class="eq-line">ทั้งฟิวชัน (รวมธาตุเบา) และฟิชชัน (แตกธาตุหนัก) ทำให้ผลิตภัณฑ์มี BE/A สูงขึ้นจึงคายพลังงาน</span>`
+      eq: `<span class="eq-line"><span style="color:#fbbf24;"><var>BE</var> = Δ<var>m</var>(u) × 931.5 MeV</span> &nbsp;|&nbsp; <span style="color:#34d399;">${fracHTML('<var>BE</var>', '<var>A</var>')} ยิ่งมาก นิวเคลียสยิ่งเสถียร</span></span><span class="eq-line">ทั้งฟิวชัน (รวมธาตุเบา) และฟิชชัน (แตกธาตุหนัก) ทำให้ผลิตภัณฑ์มี BE/A สูงขึ้นจึงคายพลังงาน</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'red',
@@ -3986,7 +3986,7 @@ function buildCh20Diagrams() {
         <line x1="184" y1="132" x2="334" y2="132" stroke="#0f766e" stroke-width="2.2" stroke-dasharray="5 2" marker-end="url(#c20Green)"/>
         <text x="186" y="126" font-size="9.5" font-weight="700" fill="#0f766e">γ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">อำนาจทะลุทะลวง:</span> <span style="color:#34d399;">γ &gt; β &gt; α</span> &nbsp;|&nbsp; การทำให้เกิดไอออน: <span style="color:#fca5a5;">α &gt; β &gt; γ</span></span><span class="eq-line">β⁻ เบนในสนาม B มากกว่ารังสี α เพราะมวลน้อยกว่ามาก • γ เป็นกลางจึงไม่เบี่ยงเบน</span>`
+      eq: `<span class="eq-line">อำนาจทะลุทะลวง: <span style="color:#34d399;">γ &gt; β &gt; α</span> &nbsp;|&nbsp; การทำให้เกิดไอออน: <span style="color:#fca5a5;">α &gt; β &gt; γ</span></span><span class="eq-line">β⁻ เบนในสนาม B มากกว่ารังสี α เพราะมวลน้อยกว่ามาก • γ เป็นกลางจึงไม่เบี่ยงเบน</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'amber',
@@ -4020,7 +4020,7 @@ function buildCh20Diagrams() {
         <text x="282" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">3T½</text>
         <text x="282" y="124" text-anchor="middle" font-size="8.5" font-weight="700" fill="#b45309">N₀/8</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#fbbf24;"><var>N</var> = <var>N</var>₀(${fracHTML('1', '2')})<sup><var>t</var>/<var>T</var><sub>1/2</sub></sup></span></span> &nbsp;|&nbsp; <var>A</var> = λ<var>N</var> &nbsp;|&nbsp; <span style="color:#34d399;"><var>T</var><sub>1/2</sub> = ${fracHTML('0.693', 'λ')}</span></span><span class="eq-line">ทุกช่วงเวลา <var>T</var><sub>1/2</sub> ปริมาณนิวเคลียสกัมมันตรังสีจะลดลงเหลือครึ่งหนึ่งของก่อนหน้าเสมอ</span>`
+      eq: `<span class="eq-line"><span style="color:#fbbf24;"><var>N</var> = <var>N</var>₀(${fracHTML('1', '2')})<sup><var>t</var>/<var>T</var><sub>1/2</sub></sup></span> &nbsp;|&nbsp; <var>A</var> = λ<var>N</var> &nbsp;|&nbsp; <span style="color:#34d399;"><var>T</var><sub>1/2</sub> = ${fracHTML('0.693', 'λ')}</span></span><span class="eq-line">ทุกช่วงเวลา <var>T</var><sub>1/2</sub> ปริมาณนิวเคลียสกัมมันตรังสีจะลดลงเหลือครึ่งหนึ่งของก่อนหน้าเสมอ</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'blue',
@@ -4060,7 +4060,7 @@ function buildCh20Diagrams() {
         <text x="328" y="96" font-size="9" font-weight="700" fill="#334155">+ n</text>
         <text x="276" y="140" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">+ 17.6 MeV (อุณหภูมิสูงมาก)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ฟิชชัน:</span> <span class="nowrap-eq"><span style="color:#93c5fd;">²³⁵U + ¹n → ¹⁴¹Ba + ⁹²Kr + 3¹n + Q</span></span> &nbsp;|&nbsp; ฟิวชัน: <span style="color:#34d399;">²H + ³H → ⁴He + ¹n + Q</span></span><span class="eq-line">ทั้งสองปฏิกิริยาอนุรักษ์ผลรวมเลขมวล ∑<var>A</var>, เลขอะตอม ∑<var>Z</var> และเปลี่ยนส่วนพร่องมวลเป็นพลังงาน</span>`
+      eq: `<span class="eq-line">ฟิชชัน: <span style="color:#93c5fd;">²³⁵U + ¹n → ¹⁴¹Ba + ⁹²Kr + 3¹n + Q</span> &nbsp;|&nbsp; ฟิวชัน: <span style="color:#34d399;">²H + ³H → ⁴He + ¹n + Q</span></span><span class="eq-line">ทั้งสองปฏิกิริยาอนุรักษ์ผลรวมเลขมวล ∑<var>A</var>, เลขอะตอม ∑<var>Z</var> และเปลี่ยนส่วนพร่องมวลเป็นพลังงาน</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'green',
@@ -4095,7 +4095,7 @@ function buildCh20Diagrams() {
         <text x="299" y="136" text-anchor="middle" font-size="9" font-weight="700" fill="#92400e">โบซอน (5)</text>
         <text x="299" y="150" text-anchor="middle" font-size="8" fill="#b45309">γ, g, W±, Z⁰, H⁰</text>
       `,
-      eq: `<span class="eq-line">โปรตอนและนิวตรอนไม่ใช่อนุภาคมูลฐาน แต่เป็น <span style="color:#fbbf24;">แบริออน</span> ที่ประกอบจากควาร์ก 3 ตัว</span><span class="eq-line">ยึดเข้าด้วยกันด้วย <span style="color:#34d399;">กลูออน <span class="nowrap-eq">(g)</span></span> • อิเล็กตรอนเป็นอนุภาคมูลฐานกลุ่มเลปตอน (ไม่ประกอบจากควาร์ก)</span>`
+      eq: `<span class="eq-line">โปรตอนและนิวตรอนไม่ใช่อนุภาคมูลฐาน แต่เป็น <span style="color:#fbbf24;">แบริออน</span> ที่ประกอบจากควาร์ก 3 ตัว</span><span class="eq-line">ยึดเข้าด้วยกันด้วย <span style="color:#34d399;">กลูออน (g)</span> • อิเล็กตรอนเป็นอนุภาคมูลฐานกลุ่มเลปตอน (ไม่ประกอบจากควาร์ก)</span>`
     }
   ];
 

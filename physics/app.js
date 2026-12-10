@@ -174,48 +174,99 @@ window.addEventListener('resize', () => {
   drawNuclearCanvas();
 });
 
+// Safely group top-level pipe-separated segments in JS-rendered .decomp-eq .eq-line blocks via DOM
+function formatRenderedEqLines() {
+  document.querySelectorAll('.decomp-eq .eq-line').forEach(line => {
+    if (line.dataset.eqFormatted === '1') return;
+    const nodes = Array.from(line.childNodes);
+    const hasPipe = nodes.some(n => n.nodeType === 3 && n.textContent.includes('|'));
+    if (!hasPipe) {
+      line.dataset.eqFormatted = '1';
+      return;
+    }
+    const groups = [[]];
+    nodes.forEach(node => {
+      if (node.nodeType === 3 && node.textContent.includes('|')) {
+        const parts = node.textContent.split('|');
+        parts.forEach((part, idx) => {
+          if (idx > 0) groups.push([]);
+          const trimmed = part.replace(/^[\s\u00A0]+|[\s\u00A0]+$/g, '');
+          if (trimmed) groups[groups.length - 1].push(document.createTextNode(part));
+        });
+      } else {
+        groups[groups.length - 1].push(node);
+      }
+    });
+    line.textContent = '';
+    groups.forEach((grp, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement('span');
+        sep.className = 'eq-sep';
+        sep.textContent = '|';
+        line.appendChild(sep);
+      }
+      const seg = document.createElement('span');
+      seg.className = 'eq-seg';
+      grp.forEach(n => seg.appendChild(n));
+      line.appendChild(seg);
+    });
+    line.dataset.eqFormatted = '1';
+  });
+}
+
+function safeInit(fn) {
+  try {
+    if (typeof fn === 'function') fn();
+  } catch (err) {
+    console.error('Init error:', err);
+  }
+}
+
 // Initialize everything on load
-updatePrefixConv();
-buildCh1Anatomy();
-renderVernier();
-renderMicrometer();
-solveKinematics();
-buildCh2BasicGraphs();
-renderMotionGraphs();
-buildDecompDiagrams();
-renderInclineSim();
-buildCh4Diagrams();
-renderBeamSim();
-buildCh5Diagrams();
-renderEnergySim();
-buildCh6Diagrams();
-resetCollisionSim();
-buildCh7Diagrams();
-resetProjSim();
-buildCh8Diagrams();
-resetShmSim();
-buildCh9Diagrams();
-resetWaveSim();
-waveAnimId = requestAnimationFrame(stepWaveAnim);
-buildCh10Diagrams();
-drawOpticsCanvas();
-buildCh11Diagrams();
-drawRayOpticsCanvas();
-buildCh12Diagrams();
-drawSoundCanvas();
-buildCh13Diagrams();
-drawElectroCanvas();
-buildCh14Diagrams();
-drawCurrentCanvas();
-buildCh15Diagrams();
-drawMagnetCanvas();
-buildCh16Diagrams();
-drawHeatCanvas();
-buildCh17Diagrams();
-drawFluidCanvas();
-buildCh18Diagrams();
-drawEmCanvas();
-buildCh19Diagrams();
-drawAtomCanvas();
-buildCh20Diagrams();
-drawNuclearCanvas();
+safeInit(updatePrefixConv);
+safeInit(buildCh1Anatomy);
+safeInit(renderVernier);
+safeInit(renderMicrometer);
+safeInit(solveKinematics);
+safeInit(buildCh2BasicGraphs);
+safeInit(renderMotionGraphs);
+safeInit(buildDecompDiagrams);
+safeInit(renderInclineSim);
+safeInit(buildCh4Diagrams);
+safeInit(renderBeamSim);
+safeInit(buildCh5Diagrams);
+safeInit(renderEnergySim);
+safeInit(buildCh6Diagrams);
+safeInit(resetCollisionSim);
+safeInit(buildCh7Diagrams);
+safeInit(resetProjSim);
+safeInit(buildCh8Diagrams);
+safeInit(resetShmSim);
+safeInit(buildCh9Diagrams);
+safeInit(resetWaveSim);
+if (typeof stepWaveAnim === 'function') {
+  waveAnimId = requestAnimationFrame(stepWaveAnim);
+}
+safeInit(buildCh10Diagrams);
+safeInit(drawOpticsCanvas);
+safeInit(buildCh11Diagrams);
+safeInit(drawRayOpticsCanvas);
+safeInit(buildCh12Diagrams);
+safeInit(drawSoundCanvas);
+safeInit(buildCh13Diagrams);
+safeInit(drawElectroCanvas);
+safeInit(buildCh14Diagrams);
+safeInit(drawCurrentCanvas);
+safeInit(buildCh15Diagrams);
+safeInit(drawMagnetCanvas);
+safeInit(buildCh16Diagrams);
+safeInit(drawHeatCanvas);
+safeInit(buildCh17Diagrams);
+safeInit(drawFluidCanvas);
+safeInit(buildCh18Diagrams);
+safeInit(drawEmCanvas);
+safeInit(buildCh19Diagrams);
+safeInit(drawAtomCanvas);
+safeInit(buildCh20Diagrams);
+safeInit(drawNuclearCanvas);
+safeInit(formatRenderedEqLines);

@@ -32,7 +32,7 @@ function buildCh11Diagrams() {
         <line x1="312" y1="96" x2="312" y2="151" stroke="#dc2626" stroke-width="3" marker-end="url(#c11Red)"/>
         <text x="296" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">ภาพจริง หัวกลับ</text>
       `,
-      eq: `<span class="eq-line">ระยะวัตถุ <var>f</var> &lt; <var>s</var> &lt; <span class="nowrap-eq">2<var>f</var> ⇒ <span style="color:#38bdf8;"><var>s</var>' &gt; 2<var>f</var></span> <span class="nowrap-eq">(ภาพจริง ขยาย)</span></span></span><span class="eq-line"><span class="eq-seg">${fracHTML('1', <span class="nowrap-eq">'<var>f</var>')} = ${fracHTML('1'</span>, '<var>s</var>')} + ${fracHTML('1', '<var>s</var>\'')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>m</var> = ${fracHTML('<var>s</var>\''</span>, '<var>s</var>')} &gt; +1</span></span>`
+      eq: `<span class="eq-line">ระยะวัตถุ <var>f</var> &lt; <var>s</var> &lt; 2<var>f</var> ⇒ <span style="color:#38bdf8;"><var>s</var>' &gt; 2<var>f</var> (ภาพจริง ขยาย)</span></span><span class="eq-line">${fracHTML('1', '<var>f</var>')} = ${fracHTML('1', '<var>s</var>')} + ${fracHTML('1', '<var>s</var>\'')} &nbsp;|&nbsp; <var>m</var> = ${fracHTML('<var>s</var>\'', '<var>s</var>')} &gt; +1</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -57,7 +57,7 @@ function buildCh11Diagrams() {
         <text x="68" y="72" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">ภาพเสมือน</text>
         <text x="68" y="86" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">หัวตั้ง ขยาย</text>
       `,
-      eq: `<span class="eq-line">วางวัตถุในระยะโฟกัส (<var>s</var> &lt; <span class="nowrap-eq"><var>f</var>) ⇒ <span style="color:#fbbf24;"><var>s</var>' &lt; 0</span> <span class="nowrap-eq">(ภาพเสมือน หัวตั้ง)</span></span></span><span class="eq-line"><span class="nowrap-eq">กำลังขยายแว่นขยาย: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>M</var> = ${fracHTML('25', '<var>f</var>')}</span></span> (ระยะ ∞) &nbsp;หรือ&nbsp; <var>M</var> = 1 + ${fracHTML('25', '<var>f</var>')}</span>`
+      eq: `<span class="eq-line">วางวัตถุในระยะโฟกัส (<var>s</var> &lt; <var>f</var>) ⇒ <span style="color:#fbbf24;"><var>s</var>' &lt; 0 (ภาพเสมือน หัวตั้ง)</span></span><span class="eq-line">กำลังขยายแว่นขยาย: &nbsp;<span style="color:#38bdf8;"><var>M</var> = ${fracHTML('25', '<var>f</var>')}</span> (ระยะ ∞) &nbsp;หรือ&nbsp; <var>M</var> = 1 + ${fracHTML('25', '<var>f</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -80,7 +80,7 @@ function buildCh11Diagrams() {
         <line x1="154" y1="112" x2="154" y2="91" stroke="#dc2626" stroke-width="3" stroke-dasharray="4 2" marker-end="url(#c11Red)"/>
         <text x="154" y="148" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">ภาพเสมือน ย่อ</text>
       `,
-      eq: `<span class="eq-line">โฟกัสเป็นลบ (<span style="color:#fbbf24;"><var>f</var> &lt; 0</span>) ⇒ ได้ <span style="color:#38bdf8;">ภาพเสมือน หัวตั้ง ย่อ เสมอ</span></span><span class="eq-line"><span class="eq-seg">ตำแหน่งภาพอยู่ระหว่าง 0 ถึง <var>f</var></span><span class="eq-sep">|</span><span class="eq-seg">ใช้ทำแว่นแก้สายตาสั้น &amp; กระจกมองข้าง</span></span>`
+      eq: `<span class="eq-line">โฟกัสเป็นลบ (<span style="color:#fbbf24;"><var>f</var> &lt; 0</span>) ⇒ ได้ <span style="color:#38bdf8;">ภาพเสมือน หัวตั้ง ย่อ เสมอ</span></span><span class="eq-line">ตำแหน่งภาพอยู่ระหว่าง 0 ถึง <var>f</var> &nbsp;|&nbsp; ใช้ทำแว่นแก้สายตาสั้น &amp; กระจกมองข้าง</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'red',
@@ -101,7 +101,7 @@ function buildCh11Diagrams() {
         <text x="276" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">สะท้อนกลับหมด (θ₁ &gt; θc)</text>
         <text x="165" y="138" text-anchor="end" font-size="10.5" font-weight="700" fill="#1d4ed8">θc</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">กฎสเนลล์: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>n</var>₁ sinθ₁ = <var>n</var>₂ sinθ₂</span></span></span><span class="eq-line">มุมวิกฤต (<var>n</var>₁ &gt; <var>n</var>₂): &nbsp;<span class="nowrap-eq"><span style="color:#fbbf24;">sinθ<sub>c</sub> = ${fracHTML('<var>n</var>₂', '<var>n</var>₁')}</span></span> (หลักเส้นใยนำแสง)</span>`
+      eq: `<span class="eq-line">กฎสเนลล์: &nbsp;<span style="color:#38bdf8;"><var>n</var>₁ sinθ₁ = <var>n</var>₂ sinθ₂</span></span><span class="eq-line">มุมวิกฤต (<var>n</var>₁ &gt; <var>n</var>₂): &nbsp;<span style="color:#fbbf24;">sinθ<sub>c</sub> = ${fracHTML('<var>n</var>₂', '<var>n</var>₁')}</span> (หลักเส้นใยนำแสง)</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'green',
@@ -129,7 +129,7 @@ function buildCh11Diagrams() {
         <text x="218" y="142" font-size="10.5" font-weight="700" fill="#1d4ed8">s จริง</text>
         <text x="218" y="110" font-size="10.5" font-weight="700" fill="#dc2626">s' ปรากฏ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">มองเกือบตั้งฉาก: &nbsp;</span> <span style="color:#38bdf8;">${fracHTML('<var>s</var>\'', '<var>s</var>')} = ${fracHTML('<var>n</var><sub>ผู้สังเกต</sub>', '<var>n</var><sub>วัตถุ</sub>')}</span></span><span class="eq-line">มองลงน้ำ (<var>n</var><sub>ตา</sub> &lt; <span class="nowrap-eq"><var>n</var><sub>น้ำ</sub>) ⇒ <span style="color:#fbbf24;">เห็นตื้นกว่าจริง</span></span> | ปลามองนก ⇒ เห็นสูงกว่าจริง</span>`
+      eq: `<span class="eq-line">มองเกือบตั้งฉาก: &nbsp;<span style="color:#38bdf8;">${fracHTML('<var>s</var>\'', '<var>s</var>')} = ${fracHTML('<var>n</var><sub>ผู้สังเกต</sub>', '<var>n</var><sub>วัตถุ</sub>')}</span></span><span class="eq-line">มองลงน้ำ (<var>n</var><sub>ตา</sub> &lt; <var>n</var><sub>น้ำ</sub>) ⇒ <span style="color:#fbbf24;">เห็นตื้นกว่าจริง</span> | ปลามองนก ⇒ เห็นสูงกว่าจริง</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'red',
@@ -150,7 +150,7 @@ function buildCh11Diagrams() {
         <text x="330" y="108" text-anchor="end" font-size="10" font-weight="700" fill="#dc2626">แดง (เบนน้อย)</text>
         <text x="330" y="170" text-anchor="end" font-size="10" font-weight="700" fill="#6d28d9">ม่วง (เบนมากสุด)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ดัชนีหักเหในแก้ว: &nbsp;</span> <span style="color:#a78bfa;"><var>n</var><sub>ม่วง</sub></span> &gt; <span style="color:#f87171;"><var>n</var><sub>แดง</sub></span> ⇒ <span style="color:#fbbf24;">ม่วงเบี่ยงเบนมากสุด</span></span><span class="eq-line"><span class="nowrap-eq">รุ้งปฐมภูมิ:</span> สะท้อนในหยดน้ำ 1 ครั้ง (40°–42°, แดงบน–ม่วงล่าง)</span>`
+      eq: `<span class="eq-line">ดัชนีหักเหในแก้ว: &nbsp;<span style="color:#a78bfa;"><var>n</var><sub>ม่วง</sub></span> &gt; <span style="color:#f87171;"><var>n</var><sub>แดง</sub></span> ⇒ <span style="color:#fbbf24;">ม่วงเบี่ยงเบนมากสุด</span></span><span class="eq-line">รุ้งปฐมภูมิ: สะท้อนในหยดน้ำ 1 ครั้ง (40°–42°, แดงบน–ม่วงล่าง)</span>`
     }
   ];
 
@@ -886,7 +886,7 @@ function buildCh12Diagrams() {
         <line x1="42" y1="164" x2="148" y2="164" stroke="#0f766e" stroke-width="2" marker-end="url(#c12Green)"/>
         <text x="160" y="168" font-size="10.5" font-weight="700" fill="#0f766e">ทิศการเคลื่อนที่ของคลื่น ∥ ทิศสั่นอนุภาค</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">อัตราเร็วเสียง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>v</var> = <var>f</var>λ</span></span> &nbsp;|&nbsp; ในอากาศ: <span style="color:#fbbf24;"><var>v</var> = 331 + 0.6<var>T</var></span> (m/s)</span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">ช่วง C ถึง R ติดกัน = ${fracHTML('λ'</span>, '2')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">ช่วง C ถึง C ติดกัน = λ</span></span></span>`
+      eq: `<span class="eq-line">อัตราเร็วเสียง: &nbsp;<span style="color:#38bdf8;"><var>v</var> = <var>f</var>λ</span> &nbsp;|&nbsp; ในอากาศ: <span style="color:#fbbf24;"><var>v</var> = 331 + 0.6<var>T</var></span> (m/s)</span><span class="eq-line">ช่วง C ถึง R ติดกัน = ${fracHTML('λ', '2')} &nbsp;|&nbsp; ช่วง C ถึง C ติดกัน = λ</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -927,7 +927,7 @@ function buildCh12Diagrams() {
         <text x="283" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">2</text>
         <text x="130" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">ปลายปิด = บัพ (N) • ปลายเปิด = ปฏิบัพ (A)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ความถี่สั่นพ้อง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>f</var><sub>n</sub> = ${fracHTML('<var>nv</var>', '4<var>L</var>')}</span></span> &nbsp;(<span style="color:#fbbf24;"><var>n</var> = 1, 3, 5, ...</span>)</span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">อัตราส่วนความถี่:</span> <span class="nowrap-eq"><var>f</var>₁ : <var>f</var>₃ : <var>f</var>₅ = 1 : 3 : 5</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">Δ<var>L</var> = ${fracHTML('λ'</span>, '2')}</span></span>`
+      eq: `<span class="eq-line">ความถี่สั่นพ้อง: &nbsp;<span style="color:#38bdf8;"><var>f</var><sub>n</sub> = ${fracHTML('<var>nv</var>', '4<var>L</var>')}</span> &nbsp;(<span style="color:#fbbf24;"><var>n</var> = 1, 3, 5, ...</span>)</span><span class="eq-line">อัตราส่วนความถี่: <var>f</var>₁ : <var>f</var>₃ : <var>f</var>₅ = 1 : 3 : 5 &nbsp;|&nbsp; Δ<var>L</var> = ${fracHTML('λ', '2')}</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -958,7 +958,7 @@ function buildCh12Diagrams() {
         <text x="198" y="154" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">ปลายเปิดทั้ง 2 ข้าง = ปฏิบัพการกระจัด (A)</text>
         <text x="198" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">(ใช้สูตรเดียวกับคลื่นนิ่งในสายเครื่องดนตรีตรึงปลาย 2 ข้าง)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ความถี่สั่นพ้อง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>f</var><sub>n</sub> = ${fracHTML('<var>nv</var>', '2<var>L</var>')}</span></span> &nbsp;(<span style="color:#fbbf24;"><var>n</var> = 1, 2, 3, ...</span>)</span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">อัตราส่วนความถี่:</span> <span class="nowrap-eq"><var>f</var>₁ : <var>f</var>₂ : <var>f</var>₃ = 1 : 2 : 3</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">ความถี่มูลฐาน <var>f</var>₁ = ${fracHTML('<var>v</var>'</span>, '2<var>L</var>')}</span></span>`
+      eq: `<span class="eq-line">ความถี่สั่นพ้อง: &nbsp;<span style="color:#38bdf8;"><var>f</var><sub>n</sub> = ${fracHTML('<var>nv</var>', '2<var>L</var>')}</span> &nbsp;(<span style="color:#fbbf24;"><var>n</var> = 1, 2, 3, ...</span>)</span><span class="eq-line">อัตราส่วนความถี่: <var>f</var>₁ : <var>f</var>₂ : <var>f</var>₃ = 1 : 2 : 3 &nbsp;|&nbsp; ความถี่มูลฐาน <var>f</var>₁ = ${fracHTML('<var>v</var>', '2<var>L</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'red',
@@ -978,7 +978,7 @@ function buildCh12Diagrams() {
         <text x="236" y="176" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">|f₁ − f₂|</text>
         <text x="258" y="169" font-size="10" font-weight="700" fill="#0f766e">)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ความถี่บีตส์: &nbsp;</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>f</var><sub>beat</sub> = |<var>f</var>₁ − <var>f</var>₂|</span></span> &nbsp;(แยกได้ชัดเมื่อ ≤ 7 Hz)</span><span class="eq-line"><span class="nowrap-eq">ความถี่เสียงรวมที่ได้ยิน: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>f</var><sub>เฉลี่ย</sub> = ${fracHTML('<var>f</var>₁ + <var>f</var>₂', '2')}</span></span> (ใช้เทียบเสียงดนตรี)</span>`
+      eq: `<span class="eq-line">ความถี่บีตส์: &nbsp;<span style="color:#fbbf24;"><var>f</var><sub>beat</sub> = |<var>f</var>₁ − <var>f</var>₂|</span> &nbsp;(แยกได้ชัดเมื่อ ≤ 7 Hz)</span><span class="eq-line">ความถี่เสียงรวมที่ได้ยิน: &nbsp;<span style="color:#38bdf8;"><var>f</var><sub>เฉลี่ย</sub> = ${fracHTML('<var>f</var>₁ + <var>f</var>₂', '2')}</span> (ใช้เทียบเสียงดนตรี)</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'blue',
@@ -998,7 +998,7 @@ function buildCh12Diagrams() {
         <text x="54" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#475569">ผู้ฟังด้านหลัง</text>
         <text x="54" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#64748b">λ' ยาว → f ต่ำ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">สูตรทั่วไป: &nbsp;</span> <span style="color:#38bdf8;"><var>f</var><sub>L</sub> = <var>f</var><sub>S</sub> (${fracHTML('<var>v</var> ± <var>v</var><sub>L</sub>', '<var>v</var> ∓ <var>v</var><sub>S</sub>')})</span></span><span class="eq-line"><span style="color:#fbbf24;">เข้าหา: + บน / − ล่าง</span> (ความถี่สูงขึ้น) &nbsp;|&nbsp; ออกห่าง: − บน / + ล่าง</span>`
+      eq: `<span class="eq-line">สูตรทั่วไป: &nbsp;<span style="color:#38bdf8;"><var>f</var><sub>L</sub> = <var>f</var><sub>S</sub> (${fracHTML('<var>v</var> ± <var>v</var><sub>L</sub>', '<var>v</var> ∓ <var>v</var><sub>S</sub>')})</span></span><span class="eq-line"><span style="color:#fbbf24;">เข้าหา: + บน / − ล่าง</span> (ความถี่สูงขึ้น) &nbsp;|&nbsp; ออกห่าง: − บน / + ล่าง</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'red',
@@ -1015,7 +1015,7 @@ function buildCh12Diagrams() {
         <text x="152" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">หน้าคลื่นกระแทก (Sonic Boom)</text>
         <text x="190" y="172" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">แหล่งกำเนิดเร็วเหนือเสียง (v_S &gt; v)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">เลขมัค: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;">Mach = ${fracHTML('<var>v</var><sub>S</sub>', '<var>v</var>')}</span></span> &nbsp;|&nbsp; มุมกรวยมัค: &nbsp;<span style="color:#fbbf24;">sinθ = ${fracHTML('<var>v</var>', '<var>v</var><sub>S</sub>')} = ${fracHTML('1', 'Mach')}</span></span><span class="eq-line">เกิดเมื่อ <var>v</var><sub>S</sub> &gt; <var>v</var><sub>เสียง</sub> หน้าคลื่นซ้อนทับกันเป็นรูปกรวย</span>`
+      eq: `<span class="eq-line">เลขมัค: &nbsp;<span style="color:#38bdf8;">Mach = ${fracHTML('<var>v</var><sub>S</sub>', '<var>v</var>')}</span> &nbsp;|&nbsp; มุมกรวยมัค: &nbsp;<span style="color:#fbbf24;">sinθ = ${fracHTML('<var>v</var>', '<var>v</var><sub>S</sub>')} = ${fracHTML('1', 'Mach')}</span></span><span class="eq-line">เกิดเมื่อ <var>v</var><sub>S</sub> &gt; <var>v</var><sub>เสียง</sub> หน้าคลื่นซ้อนทับกันเป็นรูปกรวย</span>`
     }
   ];
 
@@ -1701,7 +1701,7 @@ function buildCh13Diagrams() {
         <text x="304" y="98" font-size="10.5" font-weight="700" fill="#dc2626">Fรวม</text>
         <text x="275" y="128" font-size="9.5" font-weight="700" fill="#475569">θ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#f87171;"><var>F</var> = ${fracHTML('<var>k</var>|<var>q</var>₁<var>q</var>₂|', '<var>r</var>²')}</span></span> &nbsp;|&nbsp; <var>F</var><sub>รวม</sub> = ${sqrtHTML('<var>F</var>₁² + <var>F</var>₂² + 2<var>F</var>₁<var>F</var>₂ cosθ')}</span><span class="eq-line">ขนาดไม่ต้องแทนเครื่องหมาย +, − • ใช้เครื่องหมายระบุทิศผลัก/ดูด</span>`
+      eq: `<span class="eq-line"><span style="color:#f87171;"><var>F</var> = ${fracHTML('<var>k</var>|<var>q</var>₁<var>q</var>₂|', '<var>r</var>²')}</span> &nbsp;|&nbsp; <var>F</var><sub>รวม</sub> = ${sqrtHTML('<var>F</var>₁² + <var>F</var>₂² + 2<var>F</var>₁<var>F</var>₂ cosθ')}</span><span class="eq-line">ขนาดไม่ต้องแทนเครื่องหมาย +, − • ใช้เครื่องหมายระบุทิศผลัก/ดูด</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -1740,7 +1740,7 @@ function buildCh13Diagrams() {
         <text x="296" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="#1d4ed8">−</text>
         <text x="241" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">เส้นสนามไม่ตัดกัน • หนาแน่นมาก = สนามเข้มมาก</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">สนามจุดประจุ:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>E</var> = ${fracHTML('<var>k</var>|<var>Q</var>|', '<var>r</var>²')}</span></span> &nbsp;|&nbsp; แรงบนประจุ <var>q</var>: <span style="color:#fbbf24;"><var>F</var> = <var>qE</var></span></span><span class="eq-line">ทิศสนาม <var>E</var> คือทิศของแรงที่กระทำต่อประจุทดสอบบวก <span class="nowrap-eq">(+1 C)</span></span>`
+      eq: `<span class="eq-line">สนามจุดประจุ: <span style="color:#38bdf8;"><var>E</var> = ${fracHTML('<var>k</var>|<var>Q</var>|', '<var>r</var>²')}</span> &nbsp;|&nbsp; แรงบนประจุ <var>q</var>: <span style="color:#fbbf24;"><var>F</var> = <var>qE</var></span></span><span class="eq-line">ทิศสนาม <var>E</var> คือทิศของแรงที่กระทำต่อประจุทดสอบบวก (+1 C)</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'amber',
@@ -1776,7 +1776,7 @@ function buildCh13Diagrams() {
         <text x="223" y="138" text-anchor="middle" font-size="9.5" fill="#475569">d</text>
         <text x="72" y="179" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">จุดสะเทิน E₁ = E₂</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">เงื่อนไข:</span> <span style="color:#fbbf24;">${fracHTML('|<var>q</var>₁|', '<var>x</var>₁²')} = ${fracHTML('|<var>q</var>₂|', '<var>x</var>₂²')}</span> &nbsp;⇒&nbsp; จุดสะเทินอยู่ใกล้ประจุขนาดน้อยเสมอ</span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">หมายเหตุ:</span> ประจุต่างชนิดขนาดเท่ากัน (</span><span class="eq-sep">|</span><span class="eq-seg"><var>q</var>₁</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">=</span></span><span class="eq-sep">|</span><span class="eq-seg"><var>q</var>₂</span><span class="eq-sep">|</span><span class="eq-seg">) จะ<u>ไม่มีจุดสะเทิน</u></span></span>`
+      eq: `<span class="eq-line">เงื่อนไข: <span style="color:#fbbf24;">${fracHTML('|<var>q</var>₁|', '<var>x</var>₁²')} = ${fracHTML('|<var>q</var>₂|', '<var>x</var>₂²')}</span> &nbsp;⇒&nbsp; จุดสะเทินอยู่ใกล้ประจุขนาดน้อยเสมอ</span><span class="eq-line">หมายเหตุ: ประจุต่างชนิดขนาดเท่ากัน (|<var>q</var>₁| = |<var>q</var>₂|) จะ<u>ไม่มีจุดสะเทิน</u></span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'green',
@@ -1815,7 +1815,7 @@ function buildCh13Diagrams() {
         <line x1="307" y1="89" x2="319" y2="89" stroke="#0f766e" stroke-width="1.2"/>
         <text x="313" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="#0f766e">r</text>
       `,
-      eq: `<span class="eq-line">ภายใน (<var>r</var> &lt; <span class="nowrap-eq"><var>R</var>): <span style="color:#f87171;"><var>E</var> = 0</span></span> แต่ <span style="color:#34d399;"><var>V</var><sub>ใน</sub> = <var>V</var><sub>ผิว</sub> = ${fracHTML('<var>kQ</var>', '<var>R</var>')}</span></span><span class="eq-line"><span class="nowrap-eq">ภายนอก (<var>r</var> ≥ <var>R</var>): <var>E</var> = ${fracHTML('<var>kQ</var>'</span>, <span class="nowrap-eq">'<var>r</var>²')} และ <var>V</var> = ${fracHTML('<var>kQ</var>'</span>, '<var>r</var>')}</span>`
+      eq: `<span class="eq-line">ภายใน (<var>r</var> &lt; <var>R</var>): <span style="color:#f87171;"><var>E</var> = 0</span> แต่ <span style="color:#34d399;"><var>V</var><sub>ใน</sub> = <var>V</var><sub>ผิว</sub> = ${fracHTML('<var>kQ</var>', '<var>R</var>')}</span></span><span class="eq-line">ภายนอก (<var>r</var> ≥ <var>R</var>): <var>E</var> = ${fracHTML('<var>kQ</var>', '<var>r</var>²')} และ <var>V</var> = ${fracHTML('<var>kQ</var>', '<var>r</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'blue',
@@ -1849,7 +1849,7 @@ function buildCh13Diagrams() {
         <text x="158" y="91" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">−</text>
         <text x="242" y="54" font-size="9.5" font-weight="700" fill="#b45309">เบนโค้งเข้าหาแผ่น (+)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">สนามสม่ำเสมอ:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>E</var> = ${fracHTML('Δ<var>V</var>', '<var>d</var>')}</span></span> &nbsp;|&nbsp; สมดุลลอยนิ่ง: <span style="color:#34d399;"><var>qE</var> = <var>mg</var></span></span><span class="eq-line"><span class="nowrap-eq">วิถีโค้งพาราโบลา:</span> <span class="nowrap-eq"><var>a</var><sub>y</sub> = ${fracHTML('<var>qE</var>'</span>, <span class="nowrap-eq">'<var>m</var>')} และ <var>y</var> = ${fracHTML('1'</span>, '2')}<var>a</var><sub>y</sub>(<span class="frac"><span class="num"><var>x</var></span><span class="den"><var>v</var>₀</span></span>)²</span>`
+      eq: `<span class="eq-line">สนามสม่ำเสมอ: <span style="color:#38bdf8;"><var>E</var> = ${fracHTML('Δ<var>V</var>', '<var>d</var>')}</span> &nbsp;|&nbsp; สมดุลลอยนิ่ง: <span style="color:#34d399;"><var>qE</var> = <var>mg</var></span></span><span class="eq-line">วิถีโค้งพาราโบลา: <var>a</var><sub>y</sub> = ${fracHTML('<var>qE</var>', '<var>m</var>')} และ <var>y</var> = ${fracHTML('1', '2')}<var>a</var><sub>y</sub>(<span class="frac"><span class="num"><var>x</var></span><span class="den"><var>v</var>₀</span></span>)²</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'green',
@@ -1892,7 +1892,7 @@ function buildCh13Diagrams() {
         <text x="266" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">V เท่า: V₁ = V₂ = Vรวม</text>
         <text x="266" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">Qรวม = Q₁ + Q₂</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">อนุกรม:</span> ${fracHTML('1', <span class="nowrap-eq">'<var>C</var><sub>รวม</sub>')} = ${fracHTML('1'</span>, '<var>C</var>₁')} + ${fracHTML('1', '<var>C</var>₂')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">ขนาน:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>C</var><sub>รวม</sub> = <var>C</var>₁ + <var>C</var>₂</span></span></span></span><span class="eq-line"><span class="nowrap-eq">พลังงานสะสม:</span> <span style="color:#fbbf24;"><var>U</var> = ${fracHTML('1', '2')}<var>CV</var>² = ${fracHTML('1', '2')}<var>QV</var> = ${fracHTML('<var>Q</var>²', '2<var>C</var>')}</span></span>`
+      eq: `<span class="eq-line">อนุกรม: ${fracHTML('1', '<var>C</var><sub>รวม</sub>')} = ${fracHTML('1', '<var>C</var>₁')} + ${fracHTML('1', '<var>C</var>₂')} &nbsp;|&nbsp; ขนาน: <span style="color:#34d399;"><var>C</var><sub>รวม</sub> = <var>C</var>₁ + <var>C</var>₂</span></span><span class="eq-line">พลังงานสะสม: <span style="color:#fbbf24;"><var>U</var> = ${fracHTML('1', '2')}<var>CV</var>² = ${fracHTML('1', '2')}<var>QV</var> = ${fracHTML('<var>Q</var>²', '2<var>C</var>')}</span></span>`
     }
   ];
 
@@ -2996,7 +2996,7 @@ function buildCh14Diagrams() {
 
         <text x="180" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">อิเล็กตรอนอิสระเคลื่อนที่สวนทาง E ด้วยอัตราเร็วลอยเลื่อน v_d (ราว mm/s)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>I</var> = ${fracHTML('Δ<var>Q</var>'</span>, <span class="nowrap-eq">'Δ<var>t</var>')} = <span style="color:#38bdf8;"><var>n</var><var>e</var><var>v</var><sub>d</sub><var>A</var></span></span> &nbsp;|&nbsp; สารละลาย/แก๊ส: <var>I</var> = ${fracHTML('|<var>Q</var><sub>+</sub>| + |<var>Q</var><sub>−</sub>|', '<var>t</var>')}</span><span class="eq-line"><span class="nowrap-eq">ทิศ <var>I</var> สมมุติ: <span style="color:#fca5a5;">ขั้ว (+) → ขั้ว</span> <span class="nowrap-eq">(−)</span></span> &nbsp;(สวนทาง <var>e</var>⁻)</span>`
+      eq: `<span class="eq-line"><var>I</var> = ${fracHTML('Δ<var>Q</var>', 'Δ<var>t</var>')} = <span style="color:#38bdf8;"><var>n</var><var>e</var><var>v</var><sub>d</sub><var>A</var></span> &nbsp;|&nbsp; สารละลาย/แก๊ส: <var>I</var> = ${fracHTML('|<var>Q</var><sub>+</sub>| + |<var>Q</var><sub>−</sub>|', '<var>t</var>')}</span><span class="eq-line">ทิศ <var>I</var> สมมุติ: <span style="color:#fca5a5;">ขั้ว (+) → ขั้ว (−)</span> &nbsp;(สวนทาง <var>e</var>⁻)</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'green',
@@ -3023,7 +3023,7 @@ function buildCh14Diagrams() {
         <!-- Origin dot -->
         <circle cx="52" cy="150" r="3.5" fill="#0f172a"/>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">กฎของโอห์ม:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>V</var> = <var>IR</var></span></span> &nbsp;|&nbsp; ความชันกราฟ <var>I</var>–<var>V</var> = ${fracHTML('1', '<var>R</var>')}</span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">ลวดตัวนำ:</span> <span class="nowrap-eq"><var>R</var> = ρ${fracHTML('<var>L</var>'</span>, '<var>A</var>')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">รีดยาว <var>k</var> เท่า ⇒ <span style="color:#fbbf24;"><var>R</var>' = <var>k</var>²<var>R</var></span></span></span></span>`
+      eq: `<span class="eq-line">กฎของโอห์ม: <span style="color:#34d399;"><var>V</var> = <var>IR</var></span> &nbsp;|&nbsp; ความชันกราฟ <var>I</var>–<var>V</var> = ${fracHTML('1', '<var>R</var>')}</span><span class="eq-line">ลวดตัวนำ: <var>R</var> = ρ${fracHTML('<var>L</var>', '<var>A</var>')} &nbsp;|&nbsp; รีดยาว <var>k</var> เท่า ⇒ <span style="color:#fbbf24;"><var>R</var>' = <var>k</var>²<var>R</var></span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'red',
@@ -3051,7 +3051,7 @@ function buildCh14Diagrams() {
         <text x="208" y="94" font-size="10.5" font-weight="700" fill="#dc2626">ความชัน = −r</text>
         <text x="164" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">ΔI</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">จ่ายไฟ:</span> <span class="nowrap-eq"><span style="color:#fca5a5;"><var>V</var><sub>ขั้ว</sub> = ε − <var>Ir</var> = <var>IR</var></span></span> &nbsp;|&nbsp; อัดประจุ: <var>V</var><sub>ชาร์จ</sub> = ε + <var>Ir</var></span><span class="eq-line"><span class="nowrap-eq">กำลังสูงสุดที่โหลด:</span> <span class="nowrap-eq">เกิดเมื่อ <span style="color:#fbbf24;"><var>R</var> = <var>r</var></span></span> ⇒ <var>P</var><sub>max</sub> = ${fracHTML('ε²', '4<var>r</var>')}</span>`
+      eq: `<span class="eq-line">จ่ายไฟ: <span style="color:#fca5a5;"><var>V</var><sub>ขั้ว</sub> = ε − <var>Ir</var> = <var>IR</var></span> &nbsp;|&nbsp; อัดประจุ: <var>V</var><sub>ชาร์จ</sub> = ε + <var>Ir</var></span><span class="eq-line">กำลังสูงสุดที่โหลด: เกิดเมื่อ <span style="color:#fbbf24;"><var>R</var> = <var>r</var></span> ⇒ <var>P</var><sub>max</sub> = ${fracHTML('ε²', '4<var>r</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'blue',
@@ -3092,7 +3092,7 @@ function buildCh14Diagrams() {
         <text x="270" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">V₁ = V₂ = Vรวม  |  I₁ ∝ 1/R₁</text>
         <text x="270" y="146" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">หลอดวัตต์มากสว่างกว่า</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">แบ่งแรงดัน:</span> <span class="nowrap-eq"><var>V</var>₁ = <var>V</var>·${fracHTML('<var>R</var>₁'</span>, '<var>R</var>₁ + <var>R</var>₂')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">แบ่งกระแส:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>I</var>₁ = <var>I</var>·${fracHTML('<var>R</var>₂', '<var>R</var>₁ + <var>R</var>₂')}</span></span></span></span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">ขนาน 2 ตัว:</span> <span class="nowrap-eq"><var>R</var><sub>รวม</sub> = ${fracHTML('<var>R</var>₁<var>R</var>₂'</span>, '<var>R</var>₁ + <var>R</var>₂')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">อนุกรม:</span> <span class="nowrap-eq"><var>R</var><sub>รวม</sub> = <var>R</var>₁ + <var>R</var>₂</span></span></span>`
+      eq: `<span class="eq-line">แบ่งแรงดัน: <var>V</var>₁ = <var>V</var>·${fracHTML('<var>R</var>₁', '<var>R</var>₁ + <var>R</var>₂')} &nbsp;|&nbsp; แบ่งกระแส: <span style="color:#34d399;"><var>I</var>₁ = <var>I</var>·${fracHTML('<var>R</var>₂', '<var>R</var>₁ + <var>R</var>₂')}</span></span><span class="eq-line">ขนาน 2 ตัว: <var>R</var><sub>รวม</sub> = ${fracHTML('<var>R</var>₁<var>R</var>₂', '<var>R</var>₁ + <var>R</var>₂')} &nbsp;|&nbsp; อนุกรม: <var>R</var><sub>รวม</sub> = <var>R</var>₁ + <var>R</var>₂</span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: 'green',
@@ -3125,7 +3125,7 @@ function buildCh14Diagrams() {
         <circle cx="180" cy="30" r="4.5" fill="#0f766e"/><text x="180" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">B (V_B = V_D)</text>
         <circle cx="180" cy="154" r="4.5" fill="#0f766e"/><text x="180" y="174" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">D  •  ถ้า R₁R₄ = R₂R₃ ⇒ ตัด R₅ ทิ้ง</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">เงื่อนไขสมดุล:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>R</var>₁<var>R</var>₄ = <var>R</var>₂<var>R</var>₃</span></span> ⇒ <var>V</var><sub>B</sub> = <var>V</var><sub>D</sub>, <var>I</var><sub>R₅</sub> = 0</span><span class="eq-line"><span class="nowrap-eq">ยุบวงจรได้ทันที:</span> <span class="nowrap-eq"><var>R</var><sub>AC</sub> = (<var>R</var>₁+<var>R</var>₂) ∥ (<var>R</var>₃+<var>R</var>₄)</span></span>`
+      eq: `<span class="eq-line">เงื่อนไขสมดุล: <span style="color:#34d399;"><var>R</var>₁<var>R</var>₄ = <var>R</var>₂<var>R</var>₃</span> ⇒ <var>V</var><sub>B</sub> = <var>V</var><sub>D</sub>, <var>I</var><sub>R₅</sub> = 0</span><span class="eq-line">ยุบวงจรได้ทันที: <var>R</var><sub>AC</sub> = (<var>R</var>₁+<var>R</var>₂) ∥ (<var>R</var>₃+<var>R</var>₄)</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: 'blue',
@@ -3163,7 +3163,7 @@ function buildCh14Diagrams() {
         <text x="270" y="138" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">ต่อขนานคร่อมจุดที่วัด</text>
         <text x="270" y="155" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569">R_m ค่าสูง (ช่วยรับแรงดัน)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">แอมมิเตอร์:</span> <span class="nowrap-eq"><span style="color:#34d399;"><var>R</var><sub>s</sub> = ${fracHTML('<var>I</var><sub>g</sub><var>R</var><sub>g</sub>', '<var>I</var> − <var>I</var><sub>g</sub>')}</span></span> &nbsp;|&nbsp; โวลต์มิเตอร์: <span style="color:#fbbf24;"><var>R</var><sub>m</sub> = ${fracHTML('<var>V</var>', '<var>I</var><sub>g</sub>')} − <var>R</var><sub>g</sub></span></span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">อุดมคติ:</span> <span class="nowrap-eq"><var>R</var><sub>A</sub> → 0</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>R</var><sub>V</sub> → ∞</span></span></span>`
+      eq: `<span class="eq-line">แอมมิเตอร์: <span style="color:#34d399;"><var>R</var><sub>s</sub> = ${fracHTML('<var>I</var><sub>g</sub><var>R</var><sub>g</sub>', '<var>I</var> − <var>I</var><sub>g</sub>')}</span> &nbsp;|&nbsp; โวลต์มิเตอร์: <span style="color:#fbbf24;"><var>R</var><sub>m</sub> = ${fracHTML('<var>V</var>', '<var>I</var><sub>g</sub>')} − <var>R</var><sub>g</sub></span></span><span class="eq-line">อุดมคติ: <var>R</var><sub>A</sub> → 0 &nbsp;|&nbsp; <var>R</var><sub>V</sub> → ∞</span>`
     }
   ];
 

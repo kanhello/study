@@ -30,7 +30,7 @@ function buildCh7Diagrams() {
         <text x="186" y="125" font-size="11" font-weight="700" fill="#b45309">H_max</text>
         <text x="180" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">พิสัย R</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>H</var><sub>max</sub> = <span style="color:#38bdf8;">${fracHTML('<var>u</var>² sin²θ', '2<var>g</var>')}</span></span> &nbsp;|&nbsp; <var>R</var> = <span style="color:#38bdf8;">${fracHTML('<var>u</var>² sin2θ', '<var>g</var>')}</span></span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">เวลารวม: &nbsp;</span> <span class="nowrap-eq"><var>T</var> = ${fracHTML('2<var>u</var> sinθ'</span>, '<var>g</var>')}</span><span class="eq-sep">|</span><span class="eq-seg">${fracHTML('<var>H</var><sub>max</sub>', <span class="nowrap-eq">'<var>R</var>')} = ${fracHTML('tanθ'</span>, '4')}</span></span>`
+      eq: `<span class="eq-line"><var>H</var><sub>max</sub> = <span style="color:#38bdf8;">${fracHTML('<var>u</var>² sin²θ', '2<var>g</var>')}</span> &nbsp;|&nbsp; <var>R</var> = <span style="color:#38bdf8;">${fracHTML('<var>u</var>² sin2θ', '<var>g</var>')}</span></span><span class="eq-line">เวลารวม: &nbsp;<var>T</var> = ${fracHTML('2<var>u</var> sinθ', '<var>g</var>')} &nbsp;|&nbsp; ${fracHTML('<var>H</var><sub>max</sub>', '<var>R</var>')} = ${fracHTML('tanθ', '4')}</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -46,7 +46,7 @@ function buildCh7Diagrams() {
         <line x1="96" y1="178" x2="282" y2="178" stroke="#0f766e" stroke-width="1.8"/>
         <text x="190" y="191" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">s_x = u · t</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>t</var> = <span style="color:#38bdf8;">${sqrtHTML(fracHTML('2<var>h</var>', '<var>g</var>'))}</span></span> &nbsp;|&nbsp; <var>s</var><sub>x</sub> = <span style="color:#fbbf24;"><var>u</var>${sqrtHTML(fracHTML('2<var>h</var>', '<var>g</var>'))}</span></span><span class="eq-line"><span class="nowrap-eq">ความเร็วกระทบพื้น: &nbsp;</span> <span class="nowrap-eq"><var>v</var> = ${sqrtHTML('<var>u</var>² + 2<var>gh</var>')}</span></span>`
+      eq: `<span class="eq-line"><var>t</var> = <span style="color:#38bdf8;">${sqrtHTML(fracHTML('2<var>h</var>', '<var>g</var>'))}</span> &nbsp;|&nbsp; <var>s</var><sub>x</sub> = <span style="color:#fbbf24;"><var>u</var>${sqrtHTML(fracHTML('2<var>h</var>', '<var>g</var>'))}</span></span><span class="eq-line">ความเร็วกระทบพื้น: &nbsp;<var>v</var> = ${sqrtHTML('<var>u</var>² + 2<var>gh</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -66,7 +66,7 @@ function buildCh7Diagrams() {
         <line x1="256" y1="152" x2="256" y2="188" stroke="#475569" stroke-width="2" marker-end="url(#c7Slate)"/>
         <text x="264" y="185" font-size="10.5" font-weight="700">mg</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>T</var> cosθ = <var>mg</var></span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>T</var> sinθ = ${fracHTML('<var>mv</var>²'</span>, '<var>R</var>')}</span></span><span class="eq-line"><span class="nowrap-eq">สูตรลัด: &nbsp;</span> <span style="color:#38bdf8;">tanθ = ${fracHTML('<var>v</var>²', '<var>gR</var>')} = ${fracHTML('ω²<var>R</var>', '<var>g</var>')}</span> &nbsp;(<var>R</var> = <var>L</var> sinθ)</span>`
+      eq: `<span class="eq-line"><var>T</var> cosθ = <var>mg</var> &nbsp;|&nbsp; <var>T</var> sinθ = ${fracHTML('<var>mv</var>²', '<var>R</var>')}</span><span class="eq-line">สูตรลัด: &nbsp;<span style="color:#38bdf8;">tanθ = ${fracHTML('<var>v</var>²', '<var>gR</var>')} = ${fracHTML('ω²<var>R</var>', '<var>g</var>')}</span> &nbsp;(<var>R</var> = <var>L</var> sinθ)</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'green',
@@ -87,7 +87,7 @@ function buildCh7Diagrams() {
         <line x1="190" y1="112" x2="190" y2="160" stroke="#475569" stroke-width="2" marker-end="url(#c7Slate)"/>
         <text x="198" y="154" font-size="10.5" font-weight="700">mg</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq"><var>N</var> cosθ = <var>mg</var></span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq"><var>N</var> sinθ = ${fracHTML('<var>mv</var>²'</span>, '<var>R</var>')}</span></span><span class="eq-line"><span class="nowrap-eq">ความเร็วพอดีโค้ง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;">tanθ = ${fracHTML('<var>v</var>²', '<var>gR</var>')}</span></span> &nbsp;⇒&nbsp; <span style="color:#fbbf24;"><var>v</var> = ${sqrtHTML('<var>gR</var> tanθ')}</span></span>`
+      eq: `<span class="eq-line"><var>N</var> cosθ = <var>mg</var> &nbsp;|&nbsp; <var>N</var> sinθ = ${fracHTML('<var>mv</var>²', '<var>R</var>')}</span><span class="eq-line">ความเร็วพอดีโค้ง: &nbsp;<span style="color:#38bdf8;">tanθ = ${fracHTML('<var>v</var>²', '<var>gR</var>')}</span> &nbsp;⇒&nbsp; <span style="color:#fbbf24;"><var>v</var> = ${sqrtHTML('<var>gR</var> tanθ')}</span></span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: '',
@@ -105,7 +105,7 @@ function buildCh7Diagrams() {
         <text x="190" y="191" font-size="10.5" font-weight="700">mg</text>
         <text x="108" y="102" text-anchor="end" font-size="11" font-weight="700" fill="#475569">รัศมี R</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">บนสุด:</span> <span class="nowrap-eq"><var>T</var><sub>บน</sub> + <var>mg</var> = ${fracHTML('<var>mv</var>²'</span>, '<var>R</var>')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">ล่างสุด:</span> <span class="nowrap-eq"><var>T</var><sub>ล่าง</sub> − <var>mg</var> = ${fracHTML('<var>mv</var>²'</span>, '<var>R</var>')}</span></span><span class="eq-line"><span class="nowrap-eq">ความเร็วต่ำสุดที่จุดบน (<var>T</var><sub>บน</sub></span> <span class="nowrap-eq">= 0): &nbsp</span>;<span class="nowrap-eq"><span style="color:#38bdf8;"><var>v</var><sub>min</sub> = ${sqrtHTML('<var>gR</var>')}</span></span></span>`
+      eq: `<span class="eq-line">บนสุด: <var>T</var><sub>บน</sub> + <var>mg</var> = ${fracHTML('<var>mv</var>²', '<var>R</var>')} &nbsp;|&nbsp; ล่างสุด: <var>T</var><sub>ล่าง</sub> − <var>mg</var> = ${fracHTML('<var>mv</var>²', '<var>R</var>')}</span><span class="eq-line">ความเร็วต่ำสุดที่จุดบน (<var>T</var><sub>บน</sub> = 0): &nbsp;<span style="color:#38bdf8;"><var>v</var><sub>min</sub> = ${sqrtHTML('<var>gR</var>')}</span></span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: '',
@@ -123,7 +123,7 @@ function buildCh7Diagrams() {
         <line x1="180" y1="98" x2="128" y2="54" stroke="#475569" stroke-width="1.4" stroke-dasharray="3 2"/>
         <text x="148" y="66" font-size="11" font-weight="700" fill="#475569">r</text>
       `,
-      eq: `<span class="eq-line">${fracHTML('<var>GMm</var>', <span class="nowrap-eq">'<var>r</var>²')} = ${fracHTML('<var>mv</var>²'</span>, '<var>r</var>')} &nbsp;<span class="nowrap-eq">⇒&nbsp</span>; <span class="nowrap-eq"><span style="color:#38bdf8;"><var>v</var> = ${sqrtHTML(fracHTML('<var>GM</var>', '<var>r</var>'))}</span></span></span><span class="eq-line"><span class="nowrap-eq">กฎเคปเลอร์ข้อ 3: &nbsp;</span> <span style="color:#fbbf24;">${fracHTML('<var>T</var>²', '<var>r</var>³')} = ${fracHTML('4π²', '<var>GM</var>')} = ค่าคงตัว</span></span>`
+      eq: `<span class="eq-line">${fracHTML('<var>GMm</var>', '<var>r</var>²')} = ${fracHTML('<var>mv</var>²', '<var>r</var>')} &nbsp;⇒&nbsp; <span style="color:#38bdf8;"><var>v</var> = ${sqrtHTML(fracHTML('<var>GM</var>', '<var>r</var>'))}</span></span><span class="eq-line">กฎเคปเลอร์ข้อ 3: &nbsp;<span style="color:#fbbf24;">${fracHTML('<var>T</var>²', '<var>r</var>³')} = ${fracHTML('4π²', '<var>GM</var>')} = ค่าคงตัว</span></span>`
     }
   ];
 
@@ -450,7 +450,7 @@ function buildCh8Diagrams() {
         <text x="236" y="183" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">+A</text>
         <text x="200" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">x</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#38bdf8;"><var>x</var> = <var>A</var> cos(ω<var>t</var>)</span></span> &nbsp;|&nbsp; <var>v</var> = −ω<var>A</var> sin(ω<var>t</var>)</span><span class="eq-line"><span class="nowrap-eq">ความเร่ง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>a</var> = −ω²<var>A</var> cos(ω<var>t</var>) = −ω²<var>x</var></span></span></span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>x</var> = <var>A</var> cos(ω<var>t</var>)</span> &nbsp;|&nbsp; <var>v</var> = −ω<var>A</var> sin(ω<var>t</var>)</span><span class="eq-line">ความเร่ง: &nbsp;<span style="color:#fbbf24;"><var>a</var> = −ω²<var>A</var> cos(ω<var>t</var>) = −ω²<var>x</var></span></span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -476,7 +476,7 @@ function buildCh8Diagrams() {
         <text x="293" y="61" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">a_max, Eₚ max</text>
         <text x="180" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#1e3a8a">แรงดึงกลับ F และความเร่ง a พุ่งเข้าหาจุดสมดุล (x = 0) เสมอ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">สมดุล (<var>x</var>=0): <span style="color:#38bdf8;"><var>v</var><sub>max</sub> = ω<var>A</var></span></span> , <var>a</var> = 0</span><span class="eq-line"><span class="nowrap-eq">จุดปลาย (<var>x</var>=±<var>A</var>): <var>v</var> = 0</span>, <span class="nowrap-eq"><span style="color:#fbbf24;"><var>a</var><sub>max</sub> = ω²<var>A</var></span></span></span>`
+      eq: `<span class="eq-line">สมดุล (<var>x</var>=0): <span style="color:#38bdf8;"><var>v</var><sub>max</sub> = ω<var>A</var></span> , <var>a</var> = 0</span><span class="eq-line">จุดปลาย (<var>x</var>=±<var>A</var>): <var>v</var> = 0 , <span style="color:#fbbf24;"><var>a</var><sub>max</sub> = ω²<var>A</var></span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -496,7 +496,7 @@ function buildCh8Diagrams() {
         <text x="286" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">m</text>
         <text x="286" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">สปริงแนวดิ่ง (mg = ky₀)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#38bdf8;"><var>T</var> = 2π${sqrtHTML(fracHTML('<var>m</var>', '<var>k</var>'))}</span></span> &nbsp;|&nbsp; <var>f</var> = ${fracHTML('1', '2π')}${sqrtHTML(fracHTML('<var>k</var>', '<var>m</var>'))}</span><span class="eq-line">แนวดิ่งยืดสมดุล <var>y</var>₀: &nbsp;<span class="nowrap-eq"><span style="color:#fbbf24;"><var>T</var> = 2π${sqrtHTML(fracHTML('<var>y</var>₀', '<var>g</var>'))}</span></span></span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>T</var> = 2π${sqrtHTML(fracHTML('<var>m</var>', '<var>k</var>'))}</span> &nbsp;|&nbsp; <var>f</var> = ${fracHTML('1', '2π')}${sqrtHTML(fracHTML('<var>k</var>', '<var>m</var>'))}</span><span class="eq-line">แนวดิ่งยืดสมดุล <var>y</var>₀: &nbsp;<span style="color:#fbbf24;"><var>T</var> = 2π${sqrtHTML(fracHTML('<var>y</var>₀', '<var>g</var>'))}</span></span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'green',
@@ -524,7 +524,7 @@ function buildCh8Diagrams() {
         <text x="308" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">k₂</text>
         <text x="262" y="158" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">ช่วยกันต้าน → k_รวม = k₁ + k₂</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">อนุกรม: &nbsp;</span> ${fracHTML('1', <span class="nowrap-eq">'<var>k</var><sub>รวม</sub>')} = ${fracHTML('1'</span>, '<var>k</var>₁')} + ${fracHTML('1', '<var>k</var>₂')}</span><span class="eq-line"><span class="nowrap-eq">ขนาน / ขนาบ 2 ข้าง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>k</var><sub>รวม</sub> = <var>k</var>₁ + <var>k</var>₂</span></span></span>`
+      eq: `<span class="eq-line">อนุกรม: &nbsp;${fracHTML('1', '<var>k</var><sub>รวม</sub>')} = ${fracHTML('1', '<var>k</var>₁')} + ${fracHTML('1', '<var>k</var>₂')}</span><span class="eq-line">ขนาน / ขนาบ 2 ข้าง: &nbsp;<span style="color:#38bdf8;"><var>k</var><sub>รวม</sub> = <var>k</var>₁ + <var>k</var>₂</span></span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: '',
@@ -542,7 +542,7 @@ function buildCh8Diagrams() {
         <line x1="227" y1="147" x2="184" y2="166" stroke="#dc2626" stroke-width="2.4" marker-end="url(#c8Red)"/>
         <text x="165" y="178" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">F = −mg sinθ</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#38bdf8;"><var>T</var> = 2π${sqrtHTML(fracHTML('<var>L</var>', '<var>g</var>'))}</span></span> &nbsp;|&nbsp; <var>f</var> = ${fracHTML('1', '2π')}${sqrtHTML(fracHTML('<var>g</var>', '<var>L</var>'))}</span><span class="eq-line"><span class="nowrap-eq">แรงดึงกลับ:</span> <span class="nowrap-eq"><var>F</var> ≈ −<var>mg</var>(${fracHTML('<var>x</var>'</span>, '<var>L</var>')}) &nbsp;(คาบไม่ขึ้นกับมวล <var>m</var>)</span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>T</var> = 2π${sqrtHTML(fracHTML('<var>L</var>', '<var>g</var>'))}</span> &nbsp;|&nbsp; <var>f</var> = ${fracHTML('1', '2π')}${sqrtHTML(fracHTML('<var>g</var>', '<var>L</var>'))}</span><span class="eq-line">แรงดึงกลับ: <var>F</var> ≈ −<var>mg</var>(${fracHTML('<var>x</var>', '<var>L</var>')}) &nbsp;(คาบไม่ขึ้นกับมวล <var>m</var>)</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: '',
@@ -563,7 +563,7 @@ function buildCh8Diagrams() {
         <text x="290" y="175" text-anchor="middle" font-size="11" font-weight="700">+A</text>
         <text x="172" y="34" text-anchor="end" font-size="11" font-weight="700">E</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>E</var><sub>รวม</sub></span> <span class="nowrap-eq">= <var>E</var><sub>k</sub> + <var>E</var><sub>p</sub></span> <span class="nowrap-eq">= <span style="color:#38bdf8;">${fracHTML('1', '2')}<var>kA</var>²</span></span> (เส้นตรงแนวนอน)</span><span class="eq-line"><span class="nowrap-eq">จุดตัด (<var>E</var><sub>k</sub> = <var>E</var><sub>p</sub>): &nbsp</span>;<span class="nowrap-eq"><span style="color:#fbbf24;"><var>x</var> = ±${fracHTML('<var>A</var>', sqrtHTML('2'))}</span></span></span>`
+      eq: `<span class="eq-line"><var>E</var><sub>รวม</sub> = <var>E</var><sub>k</sub> + <var>E</var><sub>p</sub> = <span style="color:#38bdf8;">${fracHTML('1', '2')}<var>kA</var>²</span> (เส้นตรงแนวนอน)</span><span class="eq-line">จุดตัด (<var>E</var><sub>k</sub> = <var>E</var><sub>p</sub>): &nbsp;<span style="color:#fbbf24;"><var>x</var> = ±${fracHTML('<var>A</var>', sqrtHTML('2'))}</span></span>`
     }
   ];
 
@@ -1043,7 +1043,7 @@ function buildCh9Diagrams() {
         <text x="210" y="45" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e3a8a">P₂ (เฟสตรง P₁)</text>
         <text x="140" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">Q (เฟสตรงข้าม P₁)</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>v</var> = <span style="color:#38bdf8;"><var>f</var>λ = ${fracHTML('λ', '<var>T</var>')}</span></span> &nbsp;|&nbsp; Δφ = ${fracHTML('Δ<var>x</var>', 'λ')}(360°)</span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">เฟสตรงกัน:</span> <span class="nowrap-eq">Δ<var>x</var> = <var>n</var>λ</span></span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">เฟสตรงข้าม:</span> <span class="nowrap-eq">Δ<var>x</var> = (<var>n</var> − ½)λ</span></span></span>`
+      eq: `<span class="eq-line"><var>v</var> = <span style="color:#38bdf8;"><var>f</var>λ = ${fracHTML('λ', '<var>T</var>')}</span> &nbsp;|&nbsp; Δφ = ${fracHTML('Δ<var>x</var>', 'λ')}(360°)</span><span class="eq-line">เฟสตรงกัน: Δ<var>x</var> = <var>n</var>λ &nbsp;|&nbsp; เฟสตรงข้าม: Δ<var>x</var> = (<var>n</var> − ½)λ</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -1065,7 +1065,7 @@ function buildCh9Diagrams() {
         <path d="M 195 158 Q 225 122 255 158" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-dasharray="4 3"/>
         <line x1="190" y1="142" x2="152" y2="142" stroke="#0f766e" stroke-width="2" marker-end="url(#c9Green)"/>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ปลายตรึง / เบา→หนัก: &nbsp;</span> <span style="color:#fbbf24;">สะท้อนกลับเฟส 180°</span></span><span class="eq-line"><span class="nowrap-eq">ปลายอิสระ / หนัก→เบา: &nbsp;</span> <span style="color:#38bdf8;">สะท้อนเฟสคงเดิม 0°</span></span>`
+      eq: `<span class="eq-line">ปลายตรึง / เบา→หนัก: &nbsp;<span style="color:#fbbf24;">สะท้อนกลับเฟส 180°</span></span><span class="eq-line">ปลายอิสระ / หนัก→เบา: &nbsp;<span style="color:#38bdf8;">สะท้อนเฟสคงเดิม 0°</span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -1082,7 +1082,7 @@ function buildCh9Diagrams() {
         <text x="36" y="40" font-size="11" font-weight="700" fill="#1e3a8a">น้ำลึก (v₁ มาก, λ₁ ยาว)</text>
         <text x="36" y="166" font-size="11" font-weight="700" fill="#0f766e">น้ำตื้น (v₂ น้อย, λ₂ สั้น)</text>
       `,
-      eq: `<span class="eq-line"><span style="color:#38bdf8;">${fracHTML('sinθ₁', 'sinθ₂')} = ${fracHTML('<var>v</var>₁', '<var>v</var>₂')} = ${fracHTML('λ₁', 'λ₂')} = ${sqrtHTML(fracHTML('<var>d</var>₁', '<var>d</var>₂'))}</span></span><span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">ลึก → ตื้น:</span> เบนเข้าเส้นปกติ (θ₁ &gt; θ₂)</span><span class="eq-sep">|</span><span class="eq-seg"><var>f</var> คงที่เสมอ</span></span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;">${fracHTML('sinθ₁', 'sinθ₂')} = ${fracHTML('<var>v</var>₁', '<var>v</var>₂')} = ${fracHTML('λ₁', 'λ₂')} = ${sqrtHTML(fracHTML('<var>d</var>₁', '<var>d</var>₂'))}</span></span><span class="eq-line">ลึก → ตื้น: เบนเข้าเส้นปกติ (θ₁ &gt; θ₂) &nbsp;|&nbsp; <var>f</var> คงที่เสมอ</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'green',
@@ -1106,7 +1106,7 @@ function buildCh9Diagrams() {
         <text x="42" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">A₁</text>
         <text x="318" y="42" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">A₁</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ปฏิบัพ (A):</span> <span class="nowrap-eq"><span style="color:#38bdf8;">|<var>S</var>₁<var>P</var> − <var>S</var>₂<var>P</var>| = <var>d</var> sinθ = <var>n</var>λ</span></span></span><span class="eq-line"><span class="nowrap-eq">บัพ (N):</span> <span class="nowrap-eq"><span style="color:#fbbf24;">|<var>S</var>₁<var>P</var> − <var>S</var>₂<var>P</var>| = <var>d</var> sinθ = (<var>n</var> − ½)λ</span></span></span>`
+      eq: `<span class="eq-line">ปฏิบัพ (A): <span style="color:#38bdf8;">|<var>S</var>₁<var>P</var> − <var>S</var>₂<var>P</var>| = <var>d</var> sinθ = <var>n</var>λ</span></span><span class="eq-line">บัพ (N): <span style="color:#fbbf24;">|<var>S</var>₁<var>P</var> − <var>S</var>₂<var>P</var>| = <var>d</var> sinθ = (<var>n</var> − ½)λ</span></span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: '',
@@ -1132,7 +1132,7 @@ function buildCh9Diagrams() {
         <line x1="178" y1="180" x2="192" y2="180" stroke="#1d4ed8" stroke-width="1.4"/>
         <text x="185" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">2</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><var>N</var>–<var>N</var> = <var>A</var>–<var>A</var> = <span style="color:#38bdf8;">${fracHTML('λ', '2')}</span></span> &nbsp;|&nbsp; <var>N</var>–<var>A</var> = <span style="color:#fbbf24;">${fracHTML('λ', '4')}</span></span><span class="eq-line">ความยาวเชือก <var>n</var> ลูป: &nbsp;<span class="nowrap-eq"><var>L</var> = <var>n</var>(${fracHTML('λ'</span>, '2')}) &nbsp;<span class="nowrap-eq">⇒&nbsp</span>; <span class="nowrap-eq"><var>f</var><sub>n</sub> = ${fracHTML('<var>nv</var>'</span>, '2<var>L</var>')}</span>`
+      eq: `<span class="eq-line"><var>N</var>–<var>N</var> = <var>A</var>–<var>A</var> = <span style="color:#38bdf8;">${fracHTML('λ', '2')}</span> &nbsp;|&nbsp; <var>N</var>–<var>A</var> = <span style="color:#fbbf24;">${fracHTML('λ', '4')}</span></span><span class="eq-line">ความยาวเชือก <var>n</var> ลูป: &nbsp;<var>L</var> = <var>n</var>(${fracHTML('λ', '2')}) &nbsp;⇒&nbsp; <var>f</var><sub>n</sub> = ${fracHTML('<var>nv</var>', '2<var>L</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: '',
@@ -1151,7 +1151,7 @@ function buildCh9Diagrams() {
         <path d="M 144 18 A 82 82 0 0 1 144 182" fill="none" stroke="#0f766e" stroke-width="2.2"/>
         <text x="275" y="104" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e">d ≤ λ เลี้ยวเบนชัด</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">เลี้ยวเบนชัดเจนเมื่อ: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>d</var> ≤ λ</span></span> (หน้าคลื่นเป็นวงกลม)</span><span class="eq-line">ถ้า <var>d</var> &gt; λ เกิดแนวบัพที่: &nbsp;<span class="nowrap-eq"><span style="color:#fbbf24;"><var>d</var> sinθ = <var>n</var>λ</span></span></span>`
+      eq: `<span class="eq-line">เลี้ยวเบนชัดเจนเมื่อ: &nbsp;<span style="color:#38bdf8;"><var>d</var> ≤ λ</span> (หน้าคลื่นเป็นวงกลม)</span><span class="eq-line">ถ้า <var>d</var> &gt; λ เกิดแนวบัพที่: &nbsp;<span style="color:#fbbf24;"><var>d</var> sinθ = <var>n</var>λ</span></span>`
     }
   ];
 
@@ -1491,7 +1491,7 @@ function buildCh10Diagrams() {
         <text x="276" y="78" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">x</text>
         <text x="190" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">ระยะถึงฉาก L</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">แถบสว่าง:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>d</var> sinθ = <var>d</var>${fracHTML('<var>x</var>', '<var>L</var>')} = <var>n</var>λ</span></span></span><span class="eq-line"><span class="nowrap-eq">แถบมืด:</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>d</var> sinθ = (<var>n</var> − ½)λ</span></span> &nbsp;|&nbsp; Δ<var>x</var> = ${fracHTML('λ<var>L</var>', '<var>d</var>')}</span>`
+      eq: `<span class="eq-line">แถบสว่าง: <span style="color:#38bdf8;"><var>d</var> sinθ = <var>d</var>${fracHTML('<var>x</var>', '<var>L</var>')} = <var>n</var>λ</span></span><span class="eq-line">แถบมืด: <span style="color:#fbbf24;"><var>d</var> sinθ = (<var>n</var> − ½)λ</span> &nbsp;|&nbsp; Δ<var>x</var> = ${fracHTML('λ<var>L</var>', '<var>d</var>')}</span>`
     },
     {
       badge: 'กรณีที่ 2', badgeClass: 'blue',
@@ -1509,7 +1509,7 @@ function buildCh10Diagrams() {
         <text x="252" y="143" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626">N₁</text>
         <text x="318" y="101" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991b1b">W₀ = 2x₁</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">แถบมืด: &nbsp;</span> <span class="nowrap-eq"><span style="color:#fbbf24;"><var>a</var> sinθ = <var>a</var>${fracHTML('<var>x</var>', '<var>L</var>')} = <var>n</var>λ</span></span> &nbsp;(<var>n</var> = 1, 2, ...)</span><span class="eq-line"><span class="nowrap-eq">ความกว้างแถบสว่างกลาง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>W</var><sub>0</sub> = ${fracHTML('2λ<var>L</var>', '<var>a</var>')}</span></span></span>`
+      eq: `<span class="eq-line">แถบมืด: &nbsp;<span style="color:#fbbf24;"><var>a</var> sinθ = <var>a</var>${fracHTML('<var>x</var>', '<var>L</var>')} = <var>n</var>λ</span> &nbsp;(<var>n</var> = 1, 2, ...)</span><span class="eq-line">ความกว้างแถบสว่างกลาง: &nbsp;<span style="color:#38bdf8;"><var>W</var><sub>0</sub> = ${fracHTML('2λ<var>L</var>', '<var>a</var>')}</span></span>`
     },
     {
       badge: 'กรณีที่ 3', badgeClass: 'green',
@@ -1532,7 +1532,7 @@ function buildCh10Diagrams() {
         <text x="303" y="138" font-size="10.5" font-weight="700" fill="#7c3aed">ม่วง</text>
         <text x="303" y="172" font-size="10.5" font-weight="700" fill="#dc2626">แดง</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq"><span style="color:#38bdf8;"><var>d</var> sinθ = <var>n</var>λ</span></span> &nbsp;โดย <var>d</var> = ${fracHTML('1', '<var>N</var>')}</span><span class="eq-line"><span class="nowrap-eq">λ มาก → เบนมาก</span> <span class="nowrap-eq">(สีแดงอยู่ไกลแถบกลางกว่าสีม่วง)</span></span>`
+      eq: `<span class="eq-line"><span style="color:#38bdf8;"><var>d</var> sinθ = <var>n</var>λ</span> &nbsp;โดย <var>d</var> = ${fracHTML('1', '<var>N</var>')}</span><span class="eq-line">λ มาก → เบนมาก (สีแดงอยู่ไกลแถบกลางกว่าสีม่วง)</span>`
     },
     {
       badge: 'กรณีที่ 4', badgeClass: 'green',
@@ -1550,7 +1550,7 @@ function buildCh10Diagrams() {
         <path d="M 30 180 L 74 180 L 80 144 L 86 180 L 174 180 L 180 144 L 186 180 L 274 180 L 280 144 L 286 180 L 330 180" fill="none" stroke="#dc2626" stroke-width="2.2"/>
         <line x1="25" y1="180" x2="335" y2="180" stroke="#94a3b8" stroke-width="1"/>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">สลิตคู่:</span> แถบสม่ำเสมอ</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">สลิตเดี่ยว:</span> กลางกว้าง 2 เท่า</span></span><span class="eq-line"><span class="nowrap-eq">เกรตติง:</span> <span class="nowrap-eq">จำนวนช่องมาก → <span style="color:#38bdf8;">แถบสว่างยิ่งแคบและคมชัด</span></span></span>`
+      eq: `<span class="eq-line">สลิตคู่: แถบสม่ำเสมอ &nbsp;|&nbsp; สลิตเดี่ยว: กลางกว้าง 2 เท่า</span><span class="eq-line">เกรตติง: จำนวนช่องมาก → <span style="color:#38bdf8;">แถบสว่างยิ่งแคบและคมชัด</span></span>`
     },
     {
       badge: 'กรณีที่ 5', badgeClass: '',
@@ -1579,7 +1579,7 @@ function buildCh10Diagrams() {
         <line x1="286" y1="80" x2="298" y2="120" stroke="#0f766e" stroke-width="2.4"/>
         <text x="296" y="152" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">I₂ = I₁cos²θ</text>
       `,
-      eq: `<span class="eq-line"><span class="eq-seg"><span class="nowrap-eq">แผ่นแรก:</span> <span class="nowrap-eq"><var>I</var><sub>1</sub> = ${fracHTML('<var>I</var><sub>0</sub>'</span>, '2')}</span><span class="eq-sep">|</span><span class="eq-seg"><span class="nowrap-eq">แผ่นสอง:</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>I</var><sub>2</sub> = <var>I</var><sub>1</sub> cos²θ</span></span></span></span><span class="eq-line"><span class="nowrap-eq">ถ้าตั้งฉากกัน (θ</span> <span class="nowrap-eq">= 90°)</span> <span class="nowrap-eq">⇒ แสงผ่านไม่ได้ (<var>I</var><sub>2</sub></span> <span class="nowrap-eq">= 0)</span></span>`
+      eq: `<span class="eq-line">แผ่นแรก: <var>I</var><sub>1</sub> = ${fracHTML('<var>I</var><sub>0</sub>', '2')} &nbsp;|&nbsp; แผ่นสอง: <span style="color:#38bdf8;"><var>I</var><sub>2</sub> = <var>I</var><sub>1</sub> cos²θ</span></span><span class="eq-line">ถ้าตั้งฉากกัน (θ = 90°) ⇒ แสงผ่านไม่ได้ (<var>I</var><sub>2</sub> = 0)</span>`
     },
     {
       badge: 'กรณีที่ 6', badgeClass: '',
@@ -1600,7 +1600,7 @@ function buildCh10Diagrams() {
         <text x="274" y="85" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">สีแดง–ส้ม (λ ยาว)</text>
         <text x="274" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="#991b1b">ทะลุผ่านไปได้ไกล</text>
       `,
-      eq: `<span class="eq-line"><span class="nowrap-eq">ความเข้มกระเจิง: &nbsp;</span> <span class="nowrap-eq"><span style="color:#38bdf8;"><var>I</var> ∝ ${fracHTML('1', 'λ⁴')}</span></span> (λ ยิ่งสั้น ยิ่งกระเจิงมาก)</span><span class="eq-line"><span class="eq-seg">กลางวันเห็นฟ้าสีน้ำเงิน</span><span class="eq-sep">|</span><span class="eq-seg">ตอนเย็นเห็นดวงอาทิตย์สีแดงส้ม</span></span>`
+      eq: `<span class="eq-line">ความเข้มกระเจิง: &nbsp;<span style="color:#38bdf8;"><var>I</var> ∝ ${fracHTML('1', 'λ⁴')}</span> (λ ยิ่งสั้น ยิ่งกระเจิงมาก)</span><span class="eq-line">กลางวันเห็นฟ้าสีน้ำเงิน | ตอนเย็นเห็นดวงอาทิตย์สีแดงส้ม</span>`
     }
   ];
 

@@ -3341,6 +3341,81 @@
           </table>
         </div>
 
+        <h4>สรุปเครื่องหมาย (+ / −) ของ <var>s</var>, <var>f</var>, <var>s'</var>, <var>m</var> แยกตามเลนส์นูนและเลนส์เว้า</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ชนิดเลนส์</th>
+                <th>ตำแหน่งวัตถุ (<var>s</var>)</th>
+                <th><var>s</var></th>
+                <th><var>f</var></th>
+                <th><var>s'</var></th>
+                <th><var>m</var></th>
+                <th>ลักษณะภาพที่ได้</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="5"><strong>เลนส์นูน</strong><br><span class="pill green">รวมแสง (<var>f</var> &gt; 0)</span></td>
+                <td class="mono"><var>s</var> &gt; 2<var>f</var></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill blue">+</span></td>
+                <td><span class="pill blue">+</span> <span class="mono">(0 &lt; <var>m</var> &lt; 1)</span></td>
+                <td>ภาพจริง หัวกลับ ขนาดเล็กกว่าวัตถุ</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>s</var> = 2<var>f</var></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill blue">+</span></td>
+                <td><span class="pill blue">+</span> <span class="mono">(<var>m</var> = +1)</span></td>
+                <td>ภาพจริง หัวกลับ ขนาดเท่าวัตถุ</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>f</var> &lt; <var>s</var> &lt; 2<var>f</var></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill blue">+</span></td>
+                <td><span class="pill blue">+</span> <span class="mono">(<var>m</var> &gt; 1)</span></td>
+                <td>ภาพจริง หัวกลับ ขนาดใหญ่กว่าวัตถุ</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>s</var> = <var>f</var></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill green">+</span></td>
+                <td class="mono">∞</td>
+                <td class="mono">∞</td>
+                <td>รังสีขนาน เกิดภาพที่ระยะอนันต์</td>
+              </tr>
+              <tr>
+                <td class="mono"><var>s</var> &lt; <var>f</var></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill red">−</span></td>
+                <td><span class="pill red">−</span> <span class="mono">(|<var>m</var>| &gt; 1)</span></td>
+                <td>ภาพเสมือน หัวตั้ง ขนาดใหญ่กว่าวัตถุ</td>
+              </tr>
+              <tr>
+                <td><strong>เลนส์เว้า</strong><br><span class="pill red">กระจายแสง (<var>f</var> &lt; 0)</span></td>
+                <td class="mono">ทุกตำแหน่ง (<var>s</var> &gt; 0)</td>
+                <td><span class="pill green">+</span></td>
+                <td><span class="pill red">−</span></td>
+                <td><span class="pill red">−</span></td>
+                <td><span class="pill red">−</span> <span class="mono">(0 &lt; |<var>m</var>| &lt; 1)</span></td>
+                <td>ภาพเสมือน หัวตั้ง ขนาดเล็กกว่าวัตถุเสมอ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout info">
+          <strong>หลักจำสั้น ๆ เรื่องเครื่องหมายเลนส์:</strong>
+          <strong>เลนส์นูน</strong> <var>f</var> เป็น <strong>+</strong> เสมอ (ให้ได้ทั้งภาพจริง <var>s'</var>, <var>m</var> เป็น <strong>+</strong> และภาพเสมือน <var>s'</var>, <var>m</var> เป็น <strong>−</strong> เมื่อ <var>s</var> &lt; <var>f</var>) &nbsp;|&nbsp;
+          <strong>เลนส์เว้า</strong> <var>f</var> เป็น <strong>−</strong> เสมอ และสำหรับวัตถุจริง (<var>s</var> เป็น <strong>+</strong>) จะได้ <var>s'</var> และ <var>m</var> เป็น <strong>−</strong> เสมอ
+        </div>
+
         <h4>สรุปลักษณะภาพเมื่อเปลี่ยนระยะวัตถุ (<var>s</var>)</h4>
         <div class="table-wrap">
           <table>
